@@ -1,0 +1,221 @@
+{
+  "spec": "spec-forge/1",
+  "title": "Form example only: names, types and values are illustrative; never lift them into a deliverable",
+  "format": "xml",
+  "ver": "1.0",
+  "baseTs": "2026-11-05T10:00:00+00:00",
+  "stepSeconds": 1,
+  "roles": {
+    "Client": {
+      "orgId": "CLIENT01",
+      "msgIdPrefix": "CLNT"
+    },
+    "Gateway": {
+      "orgId": "GATEWAY",
+      "msgIdPrefix": "GTWY"
+    },
+    "Provider": {
+      "orgId": "PROV01",
+      "msgIdPrefix": "PROV01"
+    }
+  },
+  "ids": {
+    "msgIdLength": 35,
+    "txnIdPrefix": "GTWY",
+    "txnIdLength": 35
+  },
+  "typeAttr": "Transaction@type",
+  "orgIdAttrs": [
+    "orgId",
+    "destinationOrgId"
+  ],
+  "correlation": [
+    {
+      "ack": "@reqMsgId",
+      "equals": "Header@msgId"
+    },
+    {
+      "reply": "Transaction@id",
+      "equals": "Transaction@id"
+    },
+    {
+      "reply": "Result@reqMsgId",
+      "equals": "Header@msgId"
+    }
+  ],
+  "fields": {
+    "ver": {
+      "type": "String",
+      "length": "3",
+      "format": "Fixed",
+      "moc": "M",
+      "validation": "Must equal 1.0"
+    },
+    "Header.ts": {
+      "type": "DateTime",
+      "length": "25",
+      "format": "ISO 8601 with offset",
+      "moc": "M",
+      "validation": "Within receiver clock skew"
+    },
+    "Transaction.ts": {
+      "type": "DateTime",
+      "length": "25",
+      "format": "ISO 8601 with offset",
+      "moc": "M",
+      "validation": "Equals or follows Header ts"
+    },
+    "orgId": {
+      "type": "String",
+      "length": "20",
+      "format": "Alphanumeric",
+      "moc": "M",
+      "validation": "Registered orgId of the sender"
+    },
+    "msgId": {
+      "type": "String",
+      "length": "35",
+      "format": "Alphanumeric",
+      "moc": "M",
+      "validation": "Unique per message; idempotency key"
+    },
+    "destinationOrgId": {
+      "type": "String",
+      "length": "20",
+      "format": "Alphanumeric",
+      "moc": "M",
+      "validation": "orgId of the next destination"
+    },
+    "id": {
+      "type": "String",
+      "length": "35",
+      "format": "Alphanumeric",
+      "moc": "M",
+      "validation": "Transaction id; a response echoes the request value"
+    },
+    "type": {
+      "type": "String",
+      "length": "5",
+      "format": "Enumerated",
+      "moc": "M",
+      "validation": "TYPEA or TYPEB",
+      "enum": [
+        "TYPEA",
+        "TYPEB"
+      ]
+    },
+    "refId": {
+      "type": "String",
+      "length": "35",
+      "format": "Alphanumeric",
+      "moc": "C",
+      "validation": "Present for TYPEB; reference of the original transaction"
+    },
+    "mode": {
+      "type": "",
+      "length": "",
+      "format": "",
+      "moc": "C",
+      "validation": "",
+      "openItem": "OI-01"
+    },
+    "result": {
+      "type": "String",
+      "length": "7",
+      "format": "Enumerated",
+      "moc": "M",
+      "validation": "SUCCESS or FAILURE",
+      "enum": [
+        "SUCCESS",
+        "FAILURE"
+      ]
+    },
+    "reqMsgId": {
+      "type": "String",
+      "length": "35",
+      "format": "Alphanumeric",
+      "moc": "M",
+      "validation": "Equals msgId of the request answered"
+    },
+    "errCode": {
+      "type": "String",
+      "length": "3",
+      "format": "Alphanumeric",
+      "moc": "C",
+      "validation": "Present when result is FAILURE"
+    }
+  },
+  "messages": {
+    "ExampleRequest": {
+      "template": "<ExampleRequest><Header ver=\"{ver}\" ts=\"{ts}\" orgId=\"{org}\" msgId=\"{msgId}\" destinationOrgId=\"{receiverOrg}\"/><Transaction id=\"{txnId}\" ts=\"{ts}\" type=\"{type}\"><Ref _types=\"TYPEB\" refId=\"GTWY0000000000000000000000000000ORG\"/><Mode _types=\"TYPEB\" mode=\"\"/></Transaction></ExampleRequest>"
+    },
+    "ExampleResponse": {
+      "template": "<ExampleResponse><Header ver=\"{ver}\" ts=\"{ts}\" orgId=\"{org}\" msgId=\"{msgId}\" destinationOrgId=\"{receiverOrg}\"/><Transaction id=\"{echo:relay.Transaction@id}\" ts=\"{ts}\" type=\"{type}\"/><Result reqMsgId=\"{echo:relay.Header@msgId}\" result=\"SUCCESS\" errCode=\"\"/></ExampleResponse>"
+    }
+  },
+  "ack": {
+    "template": "<Ack api=\"{api}\" reqMsgId=\"{ack:Header@msgId}\" ts=\"{ts}\"/>"
+  },
+  "apis": [
+    {
+      "api": "Example",
+      "section": "7.1",
+      "types": [
+        "TYPEA",
+        "TYPEB"
+      ],
+      "interaction": "Synchronous, relayed",
+      "flows": [
+        {
+          "type": "TYPEA",
+          "steps": [
+            {
+              "id": "req",
+              "msg": "ExampleRequest",
+              "from": "Client",
+              "to": "Gateway"
+            },
+            {
+              "id": "relay",
+              "msg": "ExampleRequest",
+              "from": "Gateway",
+              "to": "Provider"
+            },
+            {
+              "id": "resp",
+              "msg": "ExampleResponse",
+              "from": "Provider",
+              "to": "Gateway",
+              "replyTo": "relay"
+            }
+          ]
+        },
+        {
+          "type": "TYPEB",
+          "steps": [
+            {
+              "id": "req",
+              "msg": "ExampleRequest",
+              "from": "Client",
+              "to": "Gateway",
+              "note": "TYPEB carries the original reference; mode stays blank until OI-01 closes"
+            },
+            {
+              "id": "relay",
+              "msg": "ExampleRequest",
+              "from": "Gateway",
+              "to": "Provider"
+            },
+            {
+              "id": "resp",
+              "msg": "ExampleResponse",
+              "from": "Provider",
+              "to": "Gateway",
+              "replyTo": "relay"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

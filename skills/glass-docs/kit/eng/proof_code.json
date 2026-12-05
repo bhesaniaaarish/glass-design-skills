@@ -1,0 +1,3 @@
+{
+ "code": "# Client to gateway: CreateOrder\n<CreateOrder>\n  <Header ver=\"1.0\" ts=\"2026-11-05T10:01:00+00:00\" orgId=\"CLIENT01\" msgId=\"CLNT6D3BFA2AFD8563C7A63C12AF72EBD25\"/>\n  <Order id=\"ORD9B574367615DC0DF7B5CDC3B0CDBC21\" amount=\"1200.00\" currency=\"EUR\">\n    <Item sku=\"SKU-001\" qty=\"2\"/>\n  </Order>\n</CreateOrder>\n\n# Ack: gateway to client, receipt of CreateOrder\n<Ack api=\"CreateOrder\" reqMsgId=\"CLNT6D3BFA2AFD8563C7A63C12AF72EBD25\" ts=\"2026-11-05T10:01:01+00:00\"/>"
+}

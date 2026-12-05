@@ -1,0 +1,2087 @@
+{
+ "version": "1.0",
+ "anchors": {
+  "neutral": {
+   "ink": "17213A",
+   "body": "3D4656",
+   "muted": "6B7385",
+   "navy": "263779",
+   "deep": "1B2A5E",
+   "rule": "DCE3F0",
+   "bar": null
+  }
+ },
+ "compositions": {
+  "iso": "Isometric glass stage: base plate, two raised plates, gem tiles with subject icons, a bridge arc through an orb.",
+  "orbs": "Floating glass spheres and a frosted lens disc with orbit rings and satellites.",
+  "waves": "Stacked frosted wave sheets with lit crests and drifting light particles.",
+  "bento": "Mosaic of floating glass tiles: gems, a progress ring, a sparkline, a bar cluster and chips.",
+  "arch": "A glass portal arch filled with light, glass steps leading in, floor reflection.",
+  "network": "Glass node spheres on a ring, every node linked by glowing lines, around a frosted hub lens: shared trust, one network."
+ },
+ "themes": [
+  {
+   "id": "pearl",
+   "name": "Pearl White",
+   "mode": "light",
+   "brand": [
+    "neutral"
+   ],
+   "mood": "Classic white glass: calm, clean, institutional.",
+   "fit": [
+    "general",
+    "approach-note",
+    "clarification",
+    "regulator",
+    "specification",
+    "technology"
+   ],
+   "comps": [
+    "iso",
+    "orbs",
+    "bento",
+    "network"
+   ],
+   "pal": {
+    "a1": "2F62C9",
+    "a2": "188644",
+    "a3": "EC7B25",
+    "base": "FFFFFF"
+   },
+   "field": {
+    "glows": [
+     [
+      0.18,
+      0.66,
+      0.55,
+      "5B8DEF",
+      0.3
+     ],
+     [
+      0.86,
+      0.6,
+      0.45,
+      "EC7B25",
+      0.17
+     ],
+     [
+      0.3,
+      0.98,
+      0.5,
+      "2FB868",
+      0.18
+     ],
+     [
+      0.82,
+      0.95,
+      0.5,
+      "2F62C9",
+      0.2
+     ],
+     [
+      0.55,
+      0.78,
+      0.35,
+      "FFFFFF",
+      0.5
+     ]
+    ],
+    "ribbons": [
+     [
+      "5B8DEF",
+      0.18
+     ],
+     [
+      "EC7B25",
+      0.14
+     ],
+     [
+      "2FB868",
+      0.13
+     ]
+    ],
+    "rings": "FFFFFF",
+    "dots": [
+     "2F62C9",
+     0.12
+    ]
+   },
+   "glass": {
+    "edge": "C9D3E6",
+    "shadow": "1B2A5E",
+    "frost": [
+     "FFFFFF",
+     "F1F5FD"
+    ]
+   },
+   "orb": [
+    "3E5BB5",
+    "1B2A5E"
+   ],
+   "doc": {
+    "title1": "1B2A5E",
+    "title2": "2F62C9",
+    "subtitle": "17213A",
+    "month": "B35A13",
+    "num": "2F62C9",
+    "head": "E9EEF8",
+    "rule": "2F62C9",
+    "zebra": "F7F9FD",
+    "key": "F1F4F9",
+    "obs": "E8F0FD",
+    "quote": "EC7B25",
+    "quoteD": "B35A13",
+    "badge": [
+     "F4954A",
+     "D96A17"
+    ]
+   },
+   "chart": [
+    "2F62C9",
+    "EC7B25",
+    "188644",
+    "6D4BC9",
+    "0F7C8C",
+    "A86A0B"
+   ]
+  },
+  {
+   "id": "saffron-dawn",
+   "name": "Saffron Dawn",
+   "mode": "light",
+   "brand": [
+    "neutral"
+   ],
+   "mood": "Warm sunrise glass in saffron and amber: optimistic, inclusive, human.",
+   "fit": [
+    "welfare",
+    "inclusion",
+    "launch",
+    "festive",
+    "community",
+    "skilling"
+   ],
+   "comps": [
+    "orbs",
+    "arch",
+    "waves",
+    "iso"
+   ],
+   "pal": {
+    "a1": "EC7B25",
+    "a2": "F2B544",
+    "a3": "2F62C9",
+    "base": "FFFDF9"
+   },
+   "field": {
+    "glows": [
+     [
+      0.2,
+      0.62,
+      0.58,
+      "FFB27A",
+      0.34
+     ],
+     [
+      0.88,
+      0.56,
+      0.46,
+      "F2B544",
+      0.26
+     ],
+     [
+      0.3,
+      0.98,
+      0.5,
+      "FFD2A3",
+      0.3
+     ],
+     [
+      0.84,
+      0.96,
+      0.48,
+      "5B8DEF",
+      0.14
+     ],
+     [
+      0.55,
+      0.8,
+      0.34,
+      "FFFFFF",
+      0.55
+     ]
+    ],
+    "ribbons": [
+     [
+      "EC7B25",
+      0.2
+     ],
+     [
+      "F2B544",
+      0.18
+     ],
+     [
+      "5B8DEF",
+      0.1
+     ]
+    ],
+    "rings": "FFFFFF",
+    "dots": [
+     "B35A13",
+     0.1
+    ]
+   },
+   "glass": {
+    "edge": "EBD8C4",
+    "shadow": "5A3510",
+    "frost": [
+     "FFFFFF",
+     "FFF5EA"
+    ]
+   },
+   "orb": [
+    "E2782A",
+    "8C3F0C"
+   ],
+   "doc": {
+    "title1": "1B2A5E",
+    "title2": "C25E12",
+    "subtitle": "17213A",
+    "month": "B35A13",
+    "num": "C25E12",
+    "head": "FDF1E6",
+    "rule": "EC7B25",
+    "zebra": "FFFAF4",
+    "key": "FDF5EC",
+    "obs": "FFF1E0",
+    "quote": "EC7B25",
+    "quoteD": "B35A13",
+    "badge": [
+     "F4954A",
+     "D96A17"
+    ]
+   },
+   "chart": [
+    "EC7B25",
+    "2F62C9",
+    "F2B544",
+    "188644",
+    "B35A13",
+    "6D4BC9"
+   ]
+  },
+  {
+   "id": "emerald-mist",
+   "name": "Emerald Mist",
+   "mode": "light",
+   "brand": [
+    "neutral"
+   ],
+   "mood": "Fresh green and teal glass: growth, trust, settlement and success.",
+   "fit": [
+    "welfare",
+    "agriculture",
+    "settlement",
+    "sustainability",
+    "general",
+    "payments"
+   ],
+   "comps": [
+    "waves",
+    "iso",
+    "orbs",
+    "bento"
+   ],
+   "pal": {
+    "a1": "188644",
+    "a2": "0F7C8C",
+    "a3": "2F62C9",
+    "base": "FBFFFD"
+   },
+   "field": {
+    "glows": [
+     [
+      0.18,
+      0.64,
+      0.56,
+      "2FB868",
+      0.28
+     ],
+     [
+      0.86,
+      0.58,
+      0.46,
+      "1CC7B1",
+      0.22
+     ],
+     [
+      0.3,
+      0.98,
+      0.52,
+      "A3F5CF",
+      0.34
+     ],
+     [
+      0.82,
+      0.95,
+      0.5,
+      "5B8DEF",
+      0.14
+     ],
+     [
+      0.55,
+      0.78,
+      0.35,
+      "FFFFFF",
+      0.55
+     ]
+    ],
+    "ribbons": [
+     [
+      "2FB868",
+      0.2
+     ],
+     [
+      "1CC7B1",
+      0.16
+     ],
+     [
+      "5B8DEF",
+      0.1
+     ]
+    ],
+    "rings": "FFFFFF",
+    "dots": [
+     "0B7449",
+     0.1
+    ]
+   },
+   "glass": {
+    "edge": "C6E3D6",
+    "shadow": "08402A",
+    "frost": [
+     "FFFFFF",
+     "EEF9F4"
+    ]
+   },
+   "orb": [
+    "1E9C5A",
+    "0B5734"
+   ],
+   "doc": {
+    "title1": "1B2A5E",
+    "title2": "0F7A4A",
+    "subtitle": "17213A",
+    "month": "0F7A4A",
+    "num": "188644",
+    "head": "E6F4EC",
+    "rule": "188644",
+    "zebra": "F6FBF8",
+    "key": "EEF7F2",
+    "obs": "E4F5F2",
+    "quote": "188644",
+    "quoteD": "0F6A3A",
+    "badge": [
+     "3DBE76",
+     "168A47"
+    ]
+   },
+   "chart": [
+    "188644",
+    "0F7C8C",
+    "2F62C9",
+    "EC7B25",
+    "6D4BC9",
+    "A86A0B"
+   ]
+  },
+  {
+   "id": "sapphire-ice",
+   "name": "Sapphire Ice",
+   "mode": "light",
+   "brand": [
+    "neutral"
+   ],
+   "mood": "Cool sapphire and cyan glass: precise, technical, high clarity.",
+   "fit": [
+    "technology",
+    "specification",
+    "api",
+    "architecture",
+    "security",
+    "regulator"
+   ],
+   "comps": [
+    "network",
+    "bento",
+    "iso",
+    "orbs"
+   ],
+   "pal": {
+    "a1": "2F62C9",
+    "a2": "2EC5F0",
+    "a3": "6D4BC9",
+    "base": "F9FCFF"
+   },
+   "field": {
+    "glows": [
+     [
+      0.16,
+      0.62,
+      0.58,
+      "5B8DEF",
+      0.34
+     ],
+     [
+      0.88,
+      0.58,
+      0.46,
+      "2EC5F0",
+      0.26
+     ],
+     [
+      0.28,
+      0.98,
+      0.52,
+      "A6ECFF",
+      0.34
+     ],
+     [
+      0.84,
+      0.95,
+      0.5,
+      "8F6DFF",
+      0.12
+     ],
+     [
+      0.55,
+      0.8,
+      0.34,
+      "FFFFFF",
+      0.55
+     ]
+    ],
+    "ribbons": [
+     [
+      "5B8DEF",
+      0.2
+     ],
+     [
+      "2EC5F0",
+      0.18
+     ],
+     [
+      "8F6DFF",
+      0.09
+     ]
+    ],
+    "rings": "FFFFFF",
+    "dots": [
+     "1F56C2",
+     0.12
+    ]
+   },
+   "glass": {
+    "edge": "C3D6EE",
+    "shadow": "0E2A5C",
+    "frost": [
+     "FFFFFF",
+     "EDF6FE"
+    ]
+   },
+   "orb": [
+    "2F6FD6",
+    "123A8C"
+   ],
+   "doc": {
+    "title1": "1B2A5E",
+    "title2": "1F56C2",
+    "subtitle": "17213A",
+    "month": "1F56C2",
+    "num": "1F56C2",
+    "head": "E6F0FC",
+    "rule": "2EC5F0",
+    "zebra": "F5F9FE",
+    "key": "EEF5FD",
+    "obs": "E3F6FC",
+    "quote": "2F62C9",
+    "quoteD": "1A3FB0",
+    "badge": [
+     "4A86EA",
+     "2456B8"
+    ]
+   },
+   "chart": [
+    "2F62C9",
+    "2EC5F0",
+    "6D4BC9",
+    "EC7B25",
+    "188644",
+    "0F7C8C"
+   ]
+  },
+  {
+   "id": "triad-prism",
+   "name": "Triad Prism",
+   "mode": "light",
+   "brand": [
+    "neutral"
+   ],
+   "mood": "Iridescent glass in blue, orange and green: confident, celebratory.",
+   "fit": [
+    "launch",
+    "top-management",
+    "general",
+    "festive",
+    "vision"
+   ],
+   "comps": [
+    "network",
+    "orbs",
+    "arch",
+    "waves"
+   ],
+   "pal": {
+    "a1": "2F62C9",
+    "a2": "EC7B25",
+    "a3": "188644",
+    "base": "FFFFFF"
+   },
+   "field": {
+    "glows": [
+     [
+      0.14,
+      0.6,
+      0.5,
+      "5B8DEF",
+      0.26
+     ],
+     [
+      0.88,
+      0.58,
+      0.46,
+      "FF9A3C",
+      0.22
+     ],
+     [
+      0.26,
+      0.98,
+      0.5,
+      "2FB868",
+      0.22
+     ],
+     [
+      0.8,
+      0.98,
+      0.46,
+      "8F6DFF",
+      0.1
+     ],
+     [
+      0.52,
+      0.74,
+      0.34,
+      "FFFFFF",
+      0.6
+     ]
+    ],
+    "ribbons": [
+     [
+      "FF9A3C",
+      0.2
+     ],
+     [
+      "5B8DEF",
+      0.18
+     ],
+     [
+      "2FB868",
+      0.18
+     ]
+    ],
+    "rings": "FFFFFF",
+    "dots": [
+     "2F62C9",
+     0.1
+    ]
+   },
+   "glass": {
+    "edge": "D3D9E8",
+    "shadow": "1B2A5E",
+    "frost": [
+     "FFFFFF",
+     "F4F6FC"
+    ]
+   },
+   "orb": [
+    "3E5BB5",
+    "1B2A5E"
+   ],
+   "doc": {
+    "title1": "1B2A5E",
+    "title2": "2F62C9",
+    "subtitle": "17213A",
+    "month": "B35A13",
+    "num": "C25E12",
+    "head": "EEF1F8",
+    "rule": "EC7B25",
+    "zebra": "F8F9FC",
+    "key": "F3F5FA",
+    "obs": "E8F4EC",
+    "quote": "188644",
+    "quoteD": "0F6A3A",
+    "badge": [
+     "F4954A",
+     "D96A17"
+    ]
+   },
+   "chart": [
+    "2F62C9",
+    "EC7B25",
+    "188644",
+    "6D4BC9",
+    "0F7C8C",
+    "A86A0B"
+   ]
+  },
+  {
+   "id": "champagne",
+   "name": "Champagne Gold",
+   "mode": "light",
+   "brand": [
+    "neutral"
+   ],
+   "mood": "Ivory glass with champagne gold and silver: premium, board-ready, ceremonial.",
+   "fit": [
+    "top-management",
+    "board",
+    "vision",
+    "award",
+    "certificate",
+    "invitation"
+   ],
+   "comps": [
+    "arch",
+    "orbs",
+    "waves",
+    "network"
+   ],
+   "pal": {
+    "a1": "C8961E",
+    "a2": "263779",
+    "a3": "B9C7DE",
+    "base": "FFFDF7"
+   },
+   "field": {
+    "glows": [
+     [
+      0.18,
+      0.62,
+      0.56,
+      "FFDC8F",
+      0.36
+     ],
+     [
+      0.86,
+      0.58,
+      0.46,
+      "F2B544",
+      0.2
+     ],
+     [
+      0.3,
+      0.98,
+      0.52,
+      "E9DDBE",
+      0.4
+     ],
+     [
+      0.84,
+      0.96,
+      0.48,
+      "B9C7DE",
+      0.3
+     ],
+     [
+      0.55,
+      0.8,
+      0.34,
+      "FFFFFF",
+      0.6
+     ]
+    ],
+    "ribbons": [
+     [
+      "F2B544",
+      0.22
+     ],
+     [
+      "E2C27A",
+      0.18
+     ],
+     [
+      "B9C7DE",
+      0.16
+     ]
+    ],
+    "rings": "FFFFFF",
+    "dots": [
+     "9C6408",
+     0.09
+    ]
+   },
+   "glass": {
+    "edge": "E6D7B4",
+    "shadow": "4A3A12",
+    "frost": [
+     "FFFFFF",
+     "FBF6EA"
+    ]
+   },
+   "orb": [
+    "D9A62E",
+    "7A520A"
+   ],
+   "doc": {
+    "title1": "1B2A5E",
+    "title2": "9C6408",
+    "subtitle": "17213A",
+    "month": "9C6408",
+    "num": "B07F14",
+    "head": "F6EFDD",
+    "rule": "C8961E",
+    "zebra": "FDFBF5",
+    "key": "FAF5E8",
+    "obs": "F3F1EA",
+    "quote": "C8961E",
+    "quoteD": "8A5A08",
+    "badge": [
+     "DDB04A",
+     "A87A12"
+    ]
+   },
+   "chart": [
+    "C8961E",
+    "263779",
+    "8C97AB",
+    "EC7B25",
+    "188644",
+    "6D4BC9"
+   ]
+  },
+  {
+   "id": "lilac-haze",
+   "name": "Lilac Haze",
+   "mode": "light",
+   "brand": [
+    "neutral"
+   ],
+   "mood": "Violet and periwinkle glass: innovation, research, future products.",
+   "fit": [
+    "innovation",
+    "research",
+    "technology",
+    "programmable",
+    "payments",
+    "concept-note"
+   ],
+   "comps": [
+    "orbs",
+    "network",
+    "bento",
+    "waves"
+   ],
+   "pal": {
+    "a1": "6D4BC9",
+    "a2": "2F62C9",
+    "a3": "C45CF2",
+    "base": "FCFBFF"
+   },
+   "field": {
+    "glows": [
+     [
+      0.16,
+      0.62,
+      0.56,
+      "8F6DFF",
+      0.28
+     ],
+     [
+      0.88,
+      0.56,
+      0.46,
+      "5B8DEF",
+      0.26
+     ],
+     [
+      0.28,
+      0.98,
+      0.52,
+      "CDBEFF",
+      0.34
+     ],
+     [
+      0.84,
+      0.96,
+      0.48,
+      "EDB9FF",
+      0.22
+     ],
+     [
+      0.55,
+      0.8,
+      0.34,
+      "FFFFFF",
+      0.55
+     ]
+    ],
+    "ribbons": [
+     [
+      "8F6DFF",
+      0.2
+     ],
+     [
+      "5B8DEF",
+      0.16
+     ],
+     [
+      "C45CF2",
+      0.12
+     ]
+    ],
+    "rings": "FFFFFF",
+    "dots": [
+     "4428B8",
+     0.1
+    ]
+   },
+   "glass": {
+    "edge": "D6CCEE",
+    "shadow": "2A1A66",
+    "frost": [
+     "FFFFFF",
+     "F4F1FD"
+    ]
+   },
+   "orb": [
+    "6D4BC9",
+    "33208A"
+   ],
+   "doc": {
+    "title1": "1B2A5E",
+    "title2": "5B3FC4",
+    "subtitle": "17213A",
+    "month": "5B3FC4",
+    "num": "6D4BC9",
+    "head": "EFEBFB",
+    "rule": "6D4BC9",
+    "zebra": "F9F8FE",
+    "key": "F3F0FC",
+    "obs": "EAF0FD",
+    "quote": "6D4BC9",
+    "quoteD": "4428B8",
+    "badge": [
+     "8E70E0",
+     "5B3FC4"
+    ]
+   },
+   "chart": [
+    "6D4BC9",
+    "2F62C9",
+    "C45CF2",
+    "EC7B25",
+    "188644",
+    "0F7C8C"
+   ]
+  },
+  {
+   "id": "arctic-silver",
+   "name": "Arctic Silver",
+   "mode": "light",
+   "brand": [
+    "neutral"
+   ],
+   "mood": "Near-monochrome silver glass with one navy accent: restrained, formal, regulator-ready.",
+   "fit": [
+    "regulator",
+    "audit",
+    "policy",
+    "clarification",
+    "specification"
+   ],
+   "comps": [
+    "waves",
+    "bento",
+    "network",
+    "iso"
+   ],
+   "pal": {
+    "a1": "263779",
+    "a2": "8C97AB",
+    "a3": "5B8DEF",
+    "base": "FBFCFE"
+   },
+   "field": {
+    "glows": [
+     [
+      0.18,
+      0.64,
+      0.56,
+      "B9C7DE",
+      0.42
+     ],
+     [
+      0.86,
+      0.58,
+      0.46,
+      "C9D2E2",
+      0.34
+     ],
+     [
+      0.3,
+      0.98,
+      0.52,
+      "DDE3EE",
+      0.5
+     ],
+     [
+      0.84,
+      0.96,
+      0.48,
+      "5B8DEF",
+      0.1
+     ],
+     [
+      0.55,
+      0.8,
+      0.34,
+      "FFFFFF",
+      0.6
+     ]
+    ],
+    "ribbons": [
+     [
+      "8C97AB",
+      0.16
+     ],
+     [
+      "B9C7DE",
+      0.18
+     ],
+     [
+      "5B8DEF",
+      0.08
+     ]
+    ],
+    "rings": "FFFFFF",
+    "dots": [
+     "4A5878",
+     0.1
+    ]
+   },
+   "glass": {
+    "edge": "CDD4E0",
+    "shadow": "1E2638",
+    "frost": [
+     "FFFFFF",
+     "F2F4F8"
+    ]
+   },
+   "orb": [
+    "4A5F86",
+    "1B2A5E"
+   ],
+   "doc": {
+    "title1": "1B2A5E",
+    "title2": "4A5878",
+    "subtitle": "17213A",
+    "month": "263779",
+    "num": "263779",
+    "head": "ECEFF4",
+    "rule": "263779",
+    "zebra": "F7F8FA",
+    "key": "F2F4F7",
+    "obs": "EDF0F6",
+    "quote": "263779",
+    "quoteD": "1B2A5E",
+    "badge": [
+     "4A62A8",
+     "263779"
+    ]
+   },
+   "chart": [
+    "263779",
+    "8C97AB",
+    "5B8DEF",
+    "EC7B25",
+    "188644",
+    "4A5878"
+   ]
+  },
+  {
+   "id": "monsoon-teal",
+   "name": "Monsoon Teal",
+   "mode": "light",
+   "brand": [
+    "neutral"
+   ],
+   "mood": "Rain-cooled teal and slate glass: steady, operational, dependable.",
+   "fit": [
+    "operations",
+    "payments",
+    "settlement",
+    "runbook",
+    "general"
+   ],
+   "comps": [
+    "waves",
+    "iso",
+    "bento",
+    "arch"
+   ],
+   "pal": {
+    "a1": "0F7C8C",
+    "a2": "263779",
+    "a3": "1CC7B1",
+    "base": "FAFEFE"
+   },
+   "field": {
+    "glows": [
+     [
+      0.18,
+      0.64,
+      0.56,
+      "1CC7B1",
+      0.24
+     ],
+     [
+      0.86,
+      0.58,
+      0.46,
+      "5B8DEF",
+      0.2
+     ],
+     [
+      0.3,
+      0.98,
+      0.52,
+      "8AF4E4",
+      0.3
+     ],
+     [
+      0.84,
+      0.96,
+      0.48,
+      "263779",
+      0.1
+     ],
+     [
+      0.55,
+      0.8,
+      0.34,
+      "FFFFFF",
+      0.55
+     ]
+    ],
+    "ribbons": [
+     [
+      "1CC7B1",
+      0.18
+     ],
+     [
+      "5B8DEF",
+      0.14
+     ],
+     [
+      "0F7C8C",
+      0.1
+     ]
+    ],
+    "rings": "FFFFFF",
+    "dots": [
+     "08766A",
+     0.1
+    ]
+   },
+   "glass": {
+    "edge": "C3DFE0",
+    "shadow": "063A40",
+    "frost": [
+     "FFFFFF",
+     "EDF8F8"
+    ]
+   },
+   "orb": [
+    "138D9C",
+    "07505A"
+   ],
+   "doc": {
+    "title1": "1B2A5E",
+    "title2": "0B6E7C",
+    "subtitle": "17213A",
+    "month": "0B6E7C",
+    "num": "0F7C8C",
+    "head": "E3F3F4",
+    "rule": "0F7C8C",
+    "zebra": "F5FBFB",
+    "key": "EDF7F7",
+    "obs": "E8F0FD",
+    "quote": "0F7C8C",
+    "quoteD": "07505A",
+    "badge": [
+     "22A9B8",
+     "0B6E7C"
+    ]
+   },
+   "chart": [
+    "0F7C8C",
+    "263779",
+    "1CC7B1",
+    "EC7B25",
+    "188644",
+    "6D4BC9"
+   ]
+  },
+  {
+   "id": "rose-quartz",
+   "name": "Rose Quartz",
+   "mode": "light",
+   "brand": [
+    "neutral"
+   ],
+   "mood": "Blush and coral glass: warm and personal, for invitations, family and community work.",
+   "fit": [
+    "personal",
+    "invitation",
+    "family",
+    "community",
+    "festive",
+    "wedding"
+   ],
+   "comps": [
+    "orbs",
+    "arch",
+    "waves",
+    "network"
+   ],
+   "pal": {
+    "a1": "D9467A",
+    "a2": "FF9A7A",
+    "a3": "8F6DFF",
+    "base": "FFFBFC"
+   },
+   "field": {
+    "glows": [
+     [
+      0.18,
+      0.62,
+      0.56,
+      "FFB3C7",
+      0.36
+     ],
+     [
+      0.86,
+      0.58,
+      0.46,
+      "FFC6A8",
+      0.3
+     ],
+     [
+      0.3,
+      0.98,
+      0.52,
+      "FFD9E4",
+      0.4
+     ],
+     [
+      0.84,
+      0.96,
+      0.48,
+      "CDBEFF",
+      0.24
+     ],
+     [
+      0.55,
+      0.8,
+      0.34,
+      "FFFFFF",
+      0.6
+     ]
+    ],
+    "ribbons": [
+     [
+      "FF7FA3",
+      0.18
+     ],
+     [
+      "FFB08A",
+      0.18
+     ],
+     [
+      "B7A2FF",
+      0.12
+     ]
+    ],
+    "rings": "FFFFFF",
+    "dots": [
+     "B0305E",
+     0.08
+    ]
+   },
+   "glass": {
+    "edge": "F0D2DC",
+    "shadow": "5C1A33",
+    "frost": [
+     "FFFFFF",
+     "FFF2F6"
+    ]
+   },
+   "orb": [
+    "D9467A",
+    "7E1C42"
+   ],
+   "doc": {
+    "title1": "3A1A2C",
+    "title2": "B8335F",
+    "subtitle": "3A2A32",
+    "month": "B8335F",
+    "num": "C93A6C",
+    "head": "FBE9EF",
+    "rule": "D9467A",
+    "zebra": "FFF9FB",
+    "key": "FDF2F5",
+    "obs": "F4EFFD",
+    "quote": "D9467A",
+    "quoteD": "9E2A52",
+    "badge": [
+     "E86C95",
+     "B8335F"
+    ]
+   },
+   "chart": [
+    "D9467A",
+    "FF9A7A",
+    "8F6DFF",
+    "2F62C9",
+    "188644",
+    "C8961E"
+   ]
+  },
+  {
+   "id": "navy-glass",
+   "name": "Navy Glass",
+   "mode": "dark",
+   "brand": [
+    "neutral"
+   ],
+   "mood": "Deep navy glass with orange and green light: a confident document and cover look.",
+   "fit": [
+    "general",
+    "approach-note",
+    "specification",
+    "api",
+    "top-management",
+    "welfare"
+   ],
+   "comps": [
+    "iso",
+    "bento",
+    "orbs",
+    "arch"
+   ],
+   "pal": {
+    "a1": "5B8DEF",
+    "a2": "EC7B25",
+    "a3": "2FB868",
+    "base": "263779"
+   },
+   "canvas": [
+    "2F4594",
+    "263779",
+    "1B2A5E",
+    "0F1A40"
+   ],
+   "field": {
+    "glows": [
+     [
+      0.86,
+      0.1,
+      0.55,
+      "5B8DEF",
+      0.5
+     ],
+     [
+      0.08,
+      0.4,
+      0.45,
+      "2F62C9",
+      0.3
+     ],
+     [
+      0.92,
+      0.55,
+      0.4,
+      "EC7B25",
+      0.22
+     ],
+     [
+      0.12,
+      0.95,
+      0.45,
+      "188644",
+      0.22
+     ],
+     [
+      0.5,
+      0.7,
+      0.3,
+      "5B8DEF",
+      0.1
+     ]
+    ],
+    "ribbons": [
+     [
+      "5B7BD6",
+      0.3
+     ],
+     [
+      "EC7B25",
+      0.24
+     ],
+     [
+      "2FB868",
+      0.22
+     ]
+    ],
+    "rings": "FFFFFF",
+    "dots": [
+     "FFFFFF",
+     0.11
+    ],
+    "vignette": "020615"
+   },
+   "glass": {
+    "tint": "13235A",
+    "edge": "FFFFFF",
+    "shadow": "030A24"
+   },
+   "orb": [
+    "5B8DEF",
+    "1A3FB0"
+   ],
+   "text": {
+    "title": "FFFFFF",
+    "second": "C9D6F5",
+    "body": "DCE4F4",
+    "label": "A9B8DA",
+    "accent": "FFB27A"
+   },
+   "doc": {
+    "title1": "FFFFFF",
+    "title2": "C9D6F5",
+    "subtitle": "DCE4F4",
+    "month": "B35A13",
+    "num": "2F62C9",
+    "head": "E9EEF8",
+    "rule": "2F62C9",
+    "zebra": "F3F6FC",
+    "key": "EEF1F8",
+    "obs": "E8F0FD",
+    "quote": "EC7B25",
+    "quoteD": "B35A13",
+    "badge": [
+     "F4954A",
+     "D96A17"
+    ]
+   },
+   "chart": [
+    "5B8DEF",
+    "EC7B25",
+    "2FB868",
+    "8F6DFF",
+    "2EC5F0",
+    "F2B544"
+   ]
+  },
+  {
+   "id": "midnight-aurora",
+   "name": "Midnight Aurora",
+   "mode": "dark",
+   "brand": [
+    "neutral"
+   ],
+   "mood": "Keynote night sky with cyan, violet and gold aurora: the signature deck look.",
+   "fit": [
+    "deck",
+    "top-management",
+    "vision",
+    "launch",
+    "technology",
+    "general"
+   ],
+   "comps": [
+    "orbs",
+    "network",
+    "iso",
+    "waves"
+   ],
+   "pal": {
+    "a1": "3D7BFF",
+    "a2": "2EC5F0",
+    "a3": "F2B544",
+    "base": "06112A"
+   },
+   "canvas": [
+    "0B1B40",
+    "08163A",
+    "06112A",
+    "02050E"
+   ],
+   "field": {
+    "glows": [
+     [
+      0.84,
+      0.12,
+      0.55,
+      "2EC5F0",
+      0.3
+     ],
+     [
+      0.1,
+      0.85,
+      0.5,
+      "8F6DFF",
+      0.2
+     ],
+     [
+      0.55,
+      1.0,
+      0.45,
+      "1A3FB0",
+      0.35
+     ],
+     [
+      0.92,
+      0.6,
+      0.3,
+      "F2B544",
+      0.1
+     ],
+     [
+      0.3,
+      0.3,
+      0.3,
+      "3D7BFF",
+      0.12
+     ]
+    ],
+    "ribbons": [
+     [
+      "2EC5F0",
+      0.22
+     ],
+     [
+      "8F6DFF",
+      0.18
+     ],
+     [
+      "F2B544",
+      0.12
+     ]
+    ],
+    "rings": "FFFFFF",
+    "dots": [
+     "FFFFFF",
+     0.07
+    ],
+    "vignette": "000000"
+   },
+   "glass": {
+    "tint": "17294F",
+    "edge": "FFFFFF",
+    "shadow": "000000"
+   },
+   "orb": [
+    "3D7BFF",
+    "1A3FB0"
+   ],
+   "text": {
+    "title": "FFFFFF",
+    "second": "9DBEFF",
+    "body": "D6DFEE",
+    "label": "A6B6D2",
+    "accent": "FFDC8F"
+   },
+   "doc": {
+    "title1": "FFFFFF",
+    "title2": "9DBEFF",
+    "subtitle": "D6DFEE",
+    "month": "9C6408",
+    "num": "1A3FB0",
+    "head": "E7EEFC",
+    "rule": "3D7BFF",
+    "zebra": "F4F7FD",
+    "key": "EEF2FB",
+    "obs": "E6F7FC",
+    "quote": "3D7BFF",
+    "quoteD": "1A3FB0",
+    "badge": [
+     "F7C766",
+     "C88A12"
+    ]
+   },
+   "chart": [
+    "3D7BFF",
+    "2EC5F0",
+    "F2B544",
+    "8F6DFF",
+    "2FD08A",
+    "FF9A3C"
+   ]
+  },
+  {
+   "id": "obsidian-gold",
+   "name": "Obsidian Gold",
+   "mode": "dark",
+   "brand": [
+    "neutral"
+   ],
+   "mood": "Black glass lit with molten gold: luxury, awards, board and ceremony.",
+   "fit": [
+    "top-management",
+    "board",
+    "award",
+    "certificate",
+    "invitation",
+    "vision"
+   ],
+   "comps": [
+    "arch",
+    "orbs",
+    "network",
+    "waves"
+   ],
+   "pal": {
+    "a1": "F2B544",
+    "a2": "FFDC8F",
+    "a3": "B9C7DE",
+    "base": "0C0B10"
+   },
+   "canvas": [
+    "1D1A14",
+    "14120E",
+    "0C0B10",
+    "050407"
+   ],
+   "field": {
+    "glows": [
+     [
+      0.84,
+      0.12,
+      0.5,
+      "F2B544",
+      0.26
+     ],
+     [
+      0.1,
+      0.8,
+      0.45,
+      "9C6408",
+      0.24
+     ],
+     [
+      0.55,
+      1.0,
+      0.4,
+      "FFDC8F",
+      0.1
+     ],
+     [
+      0.2,
+      0.2,
+      0.35,
+      "B9C7DE",
+      0.06
+     ],
+     [
+      0.9,
+      0.7,
+      0.3,
+      "F2B544",
+      0.1
+     ]
+    ],
+    "ribbons": [
+     [
+      "F2B544",
+      0.26
+     ],
+     [
+      "FFDC8F",
+      0.14
+     ],
+     [
+      "B9C7DE",
+      0.08
+     ]
+    ],
+    "rings": "FFE7B0",
+    "dots": [
+     "FFE7B0",
+     0.06
+    ],
+    "vignette": "000000"
+   },
+   "glass": {
+    "tint": "2A2418",
+    "edge": "FFE7B0",
+    "shadow": "000000"
+   },
+   "orb": [
+    "F2B544",
+    "7A520A"
+   ],
+   "text": {
+    "title": "FFFFFF",
+    "second": "F3DFA8",
+    "body": "E6DFCF",
+    "label": "B8AE95",
+    "accent": "FFDC8F"
+   },
+   "doc": {
+    "title1": "FFFFFF",
+    "title2": "F3DFA8",
+    "subtitle": "E6DFCF",
+    "month": "9C6408",
+    "num": "9C6408",
+    "head": "F6EFDD",
+    "rule": "C8961E",
+    "zebra": "FDFBF5",
+    "key": "FAF5E8",
+    "obs": "F3F1EA",
+    "quote": "C8961E",
+    "quoteD": "8A5A08",
+    "badge": [
+     "DDB04A",
+     "A87A12"
+    ]
+   },
+   "chart": [
+    "F2B544",
+    "B9C7DE",
+    "FF9A3C",
+    "2FD08A",
+    "3D7BFF",
+    "C45CF2"
+   ]
+  },
+  {
+   "id": "deep-ocean",
+   "name": "Deep Ocean",
+   "mode": "dark",
+   "brand": [
+    "neutral"
+   ],
+   "mood": "Abyssal teal glass with bioluminescent cyan: data, depth and scale.",
+   "fit": [
+    "technology",
+    "data",
+    "architecture",
+    "operations",
+    "deck",
+    "security"
+   ],
+   "comps": [
+    "waves",
+    "bento",
+    "orbs",
+    "network"
+   ],
+   "pal": {
+    "a1": "1CC7B1",
+    "a2": "2EC5F0",
+    "a3": "3D7BFF",
+    "base": "041B2C"
+   },
+   "canvas": [
+    "073A55",
+    "05293F",
+    "041B2C",
+    "020C16"
+   ],
+   "field": {
+    "glows": [
+     [
+      0.84,
+      0.12,
+      0.52,
+      "1CC7B1",
+      0.3
+     ],
+     [
+      0.1,
+      0.82,
+      0.48,
+      "2EC5F0",
+      0.2
+     ],
+     [
+      0.55,
+      1.0,
+      0.45,
+      "0A6FA0",
+      0.35
+     ],
+     [
+      0.2,
+      0.25,
+      0.3,
+      "3D7BFF",
+      0.1
+     ],
+     [
+      0.9,
+      0.62,
+      0.3,
+      "8AF4E4",
+      0.1
+     ]
+    ],
+    "ribbons": [
+     [
+      "1CC7B1",
+      0.24
+     ],
+     [
+      "2EC5F0",
+      0.18
+     ],
+     [
+      "3D7BFF",
+      0.12
+     ]
+    ],
+    "rings": "C9FFF6",
+    "dots": [
+     "C9FFF6",
+     0.07
+    ],
+    "vignette": "00060C"
+   },
+   "glass": {
+    "tint": "0B3148",
+    "edge": "C9FFF6",
+    "shadow": "000408"
+   },
+   "orb": [
+    "1CC7B1",
+    "08766A"
+   ],
+   "text": {
+    "title": "FFFFFF",
+    "second": "A6ECFF",
+    "body": "D2E9EE",
+    "label": "93B6C2",
+    "accent": "8AF4E4"
+   },
+   "doc": {
+    "title1": "FFFFFF",
+    "title2": "A6ECFF",
+    "subtitle": "D2E9EE",
+    "month": "0B6E7C",
+    "num": "0F7C8C",
+    "head": "E3F3F4",
+    "rule": "0F7C8C",
+    "zebra": "F5FBFB",
+    "key": "EDF7F7",
+    "obs": "E6F7FC",
+    "quote": "0F7C8C",
+    "quoteD": "07505A",
+    "badge": [
+     "22A9B8",
+     "0B6E7C"
+    ]
+   },
+   "chart": [
+    "1CC7B1",
+    "2EC5F0",
+    "3D7BFF",
+    "F2B544",
+    "2FD08A",
+    "8F6DFF"
+   ]
+  },
+  {
+   "id": "royal-amethyst",
+   "name": "Royal Amethyst",
+   "mode": "dark",
+   "brand": [
+    "neutral"
+   ],
+   "mood": "Amethyst night glass with plum light and gold detail: regal, strategic, memorable.",
+   "fit": [
+    "vision",
+    "innovation",
+    "top-management",
+    "invitation",
+    "festive",
+    "deck"
+   ],
+   "comps": [
+    "network",
+    "arch",
+    "orbs",
+    "waves"
+   ],
+   "pal": {
+    "a1": "8F6DFF",
+    "a2": "C45CF2",
+    "a3": "F2B544",
+    "base": "140A30"
+   },
+   "canvas": [
+    "2A1660",
+    "1E0F48",
+    "140A30",
+    "07031A"
+   ],
+   "field": {
+    "glows": [
+     [
+      0.84,
+      0.12,
+      0.52,
+      "8F6DFF",
+      0.34
+     ],
+     [
+      0.1,
+      0.82,
+      0.48,
+      "C45CF2",
+      0.24
+     ],
+     [
+      0.55,
+      1.0,
+      0.45,
+      "4428B8",
+      0.35
+     ],
+     [
+      0.92,
+      0.6,
+      0.28,
+      "F2B544",
+      0.1
+     ],
+     [
+      0.25,
+      0.3,
+      0.3,
+      "3D7BFF",
+      0.1
+     ]
+    ],
+    "ribbons": [
+     [
+      "8F6DFF",
+      0.24
+     ],
+     [
+      "C45CF2",
+      0.18
+     ],
+     [
+      "F2B544",
+      0.12
+     ]
+    ],
+    "rings": "EADFFF",
+    "dots": [
+     "EADFFF",
+     0.07
+    ],
+    "vignette": "030010"
+   },
+   "glass": {
+    "tint": "2A1A5C",
+    "edge": "EADFFF",
+    "shadow": "02000A"
+   },
+   "orb": [
+    "8F6DFF",
+    "4428B8"
+   ],
+   "text": {
+    "title": "FFFFFF",
+    "second": "CDBEFF",
+    "body": "E2DCF2",
+    "label": "A99FC8",
+    "accent": "FFDC8F"
+   },
+   "doc": {
+    "title1": "FFFFFF",
+    "title2": "CDBEFF",
+    "subtitle": "E2DCF2",
+    "month": "5B3FC4",
+    "num": "6D4BC9",
+    "head": "EFEBFB",
+    "rule": "6D4BC9",
+    "zebra": "F9F8FE",
+    "key": "F3F0FC",
+    "obs": "F7EEFD",
+    "quote": "6D4BC9",
+    "quoteD": "4428B8",
+    "badge": [
+     "8E70E0",
+     "5B3FC4"
+    ]
+   },
+   "chart": [
+    "8F6DFF",
+    "C45CF2",
+    "F2B544",
+    "2EC5F0",
+    "2FD08A",
+    "FF9A3C"
+   ]
+  },
+  {
+   "id": "emerald-night",
+   "name": "Emerald Night",
+   "mode": "dark",
+   "brand": [
+    "neutral"
+   ],
+   "mood": "Forest-dark glass with emerald and gold light: prosperity, welfare at scale.",
+   "fit": [
+    "welfare",
+    "payments",
+    "agriculture",
+    "settlement",
+    "deck",
+    "sustainability"
+   ],
+   "comps": [
+    "waves",
+    "iso",
+    "arch",
+    "orbs"
+   ],
+   "pal": {
+    "a1": "2FD08A",
+    "a2": "1CC7B1",
+    "a3": "F2B544",
+    "base": "05261B"
+   },
+   "canvas": [
+    "0A3D2B",
+    "073123",
+    "05261B",
+    "02120C"
+   ],
+   "field": {
+    "glows": [
+     [
+      0.84,
+      0.12,
+      0.52,
+      "2FD08A",
+      0.28
+     ],
+     [
+      0.1,
+      0.82,
+      0.48,
+      "1CC7B1",
+      0.2
+     ],
+     [
+      0.55,
+      1.0,
+      0.45,
+      "0B7449",
+      0.35
+     ],
+     [
+      0.92,
+      0.6,
+      0.28,
+      "F2B544",
+      0.1
+     ],
+     [
+      0.25,
+      0.3,
+      0.3,
+      "A3F5CF",
+      0.08
+     ]
+    ],
+    "ribbons": [
+     [
+      "2FD08A",
+      0.24
+     ],
+     [
+      "1CC7B1",
+      0.16
+     ],
+     [
+      "F2B544",
+      0.12
+     ]
+    ],
+    "rings": "D4FFE9",
+    "dots": [
+     "D4FFE9",
+     0.07
+    ],
+    "vignette": "000A06"
+   },
+   "glass": {
+    "tint": "0C3A2A",
+    "edge": "D4FFE9",
+    "shadow": "000804"
+   },
+   "orb": [
+    "2FD08A",
+    "0B7449"
+   ],
+   "text": {
+    "title": "FFFFFF",
+    "second": "A3F5CF",
+    "body": "D6EDE2",
+    "label": "98BBA9",
+    "accent": "FFDC8F"
+   },
+   "doc": {
+    "title1": "FFFFFF",
+    "title2": "A3F5CF",
+    "subtitle": "D6EDE2",
+    "month": "0F7A4A",
+    "num": "188644",
+    "head": "E6F4EC",
+    "rule": "188644",
+    "zebra": "F6FBF8",
+    "key": "EEF7F2",
+    "obs": "E4F5F2",
+    "quote": "188644",
+    "quoteD": "0F6A3A",
+    "badge": [
+     "3DBE76",
+     "168A47"
+    ]
+   },
+   "chart": [
+    "2FD08A",
+    "1CC7B1",
+    "F2B544",
+    "3D7BFF",
+    "FF9A3C",
+    "8F6DFF"
+   ]
+  }
+ ]
+}

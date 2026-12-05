@@ -1,0 +1,33 @@
+{
+ "neutral": {
+  "name": "",
+  "short": "",
+  "logo": null,
+  "logoDark": null,
+  "darkLogoOn": "none",
+  "footer": "",
+  "copyright": "",
+  "bar": null,
+  "use": "No marks: client work where the client adds its own logo later, personal and community work."
+ },
+ "example": {
+  "name": "Example Organisation",
+  "short": "EXAMPLE",
+  "logo": "assets/your_logo.png",
+  "logoDark": "assets/your_logo_white.png",
+  "darkLogoOn": "plaque",
+  "footer": "Example Organisation",
+  "copyright": "Copyright {year} Example Organisation. All rights reserved.",
+  "bar": [
+   "1B2A5E",
+   "3D7BFF",
+   "2EC5F0"
+  ],
+  "barDark": [
+   "7C9CD6",
+   "3D7BFF",
+   "2EC5F0"
+  ],
+  "use": "Template for your own brand: copy this entry, rename the key, put your official logo files in brands/assets/. darkLogoOn: plaque (logo on a white glass plaque on dark covers), direct (white logo straight on dark), none."
+ }
+}

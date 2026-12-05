@@ -1,0 +1,17 @@
+{
+  "name": "glass-design-skills-runtime",
+  "private": true,
+  "description": "Node runtime for Opaline, the glass design skills (Word kits, glass art, sequence diagrams, decks).",
+  "author": "Aarish Bhesania (https://www.linkedin.com/in/aarishbhesania)",
+  "homepage": "https://github.com/bhesaniaaarish/glass-design-skills",
+  "license": "MIT",
+  "dependencies": {
+    "docx": "9.8.1",
+    "sharp": "0.35.4",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "react-icons": "5.7.0",
+    "pptxgenjs": "4.0.1",
+    "opentype.js": "1.3.4"
+  }
+}

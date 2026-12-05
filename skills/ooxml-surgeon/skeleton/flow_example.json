@@ -1,0 +1,92 @@
+{
+ "title": "Order with one-time code (illustrative fragment)",
+ "actors": [
+  "Customer",
+  "Mobile App",
+  "Gateway",
+  "Provider",
+  "Store"
+ ],
+ "steps": [
+  {
+   "n": 1,
+   "from": "Customer",
+   "to": "Mobile App",
+   "label": "Start checkout",
+   "kind": "request",
+   "pair": 10
+  },
+  {
+   "n": 2,
+   "from": "Mobile App",
+   "to": "Gateway",
+   "label": "CreateOrder",
+   "kind": "request",
+   "pair": 6
+  },
+  {
+   "n": 3,
+   "from": "Gateway",
+   "to": "Provider",
+   "label": "ReserveStock",
+   "kind": "request",
+   "pair": 5
+  },
+  {
+   "n": 4,
+   "from": "Provider",
+   "to": "Provider",
+   "label": "Hold stock for 12 minutes",
+   "kind": "self"
+  },
+  {
+   "n": 5,
+   "from": "Provider",
+   "to": "Gateway",
+   "label": "StockReserved",
+   "kind": "response"
+  },
+  {
+   "n": 6,
+   "from": "Gateway",
+   "to": "Mobile App",
+   "label": "OrderAccepted",
+   "kind": "response"
+  },
+  {
+   "from": "Gateway",
+   "to": "Provider",
+   "label": "Hold expires after 12 minutes",
+   "kind": "note"
+  },
+  {
+   "n": 7,
+   "from": "Gateway",
+   "to": "Store",
+   "label": "SendCode",
+   "kind": "request",
+   "pair": 8
+  },
+  {
+   "n": 8,
+   "from": "Store",
+   "to": "Gateway",
+   "label": "CodeSent",
+   "kind": "response"
+  },
+  {
+   "n": 9,
+   "from": "Gateway",
+   "to": "Gateway",
+   "label": "Limit check",
+   "kind": "self"
+  },
+  {
+   "n": 10,
+   "from": "Mobile App",
+   "to": "Customer",
+   "label": "Order confirmed",
+   "kind": "response"
+  }
+ ]
+}
