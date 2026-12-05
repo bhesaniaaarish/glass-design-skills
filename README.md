@@ -34,7 +34,7 @@ On any version, add the marketplace first:
 /plugin install opaline@opaline
 ```
 
-**Claude apps** (claude.ai, desktop, mobile): run `./tools/package_skills.sh` in a clone and upload each `dist/<skill>.skill` under Settings > Capabilities > Skills.
+**Claude apps** (claude.ai and desktop): download the `.skill` files from the [latest release](https://github.com/bhesaniaaarish/glass-design-skills/releases/latest), rename each to `.zip` if your browser asks for a ZIP, and upload it under Customize > Skills > + > Create skill > Upload a skill.
 
 **Everything, with the rendering runtime** (Claude Code, Cursor, Codex or any agent):
 ```
