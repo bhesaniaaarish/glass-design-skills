@@ -12,7 +12,7 @@
 <img src="https://img.shields.io/badge/works%20with-Claude%20%7C%20Claude%20Code%20%7C%20Cursor%20%7C%20Codex-3B82F6?style=for-the-badge&labelColor=1E1B4B" alt="Works with Claude, Claude Code, Cursor and Codex">
 <a href="https://www.linkedin.com/in/aarishbhesania"><img src="https://img.shields.io/badge/Follow-Aarish%20Bhesania-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="Follow Aarish Bhesania on LinkedIn"></a>
 <br>
-<a href="https://github.com/bhesaniaaarish/glass-design-skills/actions/workflows/smoke.yml"><img src="https://github.com/bhesaniaaarish/glass-design-skills/actions/workflows/smoke.yml/badge.svg" alt="Smoke test"></a>
+<a href="https://github.com/bhesaniaaarish/glass-design-skills/actions/workflows/smoke.yml"><img src="https://img.shields.io/github/actions/workflow/status/bhesaniaaarish/glass-design-skills/smoke.yml?branch=main&label=smoke%20test&style=flat-square" alt="Smoke test status"></a>
 <img src="https://img.shields.io/badge/Claude%20Code-plugin-D97757?style=flat-square" alt="Claude Code plugin">
 </p>
 
