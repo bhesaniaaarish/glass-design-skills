@@ -1,0 +1,30 @@
+name: Bug report
+description: Something rendered wrong or a script failed
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: "What happened"
+      description: "Include the prompt or command, the theme, and a screenshot if visual."
+    validations:
+      required: true
+  - type: dropdown
+    id: agent
+    attributes:
+      label: "Where you ran it"
+      options:
+        - "Claude Code"
+        - "Claude app (claude.ai, desktop or mobile)"
+        - "Another agent"
+        - "Command line"
+  - type: textarea
+    id: logs
+    attributes:
+      label: "Output or error"
+      render: shell
+  - type: input
+    id: env
+    attributes:
+      label: "Environment"
+      placeholder: "macOS 15, Node 20, Python 3.12"

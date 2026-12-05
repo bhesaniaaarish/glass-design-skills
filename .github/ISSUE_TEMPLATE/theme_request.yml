@@ -1,0 +1,26 @@
+name: Theme request
+description: Suggest a new glass theme
+title: "Theme: "
+labels: ["theme"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: "Theme name"
+      placeholder: "Coral Reef"
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: "Light or dark"
+      options:
+        - "Light"
+        - "Dark"
+  - type: textarea
+    id: mood
+    attributes:
+      label: "Mood and colours"
+      description: "Feeling, two or three colours, and where you would use it."
+    validations:
+      required: true

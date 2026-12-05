@@ -1,0 +1,27 @@
+name: smoke-test
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install skills and runtime
+        run: ./install.sh "$RUNNER_TEMP/skills"
+      - name: Check skill headers and plugin manifests
+        run: python3 tools/check_skills.py
+      - name: Smoke test
+        run: |
+          source "$RUNNER_TEMP/skills/skills.env"
+          bash tools/smoke_test.sh

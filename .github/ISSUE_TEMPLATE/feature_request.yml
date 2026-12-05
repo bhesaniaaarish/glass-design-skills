@@ -1,0 +1,11 @@
+name: Feature request
+description: A surface, layout or skill you would like
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: "What would you like Opaline to make?"
+      description: "An example or a sketch helps."
+    validations:
+      required: true
