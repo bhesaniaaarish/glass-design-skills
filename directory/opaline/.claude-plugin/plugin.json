@@ -1,0 +1,15 @@
+{
+  "name": "opaline",
+  "displayName": "Opaline",
+  "version": "1.0.0",
+  "description": "Glass design skills for Claude: 16 glass themes, editable PowerPoint decks, designed Word documents, posters, social art and sequence diagrams, with document, specification and research discipline.",
+  "author": {
+    "name": "Aarish Bhesania",
+    "url": "https://www.linkedin.com/in/aarishbhesania"
+  },
+  "homepage": "https://github.com/bhesaniaaarish/glass-design-skills",
+  "repository": "https://github.com/bhesaniaaarish/glass-design-skills",
+  "license": "MIT",
+  "keywords": ["design", "glassmorphism", "powerpoint", "word", "presentations", "documents", "diagrams", "posters"],
+  "icon": "./.claude-plugin/icon.png"
+}
