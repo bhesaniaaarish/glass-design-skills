@@ -6,7 +6,7 @@
   "homepage": "https://github.com/bhesaniaaarish/glass-design-skills",
   "license": "MIT",
   "dependencies": {
-    "docx": "9.8.1",
+    "docx": "9.18.0",
     "sharp": "0.35.6",
     "react": "19.2.8",
     "react-dom": "19.2.8",
