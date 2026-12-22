@@ -601,8 +601,7 @@ def build(spec_path, out_dir=None, run_doc_gate=True):
 def find_doc_gate():
     here = os.path.dirname(os.path.abspath(__file__))
     for p in [os.path.join(here, "..", "..", "ooxml-surgeon", "scripts", "doc_gate.py"),
-              "/mnt/skills/user/ooxml-surgeon/scripts/doc_gate.py",
-              "/home/claude/doc_gate.py"]:
+              "/mnt/skills/user/ooxml-surgeon/scripts/doc_gate.py"]:
         if os.path.exists(p):
             return os.path.abspath(p)
     return None

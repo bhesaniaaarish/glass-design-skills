@@ -1,0 +1,854 @@
+{
+ "title": "Opaline gallery",
+ "author": "Aarish Bhesania",
+ "brand": "opaline",
+ "front": false,
+ "slides": [
+  {
+   "page": "cover",
+   "size": 80,
+   "title": "Every kind of\n**chart and drawing**",
+   "lead": "Small samples of what one content file can draw. Each opens to a full page.",
+   "control": [
+    [
+     "Author",
+     "Aarish Bhesania"
+    ],
+    [
+     "Status",
+     "Sample"
+    ],
+    [
+     "Version",
+     "2.0"
+    ],
+    [
+     "Date",
+     "22 December 2026"
+    ]
+   ],
+   "card": "In this file",
+   "key": "Count",
+   "points": [
+    [
+     "12",
+     "charts",
+     "Live, with their data",
+     [
+      12,
+      12
+     ]
+    ],
+    [
+     "12",
+     "drawings",
+     "Boxes and lines you can move",
+     [
+      12,
+      12
+     ]
+    ],
+    [
+     "20",
+     "kinds of page",
+     "In the platform sample",
+     [
+      20,
+      20
+     ],
+     "hot"
+    ]
+   ]
+  },
+  {
+   "page": "kinds",
+   "title": "Any number, **in the chart that suits it**",
+   "lead": "All but the gauge are live charts. Right-click, choose Edit Data, and they redraw.",
+   "across": 4,
+   "items": [
+    {
+     "name": "Column",
+     "kind": "column",
+     "cats": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f"
+     ],
+     "series": [
+      [
+       "A",
+       [
+        3,
+        4,
+        3.6,
+        5,
+        4.6,
+        6
+       ]
+      ]
+     ],
+     "focus": 5
+    },
+    {
+     "name": "Stacked",
+     "kind": "stacked",
+     "cats": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f"
+     ],
+     "series": [
+      [
+       "A",
+       [
+        3,
+        4,
+        3,
+        5,
+        4,
+        5
+       ]
+      ],
+      [
+       "B",
+       [
+        2,
+        1,
+        2,
+        2,
+        3,
+        3
+       ]
+      ],
+      [
+       "C",
+       [
+        1,
+        2,
+        1,
+        1,
+        2,
+        2
+       ]
+      ]
+     ]
+    },
+    {
+     "name": "Bar",
+     "kind": "bar",
+     "cats": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+     ],
+     "series": [
+      [
+       "A",
+       [
+        9,
+        7,
+        5,
+        4,
+        2
+       ]
+      ]
+     ],
+     "focus": 0
+    },
+    {
+     "name": "Column and line",
+     "kind": "column",
+     "cats": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f"
+     ],
+     "series": [
+      [
+       "A",
+       [
+        3,
+        4,
+        3.6,
+        5,
+        4.6,
+        6
+       ]
+      ],
+      [
+       "L",
+       [
+        5.6,
+        5,
+        4.8,
+        3.6,
+        3,
+        2.4
+       ]
+      ]
+     ],
+     "lines": {
+      "L": [
+       "a3",
+       2.5
+      ]
+     }
+    },
+    {
+     "name": "Line",
+     "kind": "line",
+     "cats": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g",
+      "h"
+     ],
+     "series": [
+      [
+       "A",
+       [
+        2,
+        3,
+        2.6,
+        4,
+        4.4,
+        5,
+        5.8,
+        6.4
+       ]
+      ],
+      [
+       "B",
+       [
+        2,
+        2.3,
+        2.5,
+        2.6,
+        3,
+        3.1,
+        3.3,
+        3.6
+       ]
+      ]
+     ],
+     "focus": 0
+    },
+    {
+     "name": "Area",
+     "kind": "area",
+     "cats": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g",
+      "h"
+     ],
+     "series": [
+      [
+       "A",
+       [
+        2,
+        3,
+        2.6,
+        4,
+        4.4,
+        5,
+        5.8,
+        6.4
+       ]
+      ]
+     ]
+    },
+    {
+     "name": "Stacked area",
+     "kind": "stackarea",
+     "cats": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g",
+      "h"
+     ],
+     "series": [
+      [
+       "A",
+       [
+        2,
+        3,
+        2.6,
+        4,
+        4.4,
+        5,
+        5.8,
+        6.4
+       ]
+      ],
+      [
+       "B",
+       [
+        1,
+        1.3,
+        1.6,
+        1.4,
+        2,
+        2.2,
+        2.1,
+        2.6
+       ]
+      ],
+      [
+       "C",
+       [
+        0.6,
+        0.8,
+        1,
+        1.1,
+        1.2,
+        1.5,
+        1.6,
+        1.9
+       ]
+      ]
+     ]
+    },
+    {
+     "name": "Doughnut",
+     "kind": "doughnut",
+     "cats": [
+      "a",
+      "b",
+      "c",
+      "d"
+     ],
+     "series": [
+      [
+       "A",
+       [
+        46,
+        27,
+        16,
+        11
+       ]
+      ]
+     ]
+    },
+    {
+     "name": "Radar",
+     "kind": "radar",
+     "cats": [
+      "Speed",
+      "Cost",
+      "Reach",
+      "Safety",
+      "Ease"
+     ],
+     "series": [
+      [
+       "A",
+       [
+        8,
+        6,
+        7,
+        9,
+        8
+       ]
+      ],
+      [
+       "B",
+       [
+        5,
+        8,
+        6,
+        6,
+        4
+       ]
+      ]
+     ]
+    },
+    {
+     "name": "Scatter",
+     "kind": "scatter",
+     "series": [
+      [
+       "A",
+       [
+        [
+         1,
+         1.0
+        ],
+        [
+         2,
+         2.5
+        ],
+        [
+         2.6,
+         2.5
+        ],
+        [
+         3.4,
+         3.7
+        ],
+        [
+         4.1,
+         4.2
+        ],
+        [
+         5,
+         3.3
+        ],
+        [
+         5.6,
+         3.6
+        ],
+        [
+         6.4,
+         6.4
+        ],
+        [
+         7.2,
+         5.4
+        ],
+        [
+         8.1,
+         5.9
+        ],
+        [
+         8.8,
+         8.5
+        ]
+       ]
+      ],
+      [
+       "B",
+       [
+        [
+         1.6,
+         7.1
+        ],
+        [
+         3,
+         7.2
+        ],
+        [
+         4.6,
+         5.7
+        ],
+        [
+         6,
+         5.3
+        ],
+        [
+         7.6,
+         3.5
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "name": "Bubble",
+     "kind": "bubble",
+     "series": [
+      [
+       "A",
+       [
+        [
+         2,
+         3,
+         5
+        ],
+        [
+         4,
+         6,
+         9
+        ],
+        [
+         7,
+         5,
+         4
+        ]
+       ]
+      ],
+      [
+       "B",
+       [
+        [
+         5.5,
+         2.4,
+         7
+        ],
+        [
+         8,
+         7.6,
+         6
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "name": "Gauge",
+     "kind": "sketch",
+     "draw": "gauge",
+     "value": 0.82,
+     "text": "82%"
+    }
+   ],
+   "note": "Sample figures.",
+   "lead_docx": "Twelve ways to show a number. The PowerPoint and Excel files hold the live charts."
+  },
+  {
+   "page": "kinds",
+   "title": "Any idea, **drawn from a list of words**",
+   "lead": "Give the boxes and what joins them. Places, order and lines are worked out for you, and every box can be moved.",
+   "across": 4,
+   "items": [
+    {
+     "name": "Sequence",
+     "kind": "sketch",
+     "draw": "seq",
+     "parts": [
+      "App",
+      "Gateway",
+      "Shop"
+     ]
+    },
+    {
+     "name": "Swimlanes",
+     "kind": "sketch",
+     "draw": "lanes",
+     "parts": [
+      "Ask",
+      "Check",
+      "Match",
+      "Send",
+      "Done"
+     ]
+    },
+    {
+     "name": "Flow",
+     "kind": "graph",
+     "nodes": [
+      {
+       "id": "a",
+       "text": "Start",
+       "kind": "start"
+      },
+      {
+       "id": "b",
+       "text": "Check"
+      },
+      {
+       "id": "c",
+       "text": "Fix"
+      },
+      {
+       "id": "d",
+       "text": "Done",
+       "kind": "primary"
+      }
+     ],
+     "edges": [
+      [
+       "a",
+       "b"
+      ],
+      [
+       "b",
+       "c"
+      ],
+      [
+       "c",
+       "d"
+      ]
+     ],
+     "nw": 0.52
+    },
+    {
+     "name": "Organisation",
+     "kind": "graph",
+     "nodes": [
+      {
+       "id": "a",
+       "text": "Head",
+       "kind": "primary"
+      },
+      {
+       "id": "b",
+       "text": "Design"
+      },
+      {
+       "id": "c",
+       "text": "Build"
+      },
+      {
+       "id": "d",
+       "text": "App"
+      },
+      {
+       "id": "e",
+       "text": "Core"
+      },
+      {
+       "id": "f",
+       "text": "Data"
+      }
+     ],
+     "edges": [
+      [
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "c"
+      ],
+      [
+       "b",
+       "d"
+      ],
+      [
+       "c",
+       "e"
+      ],
+      [
+       "c",
+       "f"
+      ]
+     ],
+     "nh": 0.27
+    },
+    {
+     "name": "Mind map",
+     "kind": "sketch",
+     "draw": "mind",
+     "core": "New service",
+     "parts": [
+      "Speed",
+      "Safety",
+      "Reach",
+      "Cost",
+      "Trust",
+      "Growth"
+     ]
+    },
+    {
+     "name": "Cycle",
+     "kind": "sketch",
+     "draw": "cycle",
+     "parts": [
+      "Plan",
+      "Build",
+      "Test",
+      "Learn"
+     ]
+    },
+    {
+     "name": "Timeline",
+     "kind": "sketch",
+     "draw": "time",
+     "parts": [
+      [
+       "Design",
+       "Jan"
+      ],
+      [
+       "Pilot",
+       "Mar"
+      ],
+      [
+       "Launch",
+       "May"
+      ]
+     ]
+    },
+    {
+     "name": "Priorities",
+     "kind": "sketch",
+     "draw": "quad",
+     "parts": [
+      "Do now",
+      "Plan",
+      "Hand over",
+      "Drop"
+     ],
+     "dots": [
+      [
+       0.3,
+       0.32,
+       0.2
+      ],
+      [
+       0.72,
+       0.36,
+       0.15
+      ],
+      [
+       0.24,
+       0.78,
+       0.13
+      ]
+     ]
+    },
+    {
+     "name": "Overlap",
+     "kind": "sketch",
+     "draw": "venn",
+     "parts": [
+      "Fast",
+      "Safe",
+      "Aim"
+     ]
+    },
+    {
+     "name": "Treemap",
+     "kind": "sketch",
+     "draw": "tree",
+     "parts": [
+      [
+       "In store",
+       46
+      ],
+      [
+       "Online",
+       27
+      ],
+      [
+       "Goods",
+       16
+      ],
+      [
+       "People",
+       11
+      ]
+     ]
+    },
+    {
+     "name": "Network",
+     "kind": "graph",
+     "nodes": [
+      {
+       "id": "a",
+       "text": "App"
+      },
+      {
+       "id": "b",
+       "text": "Web"
+      },
+      {
+       "id": "c",
+       "text": "Hub",
+       "kind": "primary"
+      },
+      {
+       "id": "d",
+       "text": "Shop"
+      },
+      {
+       "id": "e",
+       "text": "Van"
+      },
+      {
+       "id": "f",
+       "text": "Depot"
+      }
+     ],
+     "edges": [
+      [
+       "a",
+       "c"
+      ],
+      [
+       "b",
+       "c"
+      ],
+      [
+       "c",
+       "d"
+      ],
+      [
+       "c",
+       "e"
+      ],
+      [
+       "c",
+       "f"
+      ]
+     ],
+     "nh": 0.26,
+     "nw": 0.52
+    },
+    {
+     "name": "Decision",
+     "kind": "graph",
+     "nodes": [
+      {
+       "id": "a",
+       "text": "Need",
+       "kind": "start"
+      },
+      {
+       "id": "b",
+       "text": "Safe"
+      },
+      {
+       "id": "c",
+       "text": "Risky"
+      },
+      {
+       "id": "d",
+       "text": "Go",
+       "kind": "primary"
+      },
+      {
+       "id": "e",
+       "text": "Stop",
+       "kind": "hot"
+      }
+     ],
+     "edges": [
+      [
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "c"
+      ],
+      [
+       "b",
+       "d"
+      ],
+      [
+       "c",
+       "e"
+      ]
+     ],
+     "nw": 0.52
+    }
+   ],
+   "note": "Small samples. Each opens to a full page."
+  }
+ ]
+}

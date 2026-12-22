@@ -124,7 +124,7 @@ function shade(h, f) {
 // actor colour and glyph by role words in the name
 const ROLE = [
   [/bank|psp|issuer|acquir|provider/i, '2F62C9', 'bank'], [/switch|gateway|\bhub\b|platform|router/i, '263779', 'hub'],
-  [/nic|gov|ministry|pfms|department|state/i, '188644', 'gov'], [/merchant|fps|store|shop|training partner/i, 'EC7B25', 'store'],
+  [/nic|gov|ministry|department|state/i, '188644', 'gov'], [/merchant|fps|store|shop|training partner/i, 'EC7B25', 'store'],
   [/app|wallet|member|user|customer|payer|payee|learner|mobile|cl\b/i, '0F7C8C', 'phone'],
   [/pas|validation|rule|vs\b/i, '6D4BC9', 'check'], [/dtsp|ledger|dlt|kms|abas|tos/i, '1B2A5E', 'ledger'],
 ];

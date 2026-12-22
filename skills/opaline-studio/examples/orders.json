@@ -1,0 +1,3660 @@
+{
+ "title": "Same-day order platform",
+ "author": "Aarish Bhesania",
+ "compare": "last quarter",
+ "brand": "opaline",
+ "front": false,
+ "slides": [
+  {
+   "page": "cover",
+   "title": "Ordered in\n**1.8 seconds**",
+   "size": 80,
+   "lead": "How the order platform works, where the time and the parcels go, and three decisions for the next two quarters.",
+   "control": [
+    [
+     "Author",
+     "Aarish Bhesania"
+    ],
+    [
+     "Status",
+     "Draft for review"
+    ],
+    [
+     "Version",
+     "1.0"
+    ],
+    [
+     "Date",
+     "22 December 2026"
+    ]
+   ],
+   "card": "What changed this quarter",
+   "points": [
+    [
+     "47.2 m",
+     "orders",
+     "Up 38% on the last quarter",
+     [
+      34.2,
+      47.2
+     ]
+    ],
+    [
+     "0.60%",
+     "fail",
+     "Half of last quarter's 1.20%",
+     [
+      1.2,
+      0.6
+     ]
+    ],
+    [
+     "1.8 s",
+     "to confirm",
+     "From 2.5 seconds",
+     [
+      2.5,
+      1.8
+     ],
+     "hot"
+    ],
+    [
+     "61%",
+     "of the wait",
+     "Is spent on stock and courier",
+     [
+      56,
+      61,
+      100
+     ]
+    ]
+   ],
+   "key": "Grey: last quarter"
+  },
+  {
+   "page": "moment",
+   "value": "1.8",
+   "unit": "seconds",
+   "title": "An order is now **0.7 seconds faster**",
+   "lead": "Every stage is shorter. Notices fell the most: 440 to 240 ms.",
+   "tick": 500,
+   "rows": [
+    {
+     "name": "Last quarter",
+     "when": "July to September",
+     "parts": [
+      [
+       "App",
+       240
+      ],
+      [
+       "Gateway",
+       420
+      ],
+      [
+       "Stock",
+       760
+      ],
+      [
+       "Courier",
+       640
+      ],
+      [
+       "Notices",
+       440
+      ]
+     ]
+    },
+    {
+     "name": "This quarter",
+     "when": "October to December",
+     "parts": [
+      [
+       "App",
+       180
+      ],
+      [
+       "Gateway",
+       280
+      ],
+      [
+       "Stock",
+       620
+      ],
+      [
+       "Courier",
+       480
+      ],
+      [
+       "Notices",
+       240
+      ]
+     ]
+    }
+   ],
+   "focus": [
+    "Stock",
+    "Courier"
+   ],
+   "saved": "0.7 s saved",
+   "note": "Sample figures. Middle value of all orders. Numbers between the bars are milliseconds saved."
+  },
+  {
+   "page": "sequence",
+   "title": "Stock and courier take **1.1 of the 1.8 seconds**",
+   "lead": "Every message is drawn where it happens, with the time it uses on the right. Step 5 is the longest wait.",
+   "total": 1800,
+   "actors": [
+    {
+     "name": "Customer",
+     "role": "Scans, orders",
+     "icon": "user"
+    },
+    {
+     "name": "Shop app",
+     "role": "Starts",
+     "icon": "device-mobile"
+    },
+    {
+     "name": "Gateway",
+     "role": "Routes",
+     "icon": "share-network",
+     "main": true
+    },
+    {
+     "name": "Stock",
+     "role": "Reserves",
+     "icon": "package"
+    },
+    {
+     "name": "Courier",
+     "role": "Books",
+     "icon": "bicycle"
+    }
+   ],
+   "phases": [
+    [
+     "Request",
+     0,
+     2
+    ],
+    [
+     "Reserve",
+     3,
+     4
+    ],
+    [
+     "Book",
+     5,
+     6
+    ],
+    [
+     "Confirm",
+     7,
+     8
+    ]
+   ],
+   "messages": [
+    [
+     0,
+     1,
+     "Scan and approve",
+     "",
+     120,
+     ""
+    ],
+    [
+     1,
+     2,
+     "Send order",
+     "POST /orders",
+     90,
+     ""
+    ],
+    [
+     2,
+     1,
+     "Accepted",
+     "202",
+     50,
+     "reply"
+    ],
+    [
+     2,
+     3,
+     "Hold the item",
+     "POST /holds",
+     70,
+     ""
+    ],
+    [
+     3,
+     2,
+     "Item held",
+     "200",
+     620,
+     "reply"
+    ],
+    [
+     2,
+     4,
+     "Book a courier",
+     "POST /trips",
+     80,
+     ""
+    ],
+    [
+     4,
+     2,
+     "Courier booked",
+     "200",
+     480,
+     "reply"
+    ],
+    [
+     2,
+     1,
+     "Final result",
+     "PLACED",
+     150,
+     "reply"
+    ],
+    [
+     1,
+     0,
+     "Placed, with receipt",
+     "",
+     140,
+     "reply"
+    ]
+   ],
+   "focus": [
+    3,
+    4
+   ],
+   "focus_name": "Stock and courier",
+   "note": "Sample flow. Names, paths and times are illustrative."
+  },
+  {
+   "page": "lanes",
+   "title": "Only **4 in 100** returns wait for a person",
+   "lead": "The match runs in two seconds. When it fails, one manual step adds a full working day.",
+   "cols": 6,
+   "phases": [
+    [
+     "Raise",
+     "under 1 minute",
+     0,
+     1
+    ],
+    [
+     "Check",
+     "2 seconds, or 1 day by hand",
+     2,
+     3
+    ],
+    [
+     "Send back",
+     "under 1 hour",
+     4,
+     5
+    ]
+   ],
+   "lanes": [
+    {
+     "name": "Customer",
+     "note": "Asks and receives",
+     "icon": "user"
+    },
+    {
+     "name": "Shop",
+     "note": "Confirms, reviews",
+     "icon": "storefront"
+    },
+    {
+     "name": "Platform",
+     "note": "Matches, decides",
+     "icon": "database"
+    },
+    {
+     "name": "Courier hub",
+     "note": "Moves the parcel",
+     "icon": "bicycle"
+    }
+   ],
+   "nodes": [
+    {
+     "id": "a",
+     "lane": 0,
+     "col": 0,
+     "text": "Ask to return",
+     "sub": "In the app",
+     "meta": "20 s",
+     "kind": "start"
+    },
+    {
+     "id": "b",
+     "lane": 1,
+     "col": 1,
+     "text": "Confirm return",
+     "sub": "Scan the item",
+     "meta": "30 s",
+     "icon": "qr-code"
+    },
+    {
+     "id": "c",
+     "lane": 2,
+     "col": 2,
+     "text": "Match the order",
+     "sub": "By reference",
+     "meta": "1 s",
+     "icon": "compass"
+    },
+    {
+     "id": "d",
+     "lane": 2,
+     "col": 3,
+     "text": "Match found?",
+     "sub": "96 yes, 4 no",
+     "meta": "1 s",
+     "kind": "decision"
+    },
+    {
+     "id": "e",
+     "lane": 1,
+     "col": 3,
+     "text": "Manual review",
+     "sub": "Shop team",
+     "kind": "hot",
+     "meta": "+ 1 day"
+    },
+    {
+     "id": "f",
+     "lane": 2,
+     "col": 4,
+     "text": "Send new item",
+     "sub": "Same address",
+     "meta": "1 s",
+     "kind": "primary",
+     "icon": "arrow-right"
+    },
+    {
+     "id": "g",
+     "lane": 3,
+     "col": 4,
+     "text": "Deliver",
+     "sub": "Bike or van",
+     "meta": "50 min",
+     "icon": "path"
+    },
+    {
+     "id": "h",
+     "lane": 0,
+     "col": 5,
+     "text": "Swap done",
+     "sub": "With a notice",
+     "meta": "Done",
+     "kind": "end"
+    }
+   ],
+   "links": [
+    {
+     "a": "a",
+     "b": "b",
+     "side": [
+      3,
+      0
+     ],
+     "flow": "main"
+    },
+    {
+     "a": "b",
+     "b": "c",
+     "side": [
+      3,
+      0
+     ],
+     "flow": "main"
+    },
+    {
+     "a": "c",
+     "b": "d",
+     "flow": "main"
+    },
+    {
+     "a": "d",
+     "b": "e",
+     "side": [
+      0,
+      2
+     ],
+     "flow": "hot",
+     "text": "No"
+    },
+    {
+     "a": "d",
+     "b": "f",
+     "flow": "main",
+     "text": "Yes"
+    },
+    {
+     "a": "e",
+     "b": "f",
+     "side": [
+      3,
+      0
+     ],
+     "flow": "hot"
+    },
+    {
+     "a": "f",
+     "b": "g",
+     "side": [
+      2,
+      0
+     ],
+     "flow": "main"
+    },
+    {
+     "a": "g",
+     "b": "h",
+     "side": [
+      3,
+      2
+     ],
+     "flow": "main"
+    }
+   ],
+   "note": "Sample process."
+  },
+  {
+   "page": "stack",
+   "title": "Four layers. **One record** of stock.",
+   "lead": "Anything may ask. Only the stock book may move an item, so every count can be rebuilt from one place.",
+   "facts": [
+    [
+     "640",
+     "orders a second, the tested limit"
+    ],
+    [
+     "99.98%",
+     "of the quarter the service was up"
+    ],
+    [
+     "0",
+     "items moved outside the stock book"
+    ]
+   ],
+   "across": [
+    [
+     "shield-check",
+     "Security",
+     "Keys, limits, alerts"
+    ],
+    [
+     "chart-line-up",
+     "Monitoring",
+     "Every call traced"
+    ],
+    [
+     "file-text",
+     "Audit",
+     "Kept ten years"
+    ],
+    [
+     "arrows-clockwise",
+     "Recovery",
+     "Second site, live"
+    ]
+   ],
+   "tiers": [
+    {
+     "name": "Channels",
+     "note": "where it starts",
+     "load": "640",
+     "unit": "a second, tested",
+     "items": [
+      {
+       "id": "a1",
+       "col": 0,
+       "text": "Mobile app",
+       "sub": "Orders by code",
+       "meta": "74%",
+       "icon": "device-mobile",
+       "kind": "primary"
+      },
+      {
+       "id": "a2",
+       "col": 1,
+       "text": "Shop portal",
+       "sub": "Shop accounts",
+       "meta": "15%",
+       "icon": "storefront"
+      },
+      {
+       "id": "a3",
+       "col": 2,
+       "text": "Partner API",
+       "sub": "Other apps",
+       "meta": "11%",
+       "icon": "code"
+      }
+     ]
+    },
+    {
+     "name": "Services",
+     "note": "what decides",
+     "load": "90 ms",
+     "unit": "to decide",
+     "items": [
+      {
+       "id": "b2",
+       "col": 0,
+       "text": "Orders",
+       "sub": "Route and retry",
+       "icon": "path",
+       "kind": "primary"
+      },
+      {
+       "id": "b3",
+       "col": 1,
+       "text": "Safety",
+       "sub": "Live score",
+       "icon": "target"
+      },
+      {
+       "id": "b1",
+       "col": 2,
+       "text": "Identity",
+       "sub": "Sign-in",
+       "icon": "user"
+      },
+      {
+       "id": "b4",
+       "col": 3,
+       "text": "Notices",
+       "sub": "Push and SMS",
+       "icon": "chat-circle"
+      }
+     ]
+    },
+    {
+     "name": "Core",
+     "note": "what records",
+     "load": "1",
+     "unit": "record of items",
+     "items": [
+      {
+       "id": "c1",
+       "col": 0,
+       "text": "Stock book",
+       "sub": "Every movement",
+       "icon": "database",
+       "kind": "hot"
+      },
+      {
+       "id": "c2",
+       "col": 1,
+       "text": "Restock",
+       "sub": "Each half hour",
+       "icon": "package"
+      },
+      {
+       "id": "c3",
+       "col": 2,
+       "text": "Reports",
+       "sub": "Daily close",
+       "icon": "chart-bar"
+      }
+     ]
+    },
+    {
+     "name": "Couriers",
+     "note": "where it goes",
+     "load": "3",
+     "unit": "routes",
+     "items": [
+      {
+       "id": "d1",
+       "col": 0,
+       "text": "Bike",
+       "sub": "Within the hour",
+       "meta": "80%",
+       "icon": "bicycle",
+       "kind": "primary"
+      },
+      {
+       "id": "d2",
+       "col": 1,
+       "text": "Van",
+       "sub": "Large items",
+       "meta": "12%",
+       "icon": "truck"
+      },
+      {
+       "id": "d3",
+       "col": 2,
+       "text": "Locker",
+       "sub": "Collect later",
+       "meta": "8%",
+       "icon": "lock-simple"
+      }
+     ]
+    }
+   ],
+   "links": [
+    [
+     "a1",
+     "b2",
+     [
+      2,
+      0
+     ],
+     1
+    ],
+    [
+     "b2",
+     "c1",
+     [
+      2,
+      0
+     ],
+     1
+    ],
+    [
+     "c1",
+     "d1",
+     [
+      2,
+      0
+     ],
+     1
+    ],
+    [
+     "b2",
+     "b3",
+     [
+      3,
+      1
+     ]
+    ],
+    [
+     "c1",
+     "c2",
+     [
+      3,
+      1
+     ]
+    ],
+    [
+     "c2",
+     "c3",
+     [
+      3,
+      1
+     ]
+    ]
+   ],
+   "note": "Sample architecture."
+  },
+  {
+   "page": "arch",
+   "title": "Every order crosses **four zones**, in one line",
+   "lead": "Read the bold line from left to right. Only the stock book may move an item, and it sits in the closed zone.",
+   "tree": {
+    "dir": "col",
+    "gap": 0.3,
+    "kids": [
+     {
+      "dir": "row",
+      "w": 2.0,
+      "gap": 0.52,
+      "kids": [
+       {
+        "name": "Outside",
+        "icon": "globe-hemisphere-west",
+        "kind": "outside",
+        "w": 1.55,
+        "rows": 3,
+        "nodes": [
+         {
+          "id": "m",
+          "text": "Mobile app",
+          "sub": "74% of traffic",
+          "icon": "device-mobile",
+          "r": 0
+         },
+         {
+          "id": "t",
+          "text": "Shop portal",
+          "sub": "15%",
+          "icon": "storefront",
+          "r": 1
+         },
+         {
+          "id": "x",
+          "text": "Partner API",
+          "sub": "11%",
+          "icon": "code",
+          "r": 2
+         }
+        ]
+       },
+       {
+        "name": "Edge",
+        "icon": "shield-check",
+        "w": 1.6,
+        "rows": 2,
+        "nodes": [
+         {
+          "id": "i",
+          "text": "Identity",
+          "sub": "Device and person",
+          "icon": "user",
+          "meta": "12 ms",
+          "r": 0
+         },
+         {
+          "id": "g",
+          "text": "Gateway",
+          "sub": "One way in",
+          "icon": "share-network",
+          "meta": "18 ms",
+          "kind": "primary",
+          "r": 1
+         }
+        ]
+       },
+       {
+        "name": "Services",
+        "note": "private",
+        "icon": "gear",
+        "w": 3.5,
+        "cols": 2,
+        "rows": 2,
+        "nodes": [
+         {
+          "id": "r",
+          "text": "Safety",
+          "sub": "Limits and rules",
+          "icon": "target",
+          "meta": "30 ms",
+          "c": 0,
+          "r": 0
+         },
+         {
+          "id": "y",
+          "text": "Retry",
+          "sub": "Three tries at most",
+          "icon": "clock",
+          "c": 1,
+          "r": 0
+         },
+         {
+          "id": "p",
+          "text": "Orders",
+          "sub": "Decides and routes",
+          "icon": "receipt",
+          "meta": "60 ms",
+          "kind": "primary",
+          "c": 0,
+          "r": 1
+         },
+         {
+          "id": "o",
+          "text": "Trip planner",
+          "sub": "Picks a free courier",
+          "icon": "path",
+          "c": 1,
+          "r": 1
+         }
+        ]
+       },
+       {
+        "name": "Couriers",
+        "icon": "bicycle",
+        "kind": "outside",
+        "w": 1.65,
+        "rows": 2,
+        "nodes": [
+         {
+          "id": "c",
+          "text": "Van",
+          "sub": "Large items",
+          "icon": "truck",
+          "meta": "12%",
+          "r": 0
+         },
+         {
+          "id": "b",
+          "text": "Bike",
+          "sub": "Within the hour",
+          "icon": "bicycle",
+          "meta": "80%",
+          "kind": "primary",
+          "r": 1
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Records",
+      "note": "closed, no outside access",
+      "icon": "lock-simple",
+      "kind": "safe",
+      "w": 1.0,
+      "cols": 5,
+      "nodes": [
+       {
+        "id": "v",
+        "text": "Access log",
+        "sub": "Kept ten years",
+        "icon": "file-text",
+        "under": "g"
+       },
+       {
+        "id": "l",
+        "text": "Stock book",
+        "sub": "Written once",
+        "icon": "database",
+        "kind": "hot",
+        "meta": "94.4 m",
+        "under": "p"
+       },
+       {
+        "id": "e",
+        "text": "Event stream",
+        "sub": "In order",
+        "icon": "lightning",
+        "under": "o"
+       },
+       {
+        "id": "n",
+        "text": "Notices",
+        "sub": "Push and SMS",
+        "icon": "chat-circle",
+        "under": "b"
+       }
+      ]
+     }
+    ]
+   },
+   "links": [
+    {
+     "a": "m",
+     "b": "g",
+     "flow": "main"
+    },
+    {
+     "a": "t",
+     "b": "g",
+     "flow": "side"
+    },
+    {
+     "a": "x",
+     "b": "g",
+     "flow": "side"
+    },
+    {
+     "a": "g",
+     "b": "i",
+     "side": [
+      0,
+      2
+     ],
+     "text": "Who is it?"
+    },
+    {
+     "a": "g",
+     "b": "p",
+     "flow": "main",
+     "text": "HTTPS"
+    },
+    {
+     "a": "p",
+     "b": "r",
+     "side": [
+      0,
+      2
+     ],
+     "text": "Is it safe?"
+    },
+    {
+     "a": "p",
+     "b": "o",
+     "flow": "main"
+    },
+    {
+     "a": "o",
+     "b": "y",
+     "side": [
+      0,
+      2
+     ],
+     "text": "On failure"
+    },
+    {
+     "a": "o",
+     "b": "b",
+     "flow": "main",
+     "text": "TLS",
+     "at": [
+      0.47,
+      0.05
+     ]
+    },
+    {
+     "a": "o",
+     "b": "c",
+     "side": [
+      3,
+      1
+     ],
+     "flow": "side"
+    },
+    {
+     "a": "g",
+     "b": "v",
+     "side": [
+      2,
+      0
+     ],
+     "flow": "event"
+    },
+    {
+     "a": "p",
+     "b": "l",
+     "side": [
+      2,
+      0
+     ],
+     "flow": "hot",
+     "text": "Two lines, one step",
+     "at": [
+      0.92,
+      0.715
+     ]
+    },
+    {
+     "a": "o",
+     "b": "e",
+     "side": [
+      2,
+      0
+     ],
+     "flow": "event"
+    },
+    {
+     "a": "e",
+     "b": "n",
+     "flow": "event"
+    }
+   ],
+   "key": {
+    "lines": [
+     [
+      "Order path",
+      "main"
+     ],
+     [
+      "Item record",
+      "hot"
+     ],
+     [
+      "Question and answer",
+      ""
+     ],
+     [
+      "Event, sent later",
+      "event"
+     ]
+    ],
+    "facts": [
+     [
+      "640",
+      "a second, tested"
+     ],
+     [
+      "99.98%",
+      "up this quarter"
+     ]
+    ]
+   },
+   "note": "Sample architecture."
+  },
+  {
+   "page": "arch",
+   "sheet": "Sites",
+   "title": "Two sites, **no single point** of failure",
+   "lead": "Both sites take orders all day. An order is confirmed only after both stock books hold it.",
+   "card": [
+    1.52,
+    1.02
+   ],
+   "tree": {
+    "dir": "col",
+    "gap": 0.4,
+    "kids": [
+     {
+      "w": 0.72,
+      "nodes": [
+       {
+        "id": "d",
+        "text": "Traffic director",
+        "sub": "Runs in both sites, picks a healthy one",
+        "icon": "compass",
+        "kind": "primary",
+        "w": 3.1
+       }
+      ]
+     },
+     {
+      "dir": "row",
+      "w": 3.8,
+      "gap": 1.1,
+      "kids": [
+       {
+        "name": "Site one",
+        "note": "live, takes half",
+        "icon": "buildings",
+        "head": "r",
+        "cols": 3,
+        "rows": 2,
+        "nodes": [
+         {
+          "id": "g1",
+          "text": "Gateway",
+          "sub": "Six copies",
+          "icon": "share-network",
+          "kind": "primary",
+          "c": 0,
+          "r": 0
+         },
+         {
+          "id": "p1",
+          "text": "Orders",
+          "sub": "Twelve copies",
+          "icon": "receipt",
+          "kind": "primary",
+          "c": 1,
+          "r": 0
+         },
+         {
+          "id": "l1",
+          "text": "Stock book",
+          "sub": "Writes first",
+          "icon": "database",
+          "kind": "hot",
+          "c": 2,
+          "r": 0
+         },
+         {
+          "id": "k1",
+          "text": "Keys",
+          "sub": "Never leave the box",
+          "icon": "lock-simple",
+          "c": 0,
+          "r": 1
+         },
+         {
+          "id": "r1",
+          "text": "Safety",
+          "sub": "Four copies",
+          "icon": "target",
+          "c": 1,
+          "r": 1
+         },
+         {
+          "id": "b1",
+          "text": "Backup",
+          "sub": "Every hour",
+          "icon": "stack",
+          "c": 2,
+          "r": 1
+         }
+        ]
+       },
+       {
+        "name": "Site two",
+        "note": "live, takes half",
+        "icon": "buildings",
+        "cols": 3,
+        "rows": 2,
+        "nodes": [
+         {
+          "id": "l2",
+          "text": "Stock book",
+          "sub": "Same moment",
+          "icon": "database",
+          "kind": "hot",
+          "c": 0,
+          "r": 0
+         },
+         {
+          "id": "p2",
+          "text": "Orders",
+          "sub": "Twelve copies",
+          "icon": "receipt",
+          "kind": "primary",
+          "c": 1,
+          "r": 0
+         },
+         {
+          "id": "g2",
+          "text": "Gateway",
+          "sub": "Six copies",
+          "icon": "share-network",
+          "kind": "primary",
+          "c": 2,
+          "r": 0
+         },
+         {
+          "id": "b2",
+          "text": "Backup",
+          "sub": "Every hour",
+          "icon": "stack",
+          "c": 0,
+          "r": 1
+         },
+         {
+          "id": "r2",
+          "text": "Safety",
+          "sub": "Four copies",
+          "icon": "target",
+          "c": 1,
+          "r": 1
+         },
+         {
+          "id": "k2",
+          "text": "Keys",
+          "sub": "Never leave the box",
+          "icon": "lock-simple",
+          "c": 2,
+          "r": 1
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "links": [
+    {
+     "a": "d",
+     "b": "g1",
+     "side": [
+      1,
+      0
+     ],
+     "flow": "main",
+     "text": "Half the traffic",
+     "at": [
+      -1.3,
+      -0.27
+     ]
+    },
+    {
+     "a": "d",
+     "b": "g2",
+     "side": [
+      3,
+      0
+     ],
+     "flow": "main",
+     "text": "Half the traffic",
+     "at": [
+      0.2,
+      -0.27
+     ]
+    },
+    {
+     "a": "g1",
+     "b": "p1",
+     "flow": "main"
+    },
+    {
+     "a": "p1",
+     "b": "l1",
+     "flow": "main"
+    },
+    {
+     "a": "g2",
+     "b": "p2",
+     "side": [
+      1,
+      3
+     ],
+     "flow": "main"
+    },
+    {
+     "a": "p2",
+     "b": "l2",
+     "side": [
+      1,
+      3
+     ],
+     "flow": "main"
+    },
+    {
+     "a": "l1",
+     "b": "l2",
+     "flow": "hot",
+     "text": "Copied first",
+     "sub": "then confirmed"
+    },
+    {
+     "a": "g1",
+     "b": "k1",
+     "side": [
+      2,
+      0
+     ]
+    },
+    {
+     "a": "p1",
+     "b": "r1",
+     "side": [
+      2,
+      0
+     ]
+    },
+    {
+     "a": "l1",
+     "b": "b1",
+     "side": [
+      2,
+      0
+     ],
+     "flow": "event"
+    },
+    {
+     "a": "l2",
+     "b": "b2",
+     "side": [
+      2,
+      0
+     ],
+     "flow": "event"
+    },
+    {
+     "a": "p2",
+     "b": "r2",
+     "side": [
+      2,
+      0
+     ]
+    },
+    {
+     "a": "g2",
+     "b": "k2",
+     "side": [
+      2,
+      0
+     ]
+    }
+   ],
+   "key": {
+    "lines": [
+     [
+      "Order path",
+      "main"
+     ],
+     [
+      "Stock copy",
+      "hot"
+     ],
+     [
+      "Question and answer",
+      ""
+     ],
+     [
+      "Backup",
+      "event"
+     ]
+    ],
+    "facts": [
+     [
+      "0",
+      "orders lost if a site stops"
+     ],
+     [
+      "30 s",
+      "to move all traffic"
+     ]
+    ]
+   },
+   "note": "Sample deployment."
+  },
+  {
+   "page": "arch",
+   "sheet": "Neighbours",
+   "title": "One platform, **six neighbours**",
+   "lead": "Each neighbour has one agreement and one way in. The platform does the rest.",
+   "card": [
+    2.15,
+    1.1
+   ],
+   "tree": {
+    "dir": "row",
+    "gap": 1.95,
+    "kids": [
+     {
+      "name": "People and shops",
+      "icon": "users",
+      "kind": "outside",
+      "rows": 3,
+      "nodes": [
+       {
+        "id": "a",
+        "text": "Customers",
+        "sub": "8.1 million, on the app",
+        "icon": "user",
+        "r": 0
+       },
+       {
+        "id": "b",
+        "text": "Shops",
+        "sub": "0.4 million, by code",
+        "icon": "storefront",
+        "r": 1
+       },
+       {
+        "id": "c",
+        "text": "Partners",
+        "sub": "Other shop apps",
+        "icon": "code",
+        "r": 2
+       }
+      ]
+     },
+     {
+      "name": "Platform",
+      "icon": "cube-transparent",
+      "rows": 3,
+      "nodes": [
+       {
+        "id": "p",
+        "text": "Take",
+        "sub": "Checks person, address",
+        "icon": "shield-check",
+        "kind": "primary",
+        "r": 0
+       },
+       {
+        "id": "q",
+        "text": "Move",
+        "sub": "Finds a route, once",
+        "icon": "flow-arrow",
+        "kind": "primary",
+        "r": 1
+       },
+       {
+        "id": "r",
+        "text": "Record",
+        "sub": "Two lines an order",
+        "icon": "database",
+        "kind": "hot",
+        "r": 2
+       }
+      ]
+     },
+     {
+      "name": "Suppliers",
+      "icon": "storefront",
+      "kind": "outside",
+      "rows": 3,
+      "nodes": [
+       {
+        "id": "x",
+        "text": "Couriers",
+        "sub": "Carry the parcels",
+        "icon": "bicycle",
+        "r": 0
+       },
+       {
+        "id": "y",
+        "text": "Warehouses",
+        "sub": "Hold 12,000 items",
+        "icon": "factory",
+        "r": 1
+       },
+       {
+        "id": "z",
+        "text": "Auditor",
+        "sub": "Reads, never writes",
+        "icon": "eye",
+        "r": 2
+       }
+      ]
+     }
+    ]
+   },
+   "links": [
+    {
+     "a": "a",
+     "b": "p",
+     "flow": "main",
+     "text": "Orders",
+     "sub": "HTTPS, signed"
+    },
+    {
+     "a": "b",
+     "b": "q",
+     "flow": "main",
+     "text": "Asks for stock",
+     "sub": "HTTPS, signed"
+    },
+    {
+     "a": "c",
+     "b": "r",
+     "text": "Reads status",
+     "sub": "REST, by key"
+    },
+    {
+     "a": "p",
+     "b": "q",
+     "side": [
+      2,
+      0
+     ],
+     "flow": "main"
+    },
+    {
+     "a": "q",
+     "b": "r",
+     "side": [
+      2,
+      0
+     ],
+     "flow": "hot"
+    },
+    {
+     "a": "q",
+     "b": "x",
+     "side": [
+      3,
+      1
+     ],
+     "flow": "main",
+     "bend": 62
+    },
+    {
+     "a": "q",
+     "b": "y",
+     "flow": "main",
+     "text": "Sends trips",
+     "sub": "TLS, both sides",
+     "at": [
+      0.4,
+      -0.44
+     ]
+    },
+    {
+     "a": "r",
+     "b": "z",
+     "flow": "event",
+     "text": "Daily report",
+     "sub": "Signed file"
+    }
+   ],
+   "key": {
+    "lines": [
+     [
+      "Order",
+      "main"
+     ],
+     [
+      "Record",
+      "hot"
+     ],
+     [
+      "Status request",
+      ""
+     ],
+     [
+      "Report",
+      "event"
+     ]
+    ],
+    "facts": [
+     [
+      "6",
+      "agreements, one for each neighbour"
+     ]
+    ]
+   },
+   "note": "Sample context."
+  },
+  {
+   "page": "phones",
+   "title": "Four screens, **ten seconds** of work",
+   "lead": "What the customer sees. Only the door code needs care, so nothing else is on that screen.",
+   "focus": 2,
+   "phones": [
+    {
+     "name": "Scan",
+     "sub": "Point at the code",
+     "time": "3 s",
+     "feel": 4,
+     "says": "Quick",
+     "does": "Code is read",
+     "tap": "Scan code",
+     "screen": [
+      [
+       "title",
+       "Scan to order"
+      ],
+      [
+       "text",
+       "Hold the code inside the frame"
+      ],
+      [
+       "space"
+      ],
+      [
+       "qr"
+      ],
+      [
+       "space"
+      ],
+      [
+       "button",
+       "Scan code"
+      ]
+     ]
+    },
+    {
+     "name": "Check",
+     "sub": "Items and time",
+     "time": "3 s",
+     "feel": 4,
+     "says": "That is my order",
+     "does": "Taps order",
+     "screen": [
+      [
+       "title",
+       "Asha Stores"
+      ],
+      [
+       "text",
+       "Verified shop"
+      ],
+      [
+       "big",
+       "2 items"
+      ],
+      [
+       "row",
+       "From",
+       "Hill Road"
+      ],
+      [
+       "row",
+       "Delivery",
+       "Free"
+      ],
+      [
+       "row",
+       "Arrives",
+       "By 8:20 pm"
+      ],
+      [
+       "button",
+       "Order now"
+      ]
+     ]
+    },
+    {
+     "name": "Door code",
+     "sub": "Four hidden digits",
+     "time": "4 s",
+     "feel": 2,
+     "says": "Did I type it right?",
+     "does": "Code is right",
+     "screen": [
+      [
+       "title",
+       "Your door code"
+      ],
+      [
+       "text",
+       "So the courier can come up"
+      ],
+      [
+       "space"
+      ],
+      [
+       "pin",
+       4
+      ],
+      [
+       "space"
+      ],
+      [
+       "note",
+       "Only your courier sees this."
+      ],
+      [
+       "button",
+       "Confirm"
+      ]
+     ]
+    },
+    {
+     "name": "Placed",
+     "sub": "With a receipt",
+     "time": "1.8 s",
+     "feel": 5,
+     "says": "Done",
+     "screen": [
+      [
+       "space"
+      ],
+      [
+       "ok"
+      ],
+      [
+       "big",
+       "2 items",
+       "mid"
+      ],
+      [
+       "row",
+       "From",
+       "Asha Stores"
+      ],
+      [
+       "row",
+       "Time",
+       "7:42 pm"
+      ],
+      [
+       "space"
+      ],
+      [
+       "button",
+       "Share receipt",
+       "quiet"
+      ]
+     ]
+    }
+   ],
+   "note": "Sample screens. Names and amounts are invented."
+  },
+  {
+   "page": "journey",
+   "title": "Asha loses heart **at the return**",
+   "lead": "Five stages of one purchase, from the shop to the swapped item. Ordering is easy. Waiting is not.",
+   "focus": 3,
+   "person": {
+    "name": "Asha, 34",
+    "goal": "Wants the right size without calling",
+    "icon": "user-circle"
+   },
+   "stages": [
+    {
+     "name": "Buy",
+     "time": "12 s"
+    },
+    {
+     "name": "Use",
+     "time": "2 days"
+    },
+    {
+     "name": "Return",
+     "time": "5 min"
+    },
+    {
+     "name": "Wait",
+     "time": "1 day"
+    },
+    {
+     "name": "Swap done",
+     "time": "1 h"
+    }
+   ],
+   "rows": [
+    {
+     "name": "She does",
+     "icon": "hand-pointing",
+     "cells": [
+      "Scans, checks, orders",
+      "Finds the size is wrong",
+      "Shows the receipt at the shop",
+      "Opens the app four times to look",
+      "Gets a notice, opens the door"
+     ]
+    },
+    {
+     "name": "Touchpoint",
+     "kind": "touch",
+     "cells": [
+      [
+       "qr-code",
+       "Shop code and app"
+      ],
+      [
+       "shopping-bag",
+       "The product"
+      ],
+      [
+       "storefront",
+       "Shop desk"
+      ],
+      [
+       "device-mobile",
+       "App, history page"
+      ],
+      [
+       "bell",
+       "Notice and app"
+      ]
+     ]
+    },
+    {
+     "name": "She feels",
+     "kind": "feel",
+     "values": [
+      5,
+      3,
+      4,
+      1,
+      4
+     ],
+     "says": [
+      "Quick",
+      "Annoyed",
+      "They were kind",
+      "Has it gone wrong?",
+      "Relieved"
+     ]
+    },
+    {
+     "name": "Behind it",
+     "icon": "gear",
+     "cells": [
+      "Order in 1.8 seconds",
+      "Nothing",
+      "Match in 2 seconds",
+      "Manual review, no owner",
+      "Courier in the hour"
+     ]
+    },
+    {
+     "name": "What we change",
+     "kind": "fix",
+     "icon": "wrench",
+     "cells": [
+      "Keep it",
+      "",
+      "Start the swap at the desk",
+      "Show the stage and a date",
+      "Say which purchase it was"
+     ]
+    }
+   ],
+   "note": "Sample journey, drawn from invented interviews."
+  },
+  {
+   "page": "graph",
+   "title": "A failed order gets **three quiet chances**",
+   "lead": "The customer sees one answer. Behind it, the platform tries again only when trying again is safe.",
+   "nodes": [
+    {
+     "id": "s",
+     "no": 1,
+     "text": "Order fails",
+     "sub": "",
+     "icon": "lightning",
+     "kind": "start",
+     "spine": 1,
+     "foot": [
+      "failures",
+      "1,000"
+     ]
+    },
+    {
+     "id": "q",
+     "no": 2,
+     "text": "Item moved?",
+     "sub": "Ask the stock book",
+     "icon": "git-branch",
+     "kind": "decision",
+     "spine": 1,
+     "split": [
+      [
+       "Yes",
+       "160"
+      ],
+      [
+       "No",
+       "840"
+      ]
+     ]
+    },
+    {
+     "id": "t",
+     "no": 3,
+     "text": "Safe to retry?",
+     "sub": "By type of error",
+     "icon": "git-branch",
+     "kind": "decision",
+     "spine": 1,
+     "split": [
+      [
+       "Yes",
+       "750"
+      ],
+      [
+       "No",
+       "90"
+      ]
+     ]
+    },
+    {
+     "id": "w",
+     "no": 4,
+     "text": "Wait, then retry",
+     "sub": "",
+     "icon": "clock",
+     "spine": 1,
+     "foot": [
+      "timeouts",
+      "520"
+     ]
+    },
+    {
+     "id": "g",
+     "no": 6,
+     "text": "Send again",
+     "sub": "",
+     "icon": "arrow-right",
+     "kind": "primary",
+     "spine": 1,
+     "foot": [
+      "sent again",
+      "750"
+     ]
+    },
+    {
+     "id": "p",
+     "no": 7,
+     "text": "Placed",
+     "sub": "",
+     "icon": "check-circle",
+     "kind": "end",
+     "spine": 1,
+     "foot": [
+      "recovered",
+      "710"
+     ]
+    },
+    {
+     "id": "r",
+     "text": "Put it back",
+     "sub": "Within 5 seconds",
+     "icon": "arrow-u-up-left",
+     "kind": "hot",
+     "layer": 1,
+     "r": -1,
+     "foot": [
+      "returned",
+      "160"
+     ]
+    },
+    {
+     "id": "x",
+     "text": "Tell customer",
+     "sub": "With a plain reason",
+     "icon": "chat-circle",
+     "layer": 3,
+     "r": -1,
+     "foot": [
+      "told why",
+      "290"
+     ]
+    },
+    {
+     "id": "o",
+     "no": 5,
+     "text": "Other route",
+     "sub": "",
+     "icon": "path",
+     "layer": 3,
+     "r": 1,
+     "foot": [
+      "no courier",
+      "230"
+     ]
+    }
+   ],
+   "edges": [
+    [
+     "s",
+     "q",
+     "",
+     "main"
+    ],
+    [
+     "q",
+     "t",
+     "No",
+     "main"
+    ],
+    [
+     "q",
+     "r",
+     "Yes",
+     "hot"
+    ],
+    [
+     "r",
+     "x"
+    ],
+    [
+     "t",
+     "w",
+     "Yes",
+     "main"
+    ],
+    [
+     "t",
+     "o",
+     "No courier"
+    ],
+    [
+     "t",
+     "x",
+     "No"
+    ],
+    [
+     "w",
+     "g",
+     "",
+     "main"
+    ],
+    [
+     "o",
+     "g"
+    ],
+    [
+     "g",
+     "p",
+     "",
+     "main"
+    ],
+    [
+     "g",
+     "t",
+     "Still failing?",
+     "",
+     "Back to step 3, three times at most. Then the customer is told."
+    ]
+   ],
+   "gap": 1.45,
+   "strip": {
+    "title": "Where 1,000 failed orders end",
+    "parts": [
+     [
+      "placed after all",
+      710,
+      "mute",
+      "The customer saw nothing"
+     ],
+     [
+      "put back",
+      160,
+      "a3",
+      "Within 5 seconds"
+     ],
+     [
+      "told why",
+      130,
+      "a1",
+      "Nothing sent"
+     ]
+    ]
+   },
+   "note": "Sample logic.",
+   "nw": 1.34,
+   "nh": 1.2,
+   "sz": 12.5
+  },
+  {
+   "page": "graph",
+   "title": "Every order is always in **one known state**",
+   "lead": "Seven states and no others. Support can answer any question from the state alone.",
+   "nw": 1.72,
+   "nh": 1.34,
+   "sz": 14,
+   "nodes": [
+    {
+     "id": "n",
+     "top": "0.00 s",
+     "text": "New",
+     "sub": "Request received",
+     "icon": "file-text",
+     "kind": "start",
+     "spine": 1,
+     "foot": [
+      "reach it",
+      "1,000"
+     ]
+    },
+    {
+     "id": "v",
+     "top": "0.26 s",
+     "text": "Checked",
+     "sub": "Limits and risk",
+     "icon": "shield-check",
+     "spine": 1,
+     "foot": [
+      "reach it",
+      "1,000"
+     ]
+    },
+    {
+     "id": "d",
+     "top": "0.95 s",
+     "text": "Held",
+     "sub": "Item is set aside",
+     "icon": "package",
+     "spine": 1,
+     "foot": [
+      "reach it",
+      "995"
+     ]
+    },
+    {
+     "id": "c",
+     "top": "1.51 s",
+     "text": "Booked",
+     "sub": "A courier has it",
+     "icon": "bicycle",
+     "spine": 1,
+     "foot": [
+      "reach it",
+      "994"
+     ]
+    },
+    {
+     "id": "p",
+     "top": "1.80 s",
+     "text": "Placed",
+     "sub": "Final. Receipt sent",
+     "icon": "check-circle",
+     "kind": "end",
+     "spine": 1,
+     "foot": [
+      "end here",
+      "994"
+     ]
+    },
+    {
+     "id": "f",
+     "text": "Refused",
+     "sub": "Nothing moved",
+     "icon": "x",
+     "kind": "ghost",
+     "layer": 1,
+     "r": 1,
+     "foot": [
+      "end here",
+      "5"
+     ]
+    },
+    {
+     "id": "r",
+     "text": "Released",
+     "sub": "Item put back",
+     "icon": "arrow-u-up-left",
+     "kind": "hot",
+     "layer": 2,
+     "r": 1,
+     "foot": [
+      "ends here",
+      "1"
+     ]
+    }
+   ],
+   "edges": [
+    [
+     "n",
+     "v",
+     "Check",
+     "main"
+    ],
+    [
+     "v",
+     "d",
+     "Reserve",
+     "main"
+    ],
+    [
+     "d",
+     "c",
+     "Book",
+     "main"
+    ],
+    [
+     "c",
+     "p",
+     "Confirm",
+     "main"
+    ],
+    [
+     "v",
+     "f",
+     "Fails a check"
+    ],
+    [
+     "d",
+     "r",
+     "No courier",
+     "hot"
+    ]
+   ],
+   "gap": 2.05,
+   "strip": {
+    "title": "Time between states, 1.8 seconds in all. Figures on the cards are for each 1,000 orders",
+    "unit": " ms",
+    "parts": [
+     [
+      "to Checked",
+      260,
+      "a1",
+      "App and gateway"
+     ],
+     [
+      "to Held",
+      690,
+      "a3",
+      "Stock, the longest wait"
+     ],
+     [
+      "to Booked",
+      560,
+      "a2",
+      "Courier"
+     ],
+     [
+      "to Placed",
+      290,
+      "mute",
+      "Result and receipt"
+     ]
+    ]
+   },
+   "note": "Sample states."
+  },
+  {
+   "page": "model",
+   "title": "Five records **explain every item**",
+   "lead": "An order has exactly two stock lines, one out and one in. If they do not match, nothing is saved.",
+   "call": [
+    "2 lines",
+    "for every order, always equal"
+   ],
+   "tables": [
+    {
+     "name": "customer",
+     "icon": "user",
+     "count": "8.1 m rows",
+     "x": 4.15,
+     "y": 0.6,
+     "fields": [
+      [
+       "id",
+       "uuid",
+       "PK"
+      ],
+      [
+       "name",
+       "text"
+      ],
+      [
+       "phone",
+       "text"
+      ],
+      [
+       "address",
+       "text"
+      ],
+      [
+       "created",
+       "time"
+      ]
+     ]
+    },
+    {
+     "name": "shop",
+     "icon": "storefront",
+     "count": "0.4 m rows",
+     "x": 4.15,
+     "y": 4.1,
+     "fields": [
+      [
+       "id",
+       "uuid",
+       "PK"
+      ],
+      [
+       "name",
+       "text"
+      ],
+      [
+       "category",
+       "code"
+      ],
+      [
+       "opens_at",
+       "time"
+      ],
+      [
+       "active",
+       "yes / no"
+      ]
+     ]
+    },
+    {
+     "name": "order",
+     "icon": "receipt",
+     "count": "47.2 m rows",
+     "x": 7.25,
+     "y": 1.75,
+     "w": 2.5,
+     "hot": true,
+     "fields": [
+      [
+       "id",
+       "uuid",
+       "PK"
+      ],
+      [
+       "customer_id",
+       "uuid",
+       "FK"
+      ],
+      [
+       "shop_id",
+       "uuid",
+       "FK"
+      ],
+      [
+       "items",
+       "number"
+      ],
+      [
+       "state",
+       "code"
+      ],
+      [
+       "reference",
+       "text"
+      ],
+      [
+       "created",
+       "time"
+      ],
+      [
+       "finished",
+       "time"
+      ]
+     ]
+    },
+    {
+     "name": "stock_line",
+     "icon": "database",
+     "count": "94.4 m rows",
+     "x": 10.35,
+     "y": 0.6,
+     "w": 2.35,
+     "fields": [
+      [
+       "id",
+       "number",
+       "PK"
+      ],
+      [
+       "order_id",
+       "uuid",
+       "FK"
+      ],
+      [
+       "direction",
+       "in / out"
+      ],
+      [
+       "items",
+       "number"
+      ],
+      [
+       "posted",
+       "time"
+      ]
+     ]
+    },
+    {
+     "name": "return",
+     "icon": "arrow-u-up-left",
+     "count": "0.1 m rows",
+     "x": 10.35,
+     "y": 4.1,
+     "w": 2.35,
+     "fields": [
+      [
+       "id",
+       "uuid",
+       "PK"
+      ],
+      [
+       "order_id",
+       "uuid",
+       "FK"
+      ],
+      [
+       "items",
+       "number"
+      ],
+      [
+       "reason",
+       "code"
+      ],
+      [
+       "decided_by",
+       "text"
+      ]
+     ]
+    }
+   ],
+   "links": [
+    [
+     "customer.id",
+     "order.customer_id",
+     40,
+     "1",
+     "n",
+     0
+    ],
+    [
+     "shop.id",
+     "order.shop_id",
+     60,
+     "1",
+     "n",
+     0
+    ],
+    [
+     "order.id",
+     "stock_line.order_id",
+     50,
+     "1",
+     "2",
+     1
+    ],
+    [
+     "order.id",
+     "return.order_id",
+     50,
+     "1",
+     "n",
+     0
+    ]
+   ],
+   "note": "Sample model."
+  },
+  {
+   "page": "board",
+   "title": "More orders, **half the failures**",
+   "lead": "Automatic retry went live in week 5. Failures fell the same week and stayed down.",
+   "figures": [
+    {
+     "value": "47.2 m",
+     "label": "Orders",
+     "delta": "+38%",
+     "spark": [
+      3.05,
+      3.12,
+      3.08,
+      3.21,
+      3.34,
+      3.3,
+      3.52,
+      3.71,
+      3.86,
+      3.92,
+      4.18,
+      4.37,
+      4.54
+     ],
+     "better": "up"
+    },
+    {
+     "value": "0.60%",
+     "label": "Failed",
+     "delta": "-0.60 points",
+     "spark": [
+      1.18,
+      1.2,
+      1.15,
+      1.11,
+      0.6,
+      0.48,
+      0.44,
+      0.4,
+      0.38,
+      0.37,
+      0.35,
+      0.34,
+      0.34
+     ],
+     "hot": true,
+     "better": "down"
+    },
+    {
+     "value": "1.8 s",
+     "label": "Time to confirm",
+     "delta": "-0.7 s",
+     "spark": [
+      2.579,
+      2.47,
+      2.309,
+      2.269,
+      2.289,
+      2.22,
+      2.191,
+      2.163,
+      1.986,
+      1.892,
+      1.988,
+      1.777,
+      1.8
+     ],
+     "better": "down"
+    },
+    {
+     "value": "0.21%",
+     "label": "Returned",
+     "delta": "-0.05 points",
+     "spark": [
+      0.265,
+      0.251,
+      0.255,
+      0.251,
+      0.248,
+      0.24,
+      0.24,
+      0.227,
+      0.229,
+      0.22,
+      0.223,
+      0.217,
+      0.21
+     ],
+     "better": "down"
+    }
+   ],
+   "main": {
+    "title": "Week by week",
+    "cats": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "13"
+    ],
+    "mark": 4,
+    "mark_text": "Retry goes live",
+    "a": [
+     "Orders",
+     "million",
+     [
+      3.05,
+      3.12,
+      3.08,
+      3.21,
+      3.34,
+      3.3,
+      3.52,
+      3.71,
+      3.86,
+      3.92,
+      4.18,
+      4.37,
+      4.54
+     ]
+    ],
+    "b": [
+     "Failures",
+     "for each hundred orders",
+     [
+      1.18,
+      1.2,
+      1.15,
+      1.11,
+      0.6,
+      0.48,
+      0.44,
+      0.4,
+      0.38,
+      0.37,
+      0.35,
+      0.34,
+      0.34
+     ]
+    ],
+    "ahi": 5,
+    "astep": 1,
+    "bhi": 1.5,
+    "bstep": 0.5
+   },
+   "bars": {
+    "title": "Why orders still fail",
+    "note": "Share of failures",
+    "cats": [
+     "No answer",
+     "Out of stock",
+     "Wrong address",
+     "Slot full",
+     "Other"
+    ],
+    "values": [
+     38,
+     27,
+     17,
+     11,
+     7
+    ]
+   },
+   "ring": {
+    "title": "Where people order",
+    "note": "Share of orders",
+    "cats": [
+     "In store",
+     "Online",
+     "By phone",
+     "Partners"
+    ],
+    "values": [
+     46,
+     27,
+     16,
+     11
+    ]
+   },
+   "note": "Sample figures, weeks 1 to 13."
+  },
+  {
+   "page": "trend",
+   "title": "Growth **sped up** once retry went live",
+   "lead": "Volume was rising by about 2% a week. Since week 5 it has risen by about 4%.",
+   "name": "Orders by week",
+   "lo": 0,
+   "hi": 5,
+   "step": 1,
+   "unit": "Million orders a week",
+   "cats": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13"
+   ],
+   "now": [
+    3.05,
+    3.12,
+    3.08,
+    3.21,
+    3.34,
+    3.3,
+    3.52,
+    3.71,
+    3.86,
+    3.92,
+    4.18,
+    4.37,
+    4.54
+   ],
+   "last": [
+    2.42,
+    2.46,
+    2.51,
+    2.5,
+    2.58,
+    2.61,
+    2.6,
+    2.68,
+    2.72,
+    2.7,
+    2.77,
+    2.81,
+    2.84
+   ],
+   "mark": 4,
+   "mark_text": [
+    "Retry goes live",
+    "Week 5"
+   ],
+   "notes_": [
+    {
+     "i": 7,
+     "a": "Festival week",
+     "b": "Busiest day: 0.71 million",
+     "y": 0.1,
+     "w": 2.9
+    }
+   ],
+   "note": "Sample figures.",
+   "now_name": "This quarter",
+   "last_name": "Last quarter",
+   "each": "Week"
+  },
+  {
+   "page": "bridge",
+   "title": "Retry alone removed **a third** of all failures",
+   "lead": "Failures for each hundred orders, from last quarter to this one. Bars that go down are gains.",
+   "hi": 1.4,
+   "step": 0.2,
+   "unit": "Failures for each hundred orders",
+   "focus": "Automatic retry",
+   "steps": [
+    [
+     "Last quarter",
+     1.2,
+     "total",
+     "July to September"
+    ],
+    [
+     "Automatic retry",
+     -0.4,
+     "step",
+     "Live in week 5"
+    ],
+    [
+     "Second courier",
+     -0.16,
+     "step",
+     "Used when one is down"
+    ],
+    [
+     "Clearer messages",
+     -0.09,
+     "step",
+     "Fewer wrong addresses"
+    ],
+    [
+     "More new users",
+     0.05,
+     "step",
+     "First orders fail more"
+    ],
+    [
+     "This quarter",
+     0.6,
+     "total",
+     "October to December"
+    ]
+   ],
+   "note": "Sample figures. Shares are rounded.",
+   "better": "down"
+  },
+  {
+   "page": "flowmap",
+   "title": "Of every 100 parcels, **46 go to a home**",
+   "lead": "Read from left to right: where a parcel starts, how it travels, and where it lands.",
+   "unit": " of 100",
+   "cols": [
+    {
+     "name": "Starts at",
+     "nodes": [
+      [
+       "Shop shelf",
+       68,
+       "a1"
+      ],
+      [
+       "Locker",
+       21,
+       "a5"
+      ],
+      [
+       "Warehouse",
+       11,
+       "a4"
+      ]
+     ]
+    },
+    {
+     "name": "Travels by",
+     "nodes": [
+      [
+       "Bike",
+       80,
+       "a1"
+      ],
+      [
+       "Van",
+       12,
+       "a4"
+      ],
+      [
+       "On foot",
+       8,
+       "a5"
+      ]
+     ]
+    },
+    {
+     "name": "Lands at",
+     "nodes": [
+      [
+       "Home",
+       46,
+       "a3"
+      ],
+      [
+       "Office",
+       27,
+       "a1"
+      ],
+      [
+       "Pick-up point",
+       16,
+       "a5"
+      ],
+      [
+       "Another shop",
+       11,
+       "a4"
+      ]
+     ]
+    }
+   ],
+   "flows": [
+    [
+     "Shop shelf",
+     "Bike",
+     68
+    ],
+    [
+     "Locker",
+     "Bike",
+     12
+    ],
+    [
+     "Locker",
+     "Van",
+     1
+    ],
+    [
+     "Locker",
+     "On foot",
+     8
+    ],
+    [
+     "Warehouse",
+     "Van",
+     11
+    ],
+    [
+     "Bike",
+     "Home",
+     40
+    ],
+    [
+     "Bike",
+     "Office",
+     17
+    ],
+    [
+     "Bike",
+     "Pick-up point",
+     14
+    ],
+    [
+     "Bike",
+     "Another shop",
+     9
+    ],
+    [
+     "Van",
+     "Home",
+     4
+    ],
+    [
+     "Van",
+     "Office",
+     8
+    ],
+    [
+     "On foot",
+     "Home",
+     2
+    ],
+    [
+     "On foot",
+     "Office",
+     2
+    ],
+    [
+     "On foot",
+     "Pick-up point",
+     2
+    ],
+    [
+     "On foot",
+     "Another shop",
+     2
+    ]
+   ],
+   "hot": [
+    "Bike",
+    "Home"
+   ],
+   "hot_text": [
+    "40 of every 100 parcels",
+    "from a bike to a front door"
+   ],
+   "note": "Sample figures, share of parcels."
+  },
+  {
+   "page": "heat",
+   "title": "The week peaks on **Saturday at 7 in the evening**",
+   "lead": "The fainter the cell, the quieter the hour. Staff cover and maintenance can both be planned from this page.",
+   "rows": [
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri",
+    "Sat",
+    "Sun"
+   ],
+   "values": [
+    [
+     2,
+     1,
+     1,
+     1,
+     1,
+     3,
+     7,
+     16,
+     27,
+     32,
+     36,
+     38,
+     48,
+     45,
+     37,
+     38,
+     41,
+     52,
+     66,
+     68,
+     64,
+     47,
+     23,
+     8
+    ],
+    [
+     2,
+     1,
+     1,
+     1,
+     1,
+     3,
+     7,
+     15,
+     28,
+     35,
+     37,
+     40,
+     54,
+     49,
+     40,
+     39,
+     41,
+     51,
+     66,
+     72,
+     64,
+     46,
+     24,
+     7
+    ],
+    [
+     2,
+     1,
+     1,
+     1,
+     1,
+     3,
+     8,
+     16,
+     27,
+     33,
+     38,
+     40,
+     51,
+     51,
+     39,
+     38,
+     43,
+     50,
+     63,
+     71,
+     71,
+     49,
+     23,
+     8
+    ],
+    [
+     2,
+     1,
+     1,
+     1,
+     1,
+     3,
+     8,
+     18,
+     27,
+     35,
+     42,
+     45,
+     54,
+     54,
+     42,
+     41,
+     42,
+     53,
+     69,
+     74,
+     70,
+     54,
+     24,
+     8
+    ],
+    [
+     2,
+     1,
+     1,
+     1,
+     1,
+     3,
+     10,
+     21,
+     34,
+     42,
+     46,
+     51,
+     69,
+     61,
+     48,
+     49,
+     52,
+     71,
+     82,
+     95,
+     91,
+     62,
+     32,
+     10
+    ],
+    [
+     2,
+     1,
+     1,
+     1,
+     1,
+     4,
+     8,
+     17,
+     27,
+     45,
+     56,
+     61,
+     77,
+     78,
+     58,
+     54,
+     66,
+     71,
+     96,
+     99,
+     97,
+     67,
+     33,
+     11
+    ],
+    [
+     2,
+     1,
+     1,
+     1,
+     1,
+     3,
+     6,
+     14,
+     24,
+     39,
+     49,
+     52,
+     66,
+     63,
+     48,
+     49,
+     54,
+     55,
+     78,
+     87,
+     78,
+     51,
+     27,
+     9
+    ]
+   ],
+   "peaks": [
+    [
+     5,
+     19
+    ],
+    [
+     5,
+     20
+    ],
+    [
+     5,
+     18
+    ]
+   ],
+   "scale": 0.6318,
+   "band": [
+    17,
+    20
+   ],
+   "band_text": [
+    "35% of the week",
+    "arrives from 5 to 9 pm"
+   ],
+   "peak_text": "The three busiest hours, in thousands of orders",
+   "note": "Sample figures, orders by hour of the day.",
+   "all": "All days",
+   "total_name": "Thousand",
+   "ends": [
+    "Quiet",
+    "Busy"
+   ]
+  },
+  {
+   "page": "funnel",
+   "title": "Most people who leave, leave **at the door code**",
+   "lead": "Of 1,000 people who open the order screen, 812 finish. Fixing one screen would win back more than all the others.",
+   "call": [
+    "96",
+    "of the 188 people lost leave at the door code"
+   ],
+   "focus": 2,
+   "steps": [
+    [
+     "Open the order",
+     1000,
+     "Start"
+    ],
+    [
+     "Scan the code",
+     968,
+     "Camera or gallery"
+    ],
+    [
+     "Door code",
+     934,
+     "Typed by hand"
+    ],
+    [
+     "Confirm",
+     838,
+     "One tap"
+    ],
+    [
+     "Placed",
+     812,
+     "Receipt shown"
+    ]
+   ],
+   "note": "Sample figures, for each 1,000 people."
+  },
+  {
+   "page": "matrix",
+   "title": "The locker is **ready first** and costs least",
+   "lead": "Four ways to deliver when nobody is home, compared on what decides the choice.",
+   "cols": [
+    [
+     "Ready in",
+     "Shorter is better"
+    ],
+    [
+     "Cost",
+     "Build and first year"
+    ],
+    [
+     "Largest parcel",
+     "In kilograms"
+    ],
+    [
+     "Change for shops",
+     "What they must do"
+    ]
+   ],
+   "rows": [
+    {
+     "name": "Street locker",
+     "how": "A code opens one door",
+     "icon": "package",
+     "pick": true,
+     "cells": [
+      [
+       "3 months",
+       0.25
+      ],
+      [
+       "Low",
+       0.25
+      ],
+      [
+       "10",
+       0.5
+      ],
+      "App update only"
+     ]
+    },
+    {
+     "name": "Neighbour",
+     "how": "A neighbour takes it in",
+     "icon": "users",
+     "cells": [
+      [
+       "5 months",
+       0.42
+      ],
+      [
+       "Medium",
+       0.55
+      ],
+      [
+       "20",
+       1.0
+      ],
+      "Nothing"
+     ]
+    },
+    {
+     "name": "Evening slot",
+     "how": "A second visit after six",
+     "icon": "moon",
+     "cells": [
+      [
+       "6 months",
+       0.5
+      ],
+      [
+       "Medium",
+       0.6
+      ],
+      [
+       "10",
+       0.5
+      ],
+      "Nothing"
+     ]
+    },
+    {
+     "name": "Smart lock",
+     "how": "The courier opens the hall",
+     "icon": "lock-key",
+     "cells": [
+      [
+       "9 months",
+       0.75
+      ],
+      [
+       "High",
+       0.95
+      ],
+      [
+       "5",
+       0.25
+      ],
+      "New lock at every door"
+     ]
+    }
+   ],
+   "note": "Sample options."
+  },
+  {
+   "page": "plan",
+   "start": "2027-01-01",
+   "title": "The April gate decides **everything after it**",
+   "lead": "The highlighted path has no slack. A week lost there is a week lost at launch.",
+   "periods": [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June"
+   ],
+   "focus": "Go or stop",
+   "critical": [
+    [
+     "Draft",
+     "Review"
+    ],
+    [
+     "Review",
+     "Build"
+    ],
+    [
+     "Build",
+     "40 shops"
+    ],
+    [
+     "40 shops",
+     "Go or stop"
+    ],
+    [
+     "Go or stop",
+     "Region by region"
+    ],
+    [
+     "Region by region",
+     "Live"
+    ]
+   ],
+   "needs": [
+    [
+     "Draft",
+     "Review"
+    ],
+    [
+     "Review",
+     "Build"
+    ],
+    [
+     "Build",
+     "40 shops"
+    ],
+    [
+     "Outside test",
+     "40 shops"
+    ],
+    [
+     "Build",
+     "Fix"
+    ],
+    [
+     "40 shops",
+     "Go or stop"
+    ],
+    [
+     "Go or stop",
+     "Region by region"
+    ],
+    [
+     "Region by region",
+     "Live"
+    ]
+   ],
+   "rows": [
+    {
+     "name": "Locker design",
+     "owner": "Architecture",
+     "icon": "lock-simple",
+     "bars": [
+      [
+       0,
+       0.62,
+       "Draft",
+       "crit"
+      ],
+      [
+       0.72,
+       1.42,
+       "Review",
+       "crit"
+      ]
+     ]
+    },
+    {
+     "name": "App update",
+     "owner": "Product",
+     "icon": "device-mobile",
+     "bars": [
+      [
+       1.52,
+       2.5,
+       "Build",
+       "crit"
+      ],
+      [
+       2.62,
+       3.4,
+       "Fix",
+       ""
+      ]
+     ]
+    },
+    {
+     "name": "Security tests",
+     "owner": "Safety",
+     "icon": "shield-check",
+     "bars": [
+      [
+       1.0,
+       2.0,
+       "Outside test",
+       ""
+      ]
+     ]
+    },
+    {
+     "name": "Pilot",
+     "owner": "Operations",
+     "icon": "storefront",
+     "bars": [
+      [
+       2.62,
+       3.56,
+       "40 shops",
+       "crit"
+      ]
+     ],
+     "gates": [
+      [
+       3.78,
+       "Go or stop"
+      ]
+     ]
+    },
+    {
+     "name": "Launch",
+     "owner": "Leadership",
+     "icon": "rocket-launch",
+     "bars": [
+      [
+       4.06,
+       5.3,
+       "Region by region",
+       "crit"
+      ]
+     ],
+     "gates": [
+      [
+       5.52,
+       "Live"
+      ]
+     ]
+    }
+   ],
+   "note": "Sample plan."
+  },
+  {
+   "page": "risk",
+   "title": "One risk sits **above the line**",
+   "lead": "Each square shows its score: harm times likelihood. Dotted lines show where the plan moves each risk.",
+   "line_text": "",
+   "risks": [
+    {
+     "name": "A code is shared or copied",
+     "do": "Use each code once. Test by an outside team before the pilot.",
+     "owner": "Safety",
+     "when": "By 28 February",
+     "p": 3,
+     "i": 4,
+     "to": [
+      2,
+      2
+     ]
+    },
+    {
+     "name": "Shops do not update the app",
+     "do": "Ship inside the normal update. Call the 40 pilot shops.",
+     "owner": "Product",
+     "when": "By 15 March",
+     "p": 3,
+     "i": 2,
+     "to": [
+      1,
+      1
+     ]
+    },
+    {
+     "name": "Lockers fill at the weekend",
+     "do": "Empty them twice on Saturday. Hold a parcel for two days.",
+     "owner": "Operations",
+     "when": "In the pilot",
+     "p": 2,
+     "i": 3,
+     "to": [
+      1,
+      2
+     ]
+    },
+    {
+     "name": "Rules change before launch",
+     "do": "Share the design early. Keep the sites movable.",
+     "owner": "Leadership",
+     "when": "Monthly",
+     "p": 1,
+     "i": 3,
+     "to": [
+      0,
+      2
+     ]
+    }
+   ],
+   "note": "Sample risks."
+  },
+  {
+   "page": "table",
+   "title": "Four reasons explain **93 of 100 failures**",
+   "lead": "The largest one is now handled without the customer doing anything.",
+   "focus": 0,
+   "cols": [
+    [
+     "Reason",
+     1.7
+    ],
+    [
+     "Share",
+     0.8,
+     "r",
+     "big"
+    ],
+    [
+     "What the customer sees",
+     2.6
+    ],
+    [
+     "What the platform does",
+     2.8
+    ],
+    [
+     "Tries again",
+     1.1
+    ],
+    [
+     "Owner",
+     1.2
+    ]
+   ],
+   "rows": [
+    [
+     "No answer",
+     "38%",
+     "Nothing. The order takes a little longer",
+     "Waits, then sends again with the same reference",
+     "3 times",
+     "Platform"
+    ],
+    [
+     "Out of stock",
+     "27%",
+     "The item has just sold out",
+     "Offers the nearest shop that has it",
+     "No",
+     "Product"
+    ],
+    [
+     "Wrong address",
+     "17%",
+     "The address was not found",
+     "Shows three close matches to pick from",
+     "By hand",
+     "Safety"
+    ],
+    [
+     "Slot full",
+     "11%",
+     "The evening slot is full",
+     "Shows free slots before the order",
+     "No",
+     "Product"
+    ],
+    [
+     "Other",
+     "7%",
+     "A plain reason and a reference number",
+     "Logs the case for review the same day",
+     "No",
+     "Operations"
+    ]
+   ],
+   "note": "Sample figures, share of failures.",
+   "sheet": "Failures"
+  },
+  {
+   "page": "text",
+   "title": "How the retry **stays safe**",
+   "lead": "Three rules decide whether an order may be sent again.",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "An order is only sent again when the stock book shows that **no item has moved**. The check reads the stock book, never the courier's reply, because a reply can be lost on the way."
+    },
+    {
+     "type": "h2",
+     "text": "The three rules"
+    },
+    {
+     "type": "steps",
+     "items": [
+      "**Ask the stock book first.** If an item is held, put it back. Do not retry.",
+      "**Keep the same reference.** The courier treats a repeated reference as the same order, so it can never be sent twice.",
+      "**Stop after three tries.** The customer is then told why, in plain words."
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "What is sent"
+    },
+    {
+     "type": "text",
+     "text": "The second attempt is the first message with a new attempt number. Nothing else changes."
+    },
+    {
+     "type": "code",
+     "text": "{\n  \"reference\": \"ORD-2026-118204\",\n  \"attempt\": 2,\n  \"items\": 2,\n  \"from\": \"hill-road-shop\",\n  \"to\": \"front-door\"\n}"
+    },
+    {
+     "type": "note",
+     "text": "**If the stock book cannot be read,** the order waits and nothing is sent. It is released or refused within five seconds."
+    },
+    {
+     "type": "h2",
+     "text": "Limits"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Setting",
+      "Value",
+      "Who may change it"
+     ],
+     "widths": [
+      1.4,
+      1,
+      1.4
+     ],
+     "rows": [
+      [
+       "Tries",
+       "3",
+       "Platform"
+      ],
+      [
+       "Waits between tries",
+       "1, 2, 4 seconds",
+       "Platform"
+      ],
+      [
+       "Longest hold",
+       "5 seconds",
+       "Safety"
+      ],
+      [
+       "Release time",
+       "5 seconds",
+       "Safety"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "page": "end",
+   "title": "Say yes to three things and **launch in June**",
+   "items": [
+    {
+     "do": "Approve the locker",
+     "why": "Parcels up to 10 kg, for every shop that takes the normal app update.",
+     "who": "Leadership",
+     "when": "Today",
+     "icon": "package"
+    },
+    {
+     "do": "Fund the pilot",
+     "why": "40 shops in two cities for four weeks, with an outside security test before it starts.",
+     "who": "Finance",
+     "when": "9 January",
+     "icon": "storefront"
+    },
+    {
+     "do": "Name one returns owner",
+     "why": "The shop team reviews by hand, but nobody owns the day it adds.",
+     "who": "Operations",
+     "when": "16 January",
+     "icon": "user"
+    }
+   ]
+  }
+ ],
+ "look": "sapphire"
+}

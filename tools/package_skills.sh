@@ -1,5 +1,10 @@
 #!/usr/bin/env bash
-# Build one .skill (zip) per skill into dist/, for upload to Claude apps (Settings > Capabilities > Skills).
+# Build one .skill (zip) per skill into dist/, for upload to Claude, ChatGPT and other apps that take skills.
+# A saved skill may hold 200 files, so opaline-studio.skill leaves engine/vendor out and fetches what is missing once.
+# opaline-studio-offline.zip carries every package, for a computer without a connection or for another agent to port.
 set -euo pipefail
-HERE="$(cd "$(dirname "$0")/.." && pwd)"; mkdir -p "$HERE/dist"
-cd "$HERE/skills" && for d in */; do n=${d%/}; rm -f "$HERE/dist/$n.skill"; zip -qr "$HERE/dist/$n.skill" "$n" -x "*/node_modules/*" "*/build/*" "*/__pycache__/*"; echo "dist/$n.skill"; done
+HERE="$(cd "$(dirname "$0")/.." && pwd)"; T="$(mktemp -d)"; rm -rf "$HERE/dist"; mkdir -p "$HERE/dist"
+cp -r "$HERE/skills/." "$T/"; find "$T" -name __pycache__ -type d -prune -exec rm -rf {} +
+cd "$T"; zip -qr9 "$HERE/dist/opaline-studio-offline.zip" opaline-studio -x "*/.art/*"; rm -rf "$T/opaline-studio/engine/vendor" "$T/opaline-studio/examples/ready"
+for d in */; do n=${d%/}; zip -qr9 "$HERE/dist/$n.skill" "$n" -x "*/node_modules/*" "*/build/*" "*/.art/*"; echo "dist/$n.skill"; done
+rm -rf "$T"

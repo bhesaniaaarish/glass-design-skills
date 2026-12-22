@@ -1,0 +1,302 @@
+{
+ "title": "City library, open late",
+ "author": "Your name",
+ "look": "light sapphire",
+ "brand": "opaline",
+ "front": false,
+ "slides": [
+  {
+   "page": "cover",
+   "title": "The library,\n**open late**",
+   "size": 80,
+   "control": [
+    [
+     "Author",
+     "Your name"
+    ],
+    [
+     "Status",
+     "For review"
+    ],
+    [
+     "Version",
+     "1.0"
+    ],
+    [
+     "Date",
+     "22 December 2026"
+    ]
+   ]
+  },
+  {
+   "page": "cards",
+   "title": "Where we **stand today**",
+   "lead": "Late hours work. Lockers are tested. The van waits for a driver.",
+   "items": [
+    {
+     "name": "Late hours",
+     "state": "Live",
+     "tone": "good",
+     "text": "Three branches stay open until ten.",
+     "route": [
+      "Branch",
+      "Reader"
+     ],
+     "facts": [
+      [
+       "Since",
+       "October"
+      ]
+     ],
+     "icon": "moon"
+    },
+    {
+     "name": "Pick-up lockers",
+     "state": "Tested",
+     "tone": "info",
+     "text": "40 lockers at two stations, tested for a month.",
+     "route": [
+      "Locker",
+      "Station"
+     ],
+     "joined": false,
+     "facts": [
+      [
+       "Used by",
+       "612 readers"
+      ],
+      [
+       "Late returns",
+       "Down 18%"
+      ]
+     ],
+     "icon": "package"
+    },
+    {
+     "name": "Book van",
+     "state": "Waiting",
+     "tone": "watch",
+     "text": "The route is ready. The driver is not.",
+     "route": [
+      "Depot",
+      "Schools"
+     ],
+     "facts": [
+      [
+       "Waiting for",
+       "One driver"
+      ]
+     ],
+     "icon": "truck"
+    }
+   ]
+  },
+  {
+   "page": "batch",
+   "title": "One morning crate, **sorted by branch**",
+   "lead": "Every crate holds 200 books. The desk scans each one once.",
+   "note": "Sample figures.",
+   "count": 200,
+   "name": "books in one crate",
+   "note_in": "From the depot, 6 am",
+   "unit": "books",
+   "through": {
+    "name": "Desk",
+    "icon": "books",
+    "does": [
+     "Scan",
+     "Find the reader",
+     "Sort"
+    ]
+   },
+   "groups": [
+    {
+     "name": "North",
+     "n": 90,
+     "out": "1 bag",
+     "how": "First van"
+    },
+    {
+     "name": "Harbour",
+     "n": 70,
+     "out": "1 bag",
+     "how": "First van",
+     "tone": "good"
+    },
+    {
+     "name": "Hill",
+     "n": 40,
+     "out": "40 calls",
+     "how": "Held at the desk",
+     "tone": "watch"
+    }
+   ]
+  },
+  {
+   "page": "sequence",
+   "title": "Reserve tonight, **collect tomorrow**",
+   "lead": "The reader does two things. The rest happens on its own.",
+   "actors": [
+    {
+     "name": "Reader",
+     "role": "Asks, collects",
+     "icon": "user"
+    },
+    {
+     "name": "App",
+     "role": "Finds a copy",
+     "icon": "device-mobile",
+     "main": true
+    },
+    {
+     "name": "Branch",
+     "role": "Packs it",
+     "icon": "books"
+    },
+    {
+     "name": "Locker",
+     "role": "Holds it",
+     "icon": "package"
+    }
+   ],
+   "phases": [
+    [
+     "Ask",
+     0,
+     2
+    ],
+    [
+     "Send",
+     3,
+     4
+    ],
+    [
+     "Collect",
+     5,
+     6
+    ]
+   ],
+   "messages": [
+    [
+     0,
+     1,
+     "Reserve",
+     "before 9 pm"
+    ],
+    [
+     1,
+     1,
+     "Find the nearest copy",
+     ""
+    ],
+    [
+     1,
+     2,
+     "Pack this",
+     ""
+    ],
+    [
+     2,
+     3,
+     "Place in door 14",
+     ""
+    ],
+    [
+     3,
+     1,
+     "Door closed",
+     "",
+     0,
+     "reply"
+    ],
+    [
+     1,
+     0,
+     "Ready, code 4821",
+     "",
+     0,
+     "reply"
+    ],
+    [
+     0,
+     3,
+     "Open door 14",
+     ""
+    ]
+   ],
+   "note": "Sample flow."
+  },
+  {
+   "page": "versus",
+   "title": "Keep the desk or **add lockers**",
+   "lead": "The same readers, the same books, two ways to hand them over.",
+   "sides": [
+    {
+     "name": "Desk only",
+     "note": "As today",
+     "tone": "info",
+     "icon": "storefront"
+    },
+    {
+     "name": "Desk and lockers",
+     "note": "The proposal",
+     "tone": "good",
+     "icon": "package"
+    }
+   ],
+   "rows": [
+    [
+     "Hours a day",
+     "10",
+     "24"
+    ],
+    [
+     "Readers a week",
+     "1,900",
+     "2,600"
+    ],
+    [
+     "Wait at the door",
+     "6 minutes",
+     "None"
+    ],
+    [
+     "Staff",
+     "As today",
+     "As today"
+    ]
+   ],
+   "hot": [
+    1
+   ],
+   "note": "Sample figures."
+  },
+  {
+   "page": "end",
+   "title": "Three things **to decide**",
+   "items": [
+    {
+     "do": "Order 80 lockers",
+     "why": "Two more stations before spring.",
+     "who": "Board",
+     "when": "15 January",
+     "icon": "package"
+    },
+    {
+     "do": "Hire one driver",
+     "why": "The school route starts the week after.",
+     "who": "Head of service",
+     "when": "1 February",
+     "icon": "truck"
+    },
+    {
+     "do": "Keep late hours",
+     "why": "Readers up by a third after eight.",
+     "who": "Board",
+     "when": "Today",
+     "icon": "moon"
+    }
+   ]
+  }
+ ]
+}

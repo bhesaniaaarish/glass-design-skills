@@ -107,7 +107,7 @@ const LEX = {
   clarification: /\b(clarification|faq|confirmation note|query)/i,
   'approach-note': /\b(approach note|design note|concept note)/i,
 };
-const TONE = { formal: ['regulator', 'specification', 'clarification', 'rbi'], warm: ['welfare', 'community', 'festive', 'personal', 'skilling'], premium: ['top-management', 'board', 'award', 'certificate', 'vision'], technical: ['technology', 'api', 'architecture', 'security', 'data'] };
+const TONE = { formal: ['regulator', 'specification', 'clarification', 'authority'], warm: ['welfare', 'community', 'festive', 'personal', 'skilling'], premium: ['top-management', 'board', 'award', 'certificate', 'vision'], technical: ['technology', 'api', 'architecture', 'security', 'data'] };
 function recommend(f = {}) {
   const text = [f.text, f.title, f.summary, f.audience].filter(Boolean).join(' ');
   const tags = Object.entries(LEX).filter(([, re]) => re.test(text)).map(([k]) => k);

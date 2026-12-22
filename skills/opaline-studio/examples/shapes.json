@@ -1,0 +1,836 @@
+{
+ "title": "Small-batch roastery",
+ "author": "Opaline sample",
+ "look": "light sand",
+ "brand": "opaline",
+ "front": false,
+ "slides": [
+  {
+   "page": "cover",
+   "title": "From green bean\n**to doorstep**",
+   "control": [
+    [
+     "Author",
+     "Opaline sample"
+    ],
+    [
+     "Version",
+     "1.0"
+    ],
+    [
+     "Date",
+     "22 December 2026"
+    ]
+   ]
+  },
+  {
+   "page": "combo",
+   "title": "Name a thing, **and it is drawn**",
+   "lead": "Each one has its own detail, takes the colours of the deck and stays editable.",
+   "grid": [
+    12,
+    6
+   ],
+   "parts": [
+    {
+     "at": [
+      0,
+      0,
+      12,
+      3.1
+     ],
+     "kind": "scene",
+     "id": "row1",
+     "lay": "row",
+     "gap": 0.75,
+     "items": [
+      {
+       "solid": "laptop",
+       "size": [
+        1.6,
+        2.2,
+        1.5
+       ],
+       "tone": "clear",
+       "text": "Laptop"
+      },
+      {
+       "solid": "phone",
+       "size": [
+        1.3,
+        1.3,
+        2.3
+       ],
+       "tone": "clear",
+       "text": "Phone"
+      },
+      {
+       "solid": "server",
+       "size": [
+        1.4,
+        1.4,
+        1.9
+       ],
+       "tone": "main",
+       "text": "Server"
+      },
+      {
+       "solid": "database",
+       "size": [
+        1.6,
+        1.6,
+        1.7
+       ],
+       "tone": "clear",
+       "text": "Database"
+      },
+      {
+       "solid": "terminal",
+       "size": [
+        1.6,
+        1.7,
+        0.62
+       ],
+       "tone": "clear",
+       "text": "Card reader"
+      },
+      {
+       "solid": "bankcard",
+       "size": [
+        1.1,
+        1.8,
+        0.2
+       ],
+       "tone": "main",
+       "text": "Card"
+      }
+     ]
+    },
+    {
+     "at": [
+      0,
+      3.1,
+      12,
+      2.9
+     ],
+     "kind": "scene",
+     "id": "row2",
+     "lay": "row",
+     "gap": 0.75,
+     "items": [
+      {
+       "solid": "shop",
+       "size": [
+        1.7,
+        1.5,
+        1.4
+       ],
+       "tone": "clear",
+       "text": "Shop"
+      },
+      {
+       "solid": "bank",
+       "size": [
+        1.7,
+        1.7,
+        1.65
+       ],
+       "tone": "clear",
+       "text": "Bank"
+      },
+      {
+       "solid": "truck",
+       "size": [
+        2.2,
+        1.0,
+        1.3
+       ],
+       "tone": "clear",
+       "text": "Truck"
+      },
+      {
+       "solid": "parcel",
+       "size": [
+        1.4,
+        1.4,
+        1.05
+       ],
+       "tone": "highlight",
+       "text": "Parcel"
+      },
+      {
+       "solid": "papers",
+       "size": [
+        1.5,
+        1.8,
+        0.5
+       ],
+       "tone": "clear",
+       "text": "Papers"
+      },
+      {
+       "solid": "coin",
+       "size": [
+        1.5,
+        1.5,
+        0.75
+       ],
+       "tone": "highlight",
+       "text": "Coins",
+       "count": 3,
+       "icon": "star"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "page": "combo",
+   "title": "One line on the floor, **240 kg a day**",
+   "lead": "Beans move from the silo to the packing bench without being lifted by hand.",
+   "grid": [
+    12,
+    6
+   ],
+   "parts": [
+    {
+     "at": [
+      0,
+      0,
+      12,
+      3.95
+     ],
+     "kind": "scene",
+     "id": "floor",
+     "lay": "row",
+     "gap": 1.7,
+     "items": [
+      {
+       "solid": "cylinder",
+       "size": [
+        1.7,
+        1.7,
+        1.7
+       ],
+       "text": "Silo",
+       "sub": "2 tonnes, green"
+      },
+      {
+       "solid": "cone",
+       "on": "Silo",
+       "size": [
+        1.7,
+        1.7,
+        0.55
+       ],
+       "top": 0.2,
+       "id": "lid"
+      },
+      {
+       "solid": "box",
+       "size": [
+        1.9,
+        1.9,
+        0.8
+       ],
+       "tone": "main",
+       "text": "Roaster",
+       "sub": "15 kg, 12 minutes"
+      },
+      {
+       "solid": "cylinder",
+       "on": "Roaster",
+       "size": [
+        1.35,
+        1.35,
+        1.0
+       ],
+       "tone": "highlight",
+       "id": "drum",
+       "icon": "fire"
+      },
+      {
+       "solid": "tube",
+       "size": [
+        1.9,
+        1.9,
+        0.7
+       ],
+       "fill": 0.72,
+       "of": "main",
+       "text": "Cooler",
+       "sub": "4 minutes"
+      },
+      {
+       "solid": "plate",
+       "size": [
+        1.9,
+        1.9,
+        0.22
+       ],
+       "text": "Bench",
+       "sub": "250 g and 1 kg"
+      },
+      {
+       "solid": "parcel",
+       "on": "Bench",
+       "at": [
+        -0.38,
+        -0.38,
+        0
+       ],
+       "size": [
+        0.72,
+        0.72,
+        0.8
+       ],
+       "id": "b1"
+      },
+      {
+       "solid": "parcel",
+       "on": "Bench",
+       "at": [
+        0.42,
+        -0.32,
+        0
+       ],
+       "size": [
+        0.62,
+        0.62,
+        0.52
+       ],
+       "id": "b2"
+      },
+      {
+       "solid": "parcel",
+       "on": "Bench",
+       "at": [
+        -0.28,
+        0.46,
+        0
+       ],
+       "size": [
+        0.62,
+        0.62,
+        0.42
+       ],
+       "id": "b3"
+      }
+     ],
+     "links": [
+      {
+       "a": "Silo",
+       "b": "Roaster",
+       "flow": "main"
+      },
+      {
+       "a": "Roaster",
+       "b": "Cooler",
+       "flow": "main"
+      },
+      {
+       "a": "Cooler",
+       "b": "Bench",
+       "flow": "main"
+      }
+     ]
+    },
+    {
+     "at": [
+      8.8,
+      4.15,
+      3.2,
+      1.85
+     ],
+     "kind": "number",
+     "name": "Roasts a day",
+     "value": "16",
+     "sub": "One every 25 minutes"
+    },
+    {
+     "at": [
+      0,
+      4.15,
+      8.6,
+      1.85
+     ],
+     "kind": "steps",
+     "name": "One batch",
+     "items": [
+      [
+       "Load",
+       "From the silo"
+      ],
+      [
+       "Roast",
+       "12 minutes"
+      ],
+      [
+       "Cool",
+       "4 minutes"
+      ],
+      [
+       "Pack",
+       "Within the hour"
+      ]
+     ],
+     "focus": 1
+    }
+   ]
+  },
+  {
+   "page": "combo",
+   "title": "Every order passes **four gates**",
+   "lead": "Under each gate stands what it leaves behind.",
+   "grid": [
+    12,
+    6
+   ],
+   "parts": [
+    {
+     "at": [
+      0,
+      0,
+      3.2,
+      1.7
+     ],
+     "kind": "shape",
+     "draw": "step",
+     "tone": "main",
+     "text": "Order in"
+    },
+    {
+     "at": [
+      2.95,
+      0,
+      3.2,
+      1.7
+     ],
+     "kind": "shape",
+     "draw": "chevron",
+     "text": "Roast"
+    },
+    {
+     "at": [
+      5.9,
+      0,
+      3.2,
+      1.7
+     ],
+     "kind": "shape",
+     "draw": "chevron",
+     "text": "Rest",
+     "sub": "48 hours"
+    },
+    {
+     "at": [
+      8.85,
+      0,
+      3.15,
+      1.7
+     ],
+     "kind": "shape",
+     "draw": "chevron",
+     "text": "Post"
+    },
+    {
+     "at": [
+      0.3,
+      2.2,
+      2.3,
+      3
+     ],
+     "kind": "shape",
+     "draw": "document",
+     "id": "o",
+     "text": "Order sheet",
+     "sub": "Before noon"
+    },
+    {
+     "at": [
+      3.4,
+      2.2,
+      2.5,
+      3
+     ],
+     "kind": "shape",
+     "draw": "drop",
+     "id": "t",
+     "text": "Sample cup",
+     "sub": "Tasted hot",
+     "tone": "highlight",
+     "room": 0.5
+    },
+    {
+     "at": [
+      6.6,
+      2.2,
+      2.5,
+      3
+     ],
+     "kind": "shape",
+     "draw": "can",
+     "id": "r",
+     "text": "Rest jar",
+     "sub": "Valve lid"
+    },
+    {
+     "at": [
+      9.6,
+      2.2,
+      2.3,
+      3
+     ],
+     "kind": "shape",
+     "draw": "tag",
+     "id": "l",
+     "text": "Label",
+     "sub": "Roast date",
+     "stretch": true
+    }
+   ]
+  },
+  {
+   "page": "combo",
+   "title": "An outline, a CAD file, a drawing: **all become shapes**",
+   "lead": "The fan motor is turned from one outline. The bracket is an .obj file. The label is an SVG.",
+   "grid": [
+    12,
+    6
+   ],
+   "parts": [
+    {
+     "at": [
+      0,
+      0,
+      4.6,
+      6
+     ],
+     "kind": "scene",
+     "name": "Fan motor",
+     "items": [
+      {
+       "solid": "turned",
+       "id": "Grille",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0,
+         1.42
+        ],
+        [
+         0.12,
+         1.42
+        ],
+        [
+         0.12,
+         1.18
+        ],
+        [
+         0.42,
+         1.18
+        ]
+       ],
+       "bore": 1.04,
+       "around": [
+        {
+         "kind": "spokes",
+         "n": 8,
+         "at": 0.22,
+         "to": 1.06,
+         "r": 0.035,
+         "thick": 0.09,
+         "from": 0.02
+        },
+        {
+         "kind": "hub",
+         "at": 0.26,
+         "r": 0.1,
+         "long": 0.16
+        },
+        {
+         "kind": "holes",
+         "n": 8,
+         "at": 1.3,
+         "r": 0.055,
+         "from": 0.12
+        }
+       ]
+      },
+      {
+       "solid": "turned",
+       "id": "Housing",
+       "at": [
+        0.42,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0,
+         1.42
+        ],
+        [
+         0.14,
+         1.42
+        ],
+        [
+         0.14,
+         0.98
+        ],
+        [
+         0.23500000000000004,
+         0.98
+        ],
+        [
+         0.23500000000000004,
+         1.24
+        ],
+        [
+         0.31000000000000005,
+         1.24
+        ],
+        [
+         0.31000000000000005,
+         0.98
+        ],
+        [
+         0.4050000000000001,
+         0.98
+        ],
+        [
+         0.4050000000000001,
+         1.24
+        ],
+        [
+         0.4800000000000001,
+         1.24
+        ],
+        [
+         0.4800000000000001,
+         0.98
+        ],
+        [
+         0.5750000000000002,
+         0.98
+        ],
+        [
+         0.5750000000000002,
+         1.24
+        ],
+        [
+         0.6500000000000001,
+         1.24
+        ],
+        [
+         0.6500000000000001,
+         0.98
+        ],
+        [
+         0.7450000000000002,
+         0.98
+        ],
+        [
+         0.7450000000000002,
+         1.24
+        ],
+        [
+         0.8200000000000002,
+         1.24
+        ],
+        [
+         0.8200000000000002,
+         0.98
+        ],
+        [
+         0.9150000000000003,
+         0.98
+        ],
+        [
+         0.9150000000000003,
+         1.24
+        ],
+        [
+         0.9900000000000002,
+         1.24
+        ],
+        [
+         0.9900000000000002,
+         0.98
+        ],
+        [
+         1.0850000000000002,
+         0.98
+        ],
+        [
+         1.0850000000000002,
+         1.24
+        ],
+        [
+         1.1600000000000001,
+         1.24
+        ],
+        [
+         1.1600000000000001,
+         0.98
+        ],
+        [
+         1.2550000000000001,
+         0.98
+        ],
+        [
+         1.2550000000000001,
+         1.24
+        ],
+        [
+         1.33,
+         1.24
+        ],
+        [
+         1.33,
+         0.98
+        ],
+        [
+         1.425,
+         0.98
+        ],
+        [
+         1.425,
+         1.24
+        ],
+        [
+         1.5,
+         1.24
+        ],
+        [
+         1.5,
+         0.98
+        ],
+        [
+         1.595,
+         0.98
+        ],
+        [
+         1.595,
+         1.24
+        ],
+        [
+         1.67,
+         1.24
+        ],
+        [
+         1.67,
+         0.98
+        ],
+        [
+         1.77,
+         0.98
+        ],
+        [
+         1.77,
+         1.32
+        ],
+        [
+         1.91,
+         1.32
+        ]
+       ],
+       "bore": 0.76,
+       "around": {
+        "kind": "holes",
+        "n": 6,
+        "at": 1.08,
+        "r": 0.05
+       }
+      },
+      {
+       "solid": "turned",
+       "id": "Cover",
+       "at": [
+        2.35,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0,
+         1.32
+        ],
+        [
+         0.12,
+         1.32
+        ],
+        [
+         0.12,
+         0.62
+        ],
+        [
+         0.3,
+         0.56
+        ],
+        [
+         0.3,
+         0.2
+        ],
+        [
+         0.36,
+         0.2
+        ],
+        [
+         0.36,
+         0.17
+        ],
+        [
+         0.86,
+         0.17
+        ]
+       ],
+       "around": [
+        {
+         "kind": "nuts",
+         "n": 6,
+         "at": 1.1,
+         "r": 0.075,
+         "tone": "main",
+         "from": 0.12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "at": [
+      4.75,
+      0,
+      3.45,
+      6
+     ],
+     "kind": "mesh",
+     "name": "Wall bracket",
+     "file": "bracket.obj",
+     "size": [
+      1.5,
+      1,
+      1.25
+     ],
+     "tone": "clear"
+    },
+    {
+     "at": [
+      8.4,
+      0,
+      3.6,
+      6
+     ],
+     "kind": "svg",
+     "name": "Bag label",
+     "code": "<svg viewBox='0 0 260 300'><rect x='22' y='10' width='216' height='280' rx='16' fill='#FFFFFF' stroke='a1' stroke-width='1.4'/><rect x='34' y='22' width='192' height='256' rx='9' fill='none' stroke='a2' stroke-width='.6'/><g transform='translate(130 92)' fill='none' stroke='a1' stroke-width='4'><ellipse rx='30' ry='42' transform='rotate(28)' fill='a1'/><path d='M14 -36C-8 -18 16 8 -16 36' stroke='#FFFFFF' stroke-width='3.4'/></g><text x='130' y='176' font-size='25' font-weight='700' text-anchor='middle' fill='ink'>Morning</text><text x='130' y='197' font-size='11.5' text-anchor='middle' fill='soft'>Washed, medium roast</text><path d='M62 214H198' stroke='a2' stroke-width='.8'/><text x='62' y='238' font-size='11' fill='soft'>Roasted</text><text x='198' y='238' font-size='11' font-weight='700' text-anchor='end' fill='ink'>21 Dec</text><text x='62' y='258' font-size='11' fill='soft'>Weight</text><text x='198' y='258' font-size='11' font-weight='700' text-anchor='end' fill='ink'>250 g</text></svg>"
+    }
+   ]
+  }
+ ]
+}

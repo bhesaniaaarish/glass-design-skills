@@ -1,0 +1,5 @@
+# Everything else is in vendor/. These three hold compiled code, so each system has its own.
+# When they are missing the engine fetches them once into a private folder.
+numpy>=1.26
+pillow>=10
+lxml>=5

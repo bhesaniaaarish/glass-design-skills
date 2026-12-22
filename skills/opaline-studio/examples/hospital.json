@@ -1,0 +1,617 @@
+{
+ "title": "Emergency department redesign",
+ "author": "Dr R Mensah",
+ "look": "light sage",
+ "brand": "opaline",
+ "front": false,
+ "slides": [
+  {
+   "page": "cover",
+   "title": "Seen in\n**22 minutes**",
+   "lead": "How the emergency department at St Brigid's moved patients from the front door to a doctor sooner, and what the trust board must decide in March.",
+   "control": [
+    [
+     "Author",
+     "Dr Rosalind Mensah-Fitzgerald"
+    ],
+    [
+     "Status",
+     "For trust board"
+    ],
+    [
+     "Version",
+     "0.3"
+    ],
+    [
+     "Date",
+     "4 February 2027"
+    ]
+   ],
+   "card": "Since the triage desk moved",
+   "points": [
+    [
+     "22 min",
+     "to first doctor",
+     "Down from 41 minutes last winter",
+     [
+      41,
+      22
+     ],
+     "hot"
+    ],
+    [
+     "18,340",
+     "arrivals",
+     "Up 6% on last winter",
+     [
+      17300,
+      18340
+     ]
+    ],
+    [
+     "3.1%",
+     "leave unseen",
+     "Was 7.4%",
+     [
+      7.4,
+      3.1
+     ]
+    ]
+   ]
+  },
+  {
+   "page": "arch",
+   "title": "Every department reads **one patient record**",
+   "lead": "Arrivals come in from three doors. The record sits in the hospital data centre and nothing outside the hospital writes to it.",
+   "tree": {
+    "dir": "col",
+    "gap": 0.4,
+    "kids": [
+     {
+      "dir": "row",
+      "w": 2,
+      "gap": 0.5,
+      "kids": [
+       {
+        "name": "Front doors",
+        "icon": "globe-hemisphere-west",
+        "kind": "outside",
+        "w": 1.6,
+        "rows": 3,
+        "nodes": [
+         {
+          "id": "amb",
+          "text": "Ambulance handover tablet",
+          "sub": "Regional ambulance service, 4G",
+          "icon": "device-mobile",
+          "r": 0
+         },
+         {
+          "id": "gp",
+          "text": "GP referral portal",
+          "sub": "62 practices in the county",
+          "icon": "file-text",
+          "r": 1
+         },
+         {
+          "id": "walk",
+          "text": "Self check-in kiosk",
+          "sub": "Three at the main entrance",
+          "icon": "qr-code",
+          "r": 2
+         }
+        ]
+       },
+       {
+        "name": "Clinical systems",
+        "note": "hospital network only",
+        "icon": "gear",
+        "w": 4,
+        "cols": 3,
+        "rows": 2,
+        "nodes": [
+         {
+          "id": "tri",
+          "text": "Triage",
+          "sub": "Scores urgency 1 to 5",
+          "icon": "target",
+          "meta": "4 min",
+          "kind": "primary",
+          "c": 0,
+          "r": 1
+         },
+         {
+          "id": "bed",
+          "text": "Bed manager",
+          "sub": "Knows every free bed",
+          "icon": "buildings",
+          "c": 1,
+          "r": 0
+         },
+         {
+          "id": "doc",
+          "text": "Clinician workspace",
+          "sub": "Orders, notes, results",
+          "icon": "user",
+          "kind": "primary",
+          "meta": "22 min",
+          "c": 1,
+          "r": 1
+         },
+         {
+          "id": "lab",
+          "text": "Laboratory information system",
+          "sub": "Bloods and cultures",
+          "icon": "compass",
+          "c": 2,
+          "r": 0
+         },
+         {
+          "id": "img",
+          "text": "Imaging archive",
+          "sub": "X-ray, CT and MRI",
+          "icon": "eye",
+          "c": 2,
+          "r": 1
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Hospital data centre",
+      "note": "no route from outside",
+      "icon": "lock-simple",
+      "kind": "safe",
+      "w": 1,
+      "cols": 4,
+      "nodes": [
+       {
+        "id": "aud",
+        "text": "Access audit",
+        "sub": "Who opened what",
+        "icon": "file-text",
+        "under": "tri"
+       },
+       {
+        "id": "epr",
+        "text": "Electronic patient record",
+        "sub": "1.2 million people",
+        "icon": "database",
+        "kind": "hot",
+        "under": "doc"
+       },
+       {
+        "id": "bak",
+        "text": "Backup",
+        "sub": "Every 15 minutes",
+        "icon": "stack",
+        "under": "img"
+       }
+      ]
+     }
+    ]
+   },
+   "links": [
+    {
+     "a": "amb",
+     "b": "tri",
+     "text": "Pre-alert"
+    },
+    {
+     "a": "gp",
+     "b": "tri",
+     "flow": "main",
+     "text": "Referral"
+    },
+    {
+     "a": "walk",
+     "b": "tri"
+    },
+    {
+     "a": "tri",
+     "b": "doc",
+     "flow": "main",
+     "text": "Next patient"
+    },
+    {
+     "a": "doc",
+     "b": "bed",
+     "side": [
+      0,
+      2
+     ],
+     "text": "Needs a bed"
+    },
+    {
+     "a": "doc",
+     "b": "lab",
+     "side": [
+      3,
+      1
+     ],
+     "text": "Orders"
+    },
+    {
+     "a": "doc",
+     "b": "img",
+     "text": "Requests"
+    },
+    {
+     "a": "doc",
+     "b": "epr",
+     "side": [
+      2,
+      0
+     ],
+     "flow": "hot",
+     "text": "Writes"
+    },
+    {
+     "a": "tri",
+     "b": "aud",
+     "side": [
+      2,
+      0
+     ],
+     "flow": "event"
+    },
+    {
+     "a": "epr",
+     "b": "bak",
+     "flow": "event",
+     "text": "Copies"
+    }
+   ],
+   "key": {
+    "lines": [
+     [
+      "Patient",
+      "main"
+     ],
+     [
+      "Record",
+      "hot"
+     ],
+     [
+      "Copy",
+      "event"
+     ]
+    ],
+    "facts": [
+     [
+      "1",
+      "record for each person"
+     ]
+    ]
+   },
+   "note": "Illustrative."
+  },
+  {
+   "page": "sequence",
+   "title": "The wait is for **blood results**, not for people",
+   "lead": "Five people and systems handle one chest pain patient. The laboratory takes the longest single step.",
+   "actors": [
+    {
+     "name": "Patient",
+     "role": "Arrives",
+     "icon": "user"
+    },
+    {
+     "name": "Triage nurse",
+     "role": "Scores urgency",
+     "icon": "target",
+     "main": true
+    },
+    {
+     "name": "Doctor",
+     "role": "Examines",
+     "icon": "user"
+    },
+    {
+     "name": "Laboratory",
+     "role": "Runs bloods",
+     "icon": "flask"
+    },
+    {
+     "name": "Ward",
+     "role": "Admits",
+     "icon": "buildings"
+    }
+   ],
+   "phases": [
+    [
+     "Arrive",
+     0,
+     1
+    ],
+    [
+     "Test",
+     2,
+     4
+    ],
+    [
+     "Decide",
+     5,
+     5
+    ],
+    [
+     "Admit",
+     6,
+     7
+    ]
+   ],
+   "messages": [
+    [
+     0,
+     1,
+     "Says what hurts",
+     "",
+     240,
+     ""
+    ],
+    [
+     1,
+     2,
+     "Chest pain, urgent",
+     "",
+     120,
+     ""
+    ],
+    [
+     2,
+     3,
+     "Orders bloods",
+     "",
+     90,
+     ""
+    ],
+    [
+     3,
+     2,
+     "Troponin raised",
+     "",
+     2700,
+     "reply"
+    ],
+    [
+     2,
+     0,
+     "Explains the result",
+     "",
+     180,
+     "reply"
+    ],
+    [
+     2,
+     4,
+     "Asks for a bed",
+     "",
+     150,
+     ""
+    ],
+    [
+     4,
+     2,
+     "Bed 14 ready",
+     "",
+     360,
+     "reply"
+    ],
+    [
+     2,
+     0,
+     "Moves to the ward",
+     "",
+     300,
+     "reply"
+    ]
+   ],
+   "focus": [
+    3
+   ],
+   "focus_name": "Laboratory",
+   "note": "One sample patient. Times are illustrative.",
+   "unit": "s"
+  },
+  {
+   "page": "board",
+   "title": "Shorter waits, **fewer walk-outs**",
+   "lead": "The triage desk moved to the entrance in week 4.",
+   "figures": [
+    {
+     "value": "22 min",
+     "label": "Wait for a doctor",
+     "delta": "-19 min",
+     "spark": [
+      41,
+      40,
+      38,
+      30,
+      26,
+      24,
+      22,
+      22
+     ],
+     "hot": true,
+     "better": "down"
+    },
+    {
+     "value": "18,340",
+     "label": "Arrivals",
+     "delta": "+6%",
+     "spark": [
+      2210,
+      2250,
+      2300,
+      2280,
+      2310,
+      2330,
+      2320,
+      2340
+     ],
+     "better": "up"
+    },
+    {
+     "value": "3.1%",
+     "label": "Left without being seen",
+     "delta": "-4.3 points",
+     "spark": [
+      7.4,
+      7.1,
+      6.8,
+      5.0,
+      4.2,
+      3.6,
+      3.2,
+      3.1
+     ],
+     "better": "down"
+    }
+   ],
+   "main": {
+    "title": "Week by week",
+    "cats": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "mark": 3,
+    "mark_text": "Desk moves",
+    "a": [
+     "Arrivals",
+     "people",
+     [
+      2210,
+      2250,
+      2300,
+      2280,
+      2310,
+      2330,
+      2320,
+      2340
+     ]
+    ],
+    "b": [
+     "Wait",
+     "minutes",
+     [
+      41,
+      40,
+      38,
+      30,
+      26,
+      24,
+      22,
+      22
+     ]
+    ],
+    "ahi": 2500,
+    "astep": 500,
+    "bhi": 50,
+    "bstep": 10
+   },
+   "bars": {
+    "title": "Why patients wait more than 4 hours",
+    "note": "Share of breaches",
+    "cats": [
+     "Waiting for a ward bed",
+     "Blood results",
+     "Specialist opinion",
+     "Transport home"
+    ],
+    "values": [
+     44,
+     29,
+     18,
+     9
+    ]
+   },
+   "ring": {
+    "title": "How people arrive",
+    "note": "Share of arrivals",
+    "cats": [
+     "Walk in",
+     "Ambulance",
+     "GP letter"
+    ],
+    "values": [
+     58,
+     31,
+     11
+    ]
+   },
+   "note": "Illustrative figures, eight weeks."
+  },
+  {
+   "page": "risk",
+   "title": "Two risks sit **above the line**",
+   "lead": "Scores are harm times likelihood.",
+   "risks": [
+    {
+     "name": "Winter flu fills every bed",
+     "do": "Open the 12 bed overflow ward by 1 December and agree staffing with the agency in October.",
+     "owner": "Chief operating officer",
+     "when": "1 December",
+     "p": 4,
+     "i": 4,
+     "to": [
+      3,
+      2
+     ]
+    },
+    {
+     "name": "Kiosks fail at peak",
+     "do": "Keep one staffed desk.",
+     "owner": "Digital",
+     "when": "Now",
+     "p": 2,
+     "i": 2,
+     "to": [
+      1,
+      1
+     ]
+    },
+    {
+     "name": "Triage nurses leave",
+     "do": "Rotate every four hours. Pay the band 6 supplement.",
+     "owner": "Nursing",
+     "when": "March",
+     "p": 3,
+     "i": 3,
+     "to": [
+      1,
+      2
+     ]
+    }
+   ],
+   "note": "Illustrative."
+  },
+  {
+   "page": "end",
+   "title": "Three decisions for the **March board**",
+   "items": [
+    {
+     "do": "Keep the desk at the entrance permanently",
+     "why": "It took 19 minutes off the wait and halved walk-outs.",
+     "who": "Trust board",
+     "when": "11 March",
+     "icon": "target"
+    },
+    {
+     "do": "Buy a second blood analyser",
+     "why": "Results are the longest single step for urgent patients.",
+     "who": "Finance director",
+     "when": "11 March",
+     "icon": "compass"
+    }
+   ]
+  }
+ ],
+ "compare": "last winter"
+}

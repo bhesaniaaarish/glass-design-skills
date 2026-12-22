@@ -1,161 +1,261 @@
-<p align="center"><img src="docs/social-preview.jpg" alt="Opaline: glass design skills for AI agents" width="100%"></p>
+<p align="center"><img src="docs/banner.jpg" alt="Opaline: an opal dragon looking down at the opal it guards" width="100%"></p>
 
-<h1 align="center">Opaline</h1>
-<p align="center"><b>Your AI agent, now with taste.</b><br>Seven open skills that turn Claude, or any agent that reads Markdown, into a glass-quality designer for decks, documents, posters and diagrams.</p>
+<h1 align="center">Say it. See it. Change it.</h1>
+<p align="center"><b>Opaline is the design harness for any AI.</b><br>Your AI writes the words. Opaline draws PowerPoint, Word, Excel, web page and draw.io files that you can change by hand, and a PDF and pictures to send.</p>
 
 <p align="center">
-<a href="https://github.com/bhesaniaaarish/glass-design-skills/stargazers"><img src="https://img.shields.io/github/stars/bhesaniaaarish/glass-design-skills?style=for-the-badge&color=FFC94D&labelColor=1E1B4B" alt="GitHub stars"></a>
-<img src="https://img.shields.io/badge/themes-16-67E8F9?style=for-the-badge&labelColor=1E1B4B" alt="16 themes">
-<img src="https://img.shields.io/badge/skills-7-A78BFA?style=for-the-badge&labelColor=1E1B4B" alt="7 skills">
-<a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-34D399?style=for-the-badge&labelColor=1E1B4B" alt="MIT licence"></a>
-<br>
-<img src="https://img.shields.io/badge/works%20with-Claude%20%7C%20Claude%20Code%20%7C%20Cursor%20%7C%20Codex-3B82F6?style=for-the-badge&labelColor=1E1B4B" alt="Works with Claude, Claude Code, Cursor and Codex">
-<a href="https://www.linkedin.com/in/aarishbhesania"><img src="https://img.shields.io/badge/Follow-Aarish%20Bhesania-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="Follow Aarish Bhesania on LinkedIn"></a>
+<a href="https://github.com/bhesaniaaarish/glass-design-skills/stargazers"><img src="https://img.shields.io/github/stars/bhesaniaaarish/glass-design-skills?style=for-the-badge&color=FFC94D&labelColor=0B1C44" alt="GitHub stars"></a>
+<img src="https://img.shields.io/badge/version-2.0-67E8F9?style=for-the-badge&labelColor=0B1C44" alt="Version 2.0">
+<img src="https://img.shields.io/badge/page%20types-30-A5C4FF?style=for-the-badge&labelColor=0B1C44" alt="30 page types">
+<img src="https://img.shields.io/badge/formats-14-FFB27A?style=for-the-badge&labelColor=0B1C44" alt="14 formats">
+<a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-7BE3A9?style=for-the-badge&labelColor=0B1C44" alt="MIT licence"></a>
 <br>
 <a href="https://github.com/bhesaniaaarish/glass-design-skills/actions/workflows/smoke.yml"><img src="https://img.shields.io/github/actions/workflow/status/bhesaniaaarish/glass-design-skills/smoke.yml?branch=main&label=smoke%20test&style=flat-square" alt="Smoke test status"></a>
-<img src="https://img.shields.io/badge/Claude%20Code-plugin-D97757?style=flat-square" alt="Claude Code plugin">
+<a href="https://www.linkedin.com/in/aarishbhesania"><img src="https://img.shields.io/badge/by-Aarish%20Bhesania-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="Aarish Bhesania on LinkedIn"></a>
 </p>
 
-<p align="center"><img src="docs/roulette.gif" alt="Theme roulette: the same layout in all sixteen glass themes" width="420"><br><i>Same prompt, sixteen moods. Every frame was rendered by these skills.</i></p>
+<p align="center"><a href="#what-it-is">What it is</a> · <a href="#start">Start</a> · <a href="#any-thing-any-shape">Things</a> · <a href="#one-page-any-colour">Looks</a> · <a href="#thirty-kinds-of-page">Pages</a> · <a href="#change-anything-by-hand">Edit</a> · <a href="#the-reviewers">Reviewers</a> · <a href="#use-it-with-any-ai">Any AI</a> · <a href="#build-your-own-parts">Modules</a> · <a href="#specification">Specification</a></p>
 
-Created by **[Aarish Bhesania](https://www.linkedin.com/in/aarishbhesania)**, LinkedIn Top Voice 2024. No stock photos, no paid design tools, no screenshots of text: apart from the badges, every image on this page came out of the engines in this repository.
+## What it is
 
-<p align="center"><b>If Opaline saves you an afternoon, a star helps other people find it.</b></p>
+![Pages drawn by the engine in many colours and page types](docs/hero.jpg)
 
-## Install in one line
+An AI is good at words and poor at layout. Ask it for a deck and you often get a picture of one, or plain boxes. Opaline takes the layout off its hands.
 
-**Claude Code** (as a plugin, Claude Code 2.1.275 or later):
-```
-/plugin install opaline --marketplace bhesaniaaarish/glass-design-skills
-```
-On any version, add the marketplace first:
+- **It is an engine.** Your AI writes one content file: titles, names, numbers. The engine picks the sizes, places the parts, joins the lines and draws the glass.
+- **It gives you real files.** Click a word and type. Move a box and its lines follow. Edit the data and the chart redraws.
+- **It has taste built in.** Five review agents come with it. A designer and a narrator can check every page before you call it final.
+- **It works with the AI you already use.** As a skill, a tool server, a small client or a prompt to paste.
+
+It is for anyone who has to explain something: a product, a system, a plan, a year, a decision.
+
+## One subject, carried all the way
+
+One request: a river station that warns a town before a flood. One content file. These are its pages, and nothing on them is a picture of a slide.
+
+| | |
+|---|---|
+| ![A river, a station, a server, a truck, a siren, a phone and a town on one glass plate](docs/system.jpg)<br>**The whole system in one picture** | ![A turbine taken apart: bolts, grille, blades, bearings, seal, finned housing and cover](docs/turbine.jpg)<br>**Down to the last bolt** |
+| ![Front view and section with sizes, a list of materials and three 3D files](docs/drawing.jpg)<br>**Ready to make: sizes, STL, OBJ and GLB** | ![Five zones, fifteen parts and one bold warning path](docs/architecture.jpg)<br>**How a warning finds its way** |
+| ![Seven messages between five parties with the time each one takes](docs/sequence.jpg)<br>**From water to phone in 8 seconds** | ![Four phone screens and how each one feels](docs/phones.jpg)<br>**What a resident sees** |
+| ![Four key figures, two trends, bars and a doughnut](docs/dashboard.jpg)<br>**A winter in live charts** | ![Bars, dates, one gate and the path without slack](docs/plan.jpg)<br>**Forty stations in October** |
+
+The deck, its content file and its spoken notes are in [examples](skills/opaline-studio/examples/). Heron is an invented station.
+
+## One page, any colour
+
+![The same page in six looks, two of them with the logo of an invented brand](docs/worlds.jpg)
+
+
+<p align="center"><img src="docs/looks.gif" alt="The same architecture page in twelve colour looks" width="860"></p>
+
+Say nothing, and the subject picks the light. Say a few words, such as `deep teal`, `light sage` or `charcoal and gold`. Give a hex code. Or bring your own logo and colours. One page can have a look of its own, and it stays native. The same deck title always gives the same look, so a new version still matches the old one. Name a look or a seed when the title will change.
+
+## Any thing, any shape
+
+![Laptop, phone, server, database, card reader, card, shop, bank, truck, parcel, papers and coins, each on a glass disc](docs/things.jpg)
+
+Say `truck`, `bank` or `server` and it is drawn with its own detail, in the colours of your deck. Put things on a tray, on plinths or on a street, and join them with lines.
+
+Say what a lathe would do, and you get a **turned part** with the light of metal on it: a shaft, a flange, a finned housing, with bolts, blades and holes round its axis. The turbine above is eight of them in a row.
+
+![A motor turned from an outline, a bracket from a CAD file and a label from an SVG](docs/shapes.jpg)
+
+Something that has no name yet? Use one of 52 outlines, one of 194 icons, a list of points or an SVG path. Bring a whole SVG drawing, or an `.obj` or `.stl` part from a modelling tool such as [Sculta](https://github.com/wrong-nebula/sculta). They arrive as native shapes. A mesh with thousands of faces arrives as one sharp picture.
+
+## How it works
+
+![What you say, what your AI writes, and the pages that come back](docs/how-it-works.jpg)
+
+1. Your AI writes one JSON file: titles, names, numbers. No layout, no colours.
+2. The engine picks sizes, places the parts, joins the lines and draws the glass.
+3. A checker looks for words that do not fit, weak contrast, lines that cross words and loose ends.
+4. You get real files. Only the soft light, your own pictures and very large 3D files are pictures.
+
+Every sample page shown here was drawn by the engine.
+
+## One file, fourteen formats
+
+![The same content in PowerPoint, Word, Excel and on the web](docs/formats.jpg)
+
+| Format | What you get |
+|---|---|
+| PowerPoint | Native shapes in named groups, lines that stay joined, live charts, theme colours |
+| Word | Heading styles, contents, captions, real tables, drawings as shapes |
+| Excel | An overview, formulas, linked charts, a sheet for each page |
+| Web page | One file, light and dark, with an Edit button |
+| draw.io | One tab for each page, lines attached to the boxes |
+| PDF, PNG, JPG, GIF | Real text in the PDF, sharp pictures, one that moves |
+| SVG, Markdown | Drawings with real text, words for a repository |
+| STL, OBJ, GLB | The 3D scenes, to print or to turn around |
+
+## Change anything by hand
+
+![Before and after: a new title, and one box moved with its line](docs/by-hand.jpg)
+
+<p align="center"><img src="docs/edit.gif" alt="On the web page: press Edit, move a box, its lines follow, then type a new title" width="860"></p>
+
+Click a word and type. Move a box and its lines follow. Right-click a chart and choose Edit Data. Pick another theme and the shapes, charts and words change colour. To change the background light as well, build again with another look. You do not have to ask the AI again to fix one word.
+
+## Thirty kinds of page
+
+<p align="center"><img src="docs/pages.gif" alt="Nineteen of the page types, one after another" width="820"></p>
+
+| Your reader asks | Page |
+|---|---|
+| Where do we stand? Which of the two? | `cards`, `versus` |
+| Who says what to whom, and how long does it take? | `sequence` |
+| Who does what, in what order? | `lanes`, `batch` |
+| How is it built? | `arch`, `stack`, `model` |
+| What happens if? | `graph` |
+| How are we doing, and what moved it? | `board`, `trend`, `bridge`, `flowmap`, `funnel`, `heat`, `moment` |
+| What does the person see and feel? | `phones`, `journey` |
+| When? Which option? What could go wrong? | `plan`, `matrix`, `risk` |
+| What must we decide? | `end` |
+| Something else | `combo`: any parts on a grid, joined by lines |
+
+And `cover`, `control`, `contents`, `section`, `table`, `text`, `kinds`. The full list is in [PAGES.md](skills/opaline-studio/engine/PAGES.md).
+
+## The reviewers
+
+![The turbine before and after the designer sent it back](docs/reviewers.jpg)
+
+| Agent | Looks at | When |
+|---|---|---|
+| **Taste director** | The look, the light, whether the content leads | Before the first build |
+| **Studio designer** | Spacing, depth, contrast, type, icons, lines | Every review |
+| **Narrator** | Do the titles tell the story? Does every figure match the source? | Every review |
+| **File tester** | Opens every file, changes it by hand, reports what breaks | Before files go to other people |
+| **Principal designer** | Is this the right design at all? | When you ask for the highest bar |
+
+After a build, Opaline offers the check. Answer yes, always or no. For long or important work it may run by itself. Two reviewers are enough for a deliverable. A piece is called final only when the designer and the narrator both say PASS.
+
+**The reviewers learn.** They read [LESSONS.md](skills/opaline-studio/engine/LESSONS.md) first: the mistakes made while this was built and the rule that prevents each one. Add your own.
+
+## Lines, light or nothing
+
+![Twelve cover textures](docs/textures.jpg)
+
+Eleven line patterns and a plain one, on the first and last page. `--lines none` gives clean glass light everywhere. `--lines faint` puts a whisper on every page. `--cover card` sets the title on a sheet of glass, `--fonts serif` turns the titles to Georgia.
+
+<details><summary><b>See 48 ready looks, 24 dark and 24 light</b></summary>
+
+![24 dark looks](docs/looks-dark.jpg)
+![24 light looks](docs/looks-light.jpg)
+
+</details>
+
+## Start
+
+**Claude Code**, with the agents and the tool server:
+
 ```
 /plugin marketplace add bhesaniaaarish/glass-design-skills
 /plugin install opaline@opaline
 ```
 
-**Claude apps** (claude.ai and desktop): download the `.skill` files from the [latest release](https://github.com/bhesaniaaarish/glass-design-skills/releases/latest), rename each to `.zip` if your browser asks for a ZIP, and upload it under Customize > Skills > + > Create skill > Upload a skill.
+**Claude, ChatGPT and other apps that take skills:** download `opaline-studio.skill` from the [latest release](https://github.com/bhesaniaaarish/glass-design-skills/releases/latest) and add it in the skills settings. Rename it to `.zip` if your app asks for one.
 
-**Everything, with the rendering runtime** (Claude Code, Cursor, Codex or any agent):
-```
-git clone https://github.com/bhesaniaaarish/glass-design-skills && cd glass-design-skills && ./install.sh
-```
-Rendering uses Node 18+ and Python 3.10+; `install.sh` sets up the packages in `package.json` and `requirements.txt` and the bundled fonts.
-
-## Why star it
-- **Editable, not screenshots.** Decks are native PowerPoint shapes; documents are real Word files. Change a word, keep the look.
-- **Taste on autopilot.** Describe the content and audience; the right glass theme is picked for you. Or ask for one, or roll a seeded random.
-- **One look everywhere.** The deck, the report, the poster, the LinkedIn banner and the sequence diagram all match.
-- **Gates before glory.** Contrast, layout and content checks run before anything ships.
-- **Yours to brand.** Neutral out of the box; drop in a logo pack and every surface picks it up.
-
-## What can it make?
-
-### Decks you can still edit
-Eleven layouts, light or dark. Only the soft glow is a picture; every card, sphere, icon, table and text box is a native shape.
-
-![An eleven-slide product tour in Midnight Aurora and Pearl White](docs/deck-tour.jpg)
-
-### Documents with a cover worth opening
-White Glass Word kit: document control on page 1, live contents, flow figures, sequence diagrams and code cards.
-
-![White Glass Word document pages](docs/documents.jpg)
-
-### Posters for every mood
-Hack weekends, galas, research days and demo days, each in its own theme.
-
-![Six glass posters in six themes](docs/posters.jpg)
-
-### Social posts, certificates, banners and video titles
-Seventeen surfaces from A4 covers to 1920 x 1080 title cards.
-
-![Glass surfaces: poster, certificate, social square, video title, portrait post and banner](docs/surfaces.jpg)
-
-### Diagrams in the same glass
-Sequence diagrams from one small JSON spec, for documents (light) or stage (dark).
-
-![Glass sequence diagrams, light and dark](docs/diagrams.jpg)
-
-### Sixteen themes, chosen by your content
-
-![Sixteen glass themes](docs/themes.jpg)
-
-## Try it in sixty seconds
-Install (below), then just ask your agent:
+**By hand**, on Windows, macOS or Linux with Python 3.10 or later:
 
 ```
-Make a 10-slide launch deck for our new app in Midnight Aurora.
-Turn these notes into a White Glass Word document with author and reviewers on the cover.
-Design an A4 poster for our hack weekend: warm, fun, Saturday 9 am.
-Draw the checkout flow as a glass sequence diagram.
-Give me a LinkedIn banner and a matching video title card.
+git clone https://github.com/bhesaniaaarish/glass-design-skills
+cd glass-design-skills/skills/opaline-studio/engine
+python opaline.py build ../examples/library.json --to all --look "deep teal" --dark --out out
 ```
 
-## FAQ
-**Is it free?** Yes. MIT licence, no accounts, no API keys.
+The packages travel with the repository and with `opaline-studio-offline.zip`; only numpy, Pillow and lxml are fetched once if you do not have them. The `.skill` file is small and fetches all of them once. PDF and PNG need Chrome, Edge or Chromium. No office program is needed to make the files.
 
-**Do I need Claude?** It is built for Claude and Claude Code. Any agent that reads Markdown instructions can follow the skills; see `AGENTS.md`.
+Then ask in plain words:
 
-**Will my files stay editable?** Yes. Decks are native PowerPoint shapes and text, documents are real Word files, and only the soft background glow is a picture.
+```
+Eight pages for the board on our school kitchen, light sage, with the order flow.
+Turn these notes into a Word report and a matching deck.
+Draw our sign-up as a sequence, with the time each step takes.
+Same deck, charcoal and gold. Then have the designer and the narrator check it.
+```
 
-**Can I use my own brand?** Yes. Add your logo files and a brand entry in `skills/glass-design/glass-family/brands/`, and every cover, deck and poster picks it up.
+## Use it with any AI
 
-**Does it use stock photos or paid tools?** No. Every picture is generated by the engines here, on your machine.
+The model only writes JSON, so any model will do.
 
-## Contributing
-Theme ideas, new surfaces and bug reports are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) and the issue templates. Share what you make; the best pieces can join the gallery.
-
-## Skills
-
-| Skill | What it does |
+| You use | How |
 |---|---|
-| `glass-design` | Glass design system and router for every surface: 16 light and dark themes chosen by content, tone and purpose (or asked, or seeded random), modular brand packs, generated glass art for covers, posters, social posts, banners, certificates and video titles, glass sequence diagrams, workbook styling, CSS tokens, taste and contrast gates. |
-| `glass-deck` | Native PowerPoint decks: only the soft glow is a picture; every card, sphere, icon, table and text box is an editable shape. 11 layouts, document control on the cover. |
-| `glass-docs` | White Glass Word kit: glass cover with document control on page 1, live contents, chapter openers, figures, code cards, status boxes, back cover, any theme and brand. |
-| `doc-studio` | Template catalogue and structure for decks, reports, whitepapers, approach, clarification, concept and confirmation notes, journeys, formal emails and trackers; prose standard without machine tells. |
-| `tech-doc-author` | BRD, TSD and API specification authoring: execution loop, provenance, verification modes, an API spec review gate, a gold-standard API section, and `spec_forge.py`, which generates and gates every sample payload, Ack leg and field table from one spec JSON. |
-| `ooxml-surgeon` | Surgical DOCX, PPTX and XLSX editing, redlines with native tracked changes, metadata sanitizing, packaging, and `doc_gate.py`, a pre-delivery content gate. |
-| `research-studio` | Verified research: primary sources first, supersession checks, scripted retrieval of public regulator corpora, medical evidence with grades, equity analysis as bull and bear cases. |
+| Claude, ChatGPT and other apps with skills | Add the skill zip |
+| Claude Desktop, Cursor, VS Code, Gemini CLI and other apps with MCP | Add `skills/opaline-studio/connect/mcp_server.py` |
+| An API (add `--model name`; Claude and Sarvam have one set): Claude, OpenAI, Gemini, Sarvam, DeepSeek, Mistral, Grok, Groq, Kimi, OpenRouter | `python any_model.py "your brief" --ai sarvam`, with your own key |
+| A model on your computer: Ollama, LM Studio, vLLM | `python any_model.py "your brief" --ai local --model name` |
+| A chat window with no tools | Paste `prompt.md` and `PAGES.md`, save the JSON, build |
 
-No logos, organisation data or domain data ship here. Brand packs start neutral; add your own logo files to `skills/glass-design/glass-family/brands/assets/` and an entry in `brands.json`.
+When a page cannot be drawn, the engine says why in plain words and the model corrects it. Details: [connect](skills/opaline-studio/connect/README.md).
 
-## Install details
+## Build your own parts
 
-### Claude apps (claude.ai, desktop, mobile)
-`./tools/package_skills.sh` builds `dist/<skill>.skill`; upload each under Settings > Capabilities > Skills.
+The engine is a set of small files. Combine parts on a free page with no code, add a part with one function, or add a page with one file:
 
-### Claude Code
+```python
+from kit import *
+from deck import head
+
+def draw(s, d, k):
+    head(s, d, k)
+    for i, (name, value) in enumerate(d['items']):
+        x = .62 + i * 4.1; pane(s, name, x, 1.6, 3.9, 5.2, .2)
+        s.text(name, x + .3, 2.0, 3.3, 1.2, [para(big(str(value), 60, 'ink'))])
 ```
-git clone https://github.com/bhesaniaaarish/glass-design-skills && cd glass-design-skills
-./install.sh                          # skills to ~/.claude/skills, Node and Python runtime, Carlito fonts
-source ~/.claude/skills/skills.env
-./tools/smoke_test.sh                 # theme list, art, deck, sequence diagram, workbook, Word kit, spec gate
-```
-System tools: Node 18+, Python 3.10+, LibreOffice (`soffice`), poppler-utils (`pdftoppm`, `pdfinfo`), ImageMagick (`convert`, `identify`).
 
-### Other agents
-See `AGENTS.md`.
+It then works in every page format and every colour. [MODULES.md](skills/opaline-studio/engine/MODULES.md) lists the parts. [PORTING.md](skills/opaline-studio/engine/PORTING.md) shows how to carry the engine into another language.
 
-## Quick start
-```
-E=skills/glass-design/glass-family/engine
-node $E/gf.js recommend --text "Partner platform launch deck for the board" --surface deck
-python3 skills/glass-deck/engine/pptx_glass.py --demo demo.pptx --theme midnight-aurora
-node $E/gf.js render poster-a4 --theme obsidian-gold --comp arch --out poster.jpg --preview 1
-node $E/seq.js flow.json flow.png --theme sapphire-ice
-```
+## Specification
+
+| | |
+|---|---|
+| Kinds of page | 30, and a free page with 14 parts |
+| Things and solids | 29, with 52 outlines and 194 icons |
+| Live charts | 9 kinds: column, stacked, bar, line, area, doughnut, radar, scatter, bubble |
+| Looks | 48 ready, 24 dark and 24 light, and common colour words or any hex code |
+| Line patterns | 11, or none |
+| Formats | 14: PowerPoint, Word, Excel, web page, draw.io, SVG, Markdown, PDF, PNG, JPG, GIF, and STL, OBJ, GLB for 3D scenes |
+| AI | 10 services by API, any app with skills or MCP, and models on your computer |
+| Checker | Words that do not fit, weak contrast, crossing lines, loose ends, page edges |
+| Reviewers | 5 agents and a list of lessons they read first |
+| Runs on | Python 3.10 or later. Chrome, Edge or Chromium for PDF and PNG. No office program |
+| Licence | MIT |
+
+## What is in the pack
+
+| Part | What it is |
+|---|---|
+| `skills/opaline-studio` | The engine, 30 page types, samples with finished files, the connectors, a sample brand. Start here |
+| `agents` | Taste director, studio designer, narrator, file tester, principal designer |
+| `.mcp.json` | The tool server, ready for Claude Code |
+| `skills/glass-design`, `glass-deck`, `glass-docs` | The first Opaline: 16 themes, posters, social art, certificates, the Word kit |
+| `skills/doc-studio`, `tech-doc-author` | Structure and writing for reports, notes and specifications |
+| `skills/ooxml-surgeon` | Careful edits to existing Word, PowerPoint and Excel files |
+| `skills/research-studio` | Research that goes to the source first |
+
+## Questions
+
+**Is it free?** Yes, MIT. No account and no key. An AI provider may charge for its own model.
+
+**Where does my content go?** The engine itself sends your content nowhere. Your AI provider sees what you type, as always. In a hosted chat app the engine may run on the provider's servers. To keep everything on your computer, use a local model or build by hand.
+
+**Will it look the same in PowerPoint?** The files use native shapes, gradients and shadows. The pictures here come from the engine's own PDF. Open an important deck once in PowerPoint before you present.
+
+**Which fonts?** Calibri Light and Calibri, which come with Office. Elsewhere the system picks the nearest font.
+
+**Can I use my brand?** Yes. Put the logo and a small file in [brands](skills/opaline-studio/engine/brands/README.md). Logos are placed as you supply them.
+
+## Help it grow
+
+Ideas for pages, colours and faults you find are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). If Opaline saves you an afternoon, a star helps other people find it.
+
+<a href="https://star-history.com/#bhesaniaaarish/glass-design-skills&Date"><img src="https://api.star-history.com/svg?repos=bhesaniaaarish/glass-design-skills&type=Date" alt="Star history chart" width="70%"></a>
 
 ## Licences
-Code and instructions: MIT (see LICENSE). Carlito fonts in `fonts/carlito`: SIL Open Font License 1.1 (see the licence file there). Icons are drawn at build time from react-icons (MIT); no icon files are redistributed.
 
-## About the author
+Code and instructions: MIT. Carlito and Opaline Light: SIL Open Font License. Icons: Phosphor, MIT. Bundled packages keep their own licences in `engine/vendor/licences`.
+
+## Author
+
 <a href="https://www.linkedin.com/in/aarishbhesania"><img src="docs/author.jpg" alt="Follow Aarish Bhesania on LinkedIn" width="100%"></a>
-
-**Aarish Bhesania**, Lead Business Analyst, Innovation, LinkedIn Top Voice 2024.
-
-If Opaline saves you time, star the repository and **[follow Aarish on LinkedIn](https://www.linkedin.com/in/aarishbhesania)** for new themes, skills and visual guides.
-
-## Star history
-If Opaline made your slides prettier, a star helps other people find it.
-
-<a href="https://star-history.com/#bhesaniaaarish/glass-design-skills&Date"><img src="https://api.star-history.com/svg?repos=bhesaniaaarish/glass-design-skills&type=Date" alt="Star history chart" width="100%"></a>

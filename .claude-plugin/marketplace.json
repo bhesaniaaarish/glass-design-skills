@@ -1,6 +1,6 @@
 {
   "name": "opaline",
-  "description": "Opaline: glass design skills for AI agents",
+  "description": "Opaline: the design harness for any AI",
   "owner": {
     "name": "Aarish Bhesania",
     "url": "https://www.linkedin.com/in/aarishbhesania"
@@ -9,7 +9,7 @@
     {
       "name": "opaline",
       "source": "./",
-      "description": "16 glass themes, editable PowerPoint decks, Word documents, posters, social art and sequence diagrams for Claude Code."
+      "description": "One content file becomes editable PowerPoint, Word, Excel, PDF, web and draw.io, in any colour, checked by a designer and a narrator."
     }
   ]
 }

@@ -1,8 +1,8 @@
 {
   "name": "opaline",
   "displayName": "Opaline",
-  "version": "1.0.0",
-  "description": "Glass design skills for AI agents: 16 glassmorphism themes, editable PowerPoint decks, Word documents, posters, social art and sequence diagrams, plus document authoring, OOXML editing and verified research.",
+  "version": "2.0.0",
+  "description": "The design harness for any AI: one content file becomes editable PowerPoint, Word, Excel, PDF, web and draw.io, in any colour, with 30 page types and a taste director, studio designer, narrator and principal designer who check the work.",
   "author": {
     "name": "Aarish Bhesania",
     "url": "https://www.linkedin.com/in/aarishbhesania"
@@ -12,15 +12,17 @@
   "license": "MIT",
   "keywords": [
     "design",
-    "glassmorphism",
+    "design-harness",
     "powerpoint",
     "pptx",
     "docx",
-    "presentations",
-    "documents",
+    "xlsx",
+    "drawio",
     "diagrams",
-    "posters",
-    "agent-skills"
+    "presentations",
+    "glassmorphism",
+    "agent-skills",
+    "mcp"
   ],
   "icon": "./.claude-plugin/icon.png"
 }
