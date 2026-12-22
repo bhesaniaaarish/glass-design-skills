@@ -14,7 +14,7 @@ Runtime: Node 18+ with sharp, react, react-dom, react-icons (opentype.js optiona
 ## 1. Theme selection: content, tone, purpose; ask or random
 
 1. A theme the user names, or the one a file already records (keywords `glass:<theme>`), wins. A patch or new version keeps its theme.
-2. Otherwise run `node glass-family/engine/gf.js recommend --text "<title, one-line summary, audience>" --surface doc|deck|poster [--tone formal|warm|premium|technical]`. It maps the content to fit tags (regulator, board, specification, payments, welfare, skilling, technology, operations, vision, festive, community, personal and more) and returns the three best themes with a hero composition that matches the meaning.
+2. Otherwise run `node glass-family/engine/gf.js recommend --text "<title, one-line summary, audience>" --surface doc|deck|poster [--tone formal|warm|premium|technical]`. It maps the content to fit tags (regulator, board, specification, payments, social, training, technology, operations, vision, festive, community, personal and more) and returns the three best themes with a hero composition that matches the meaning.
 3. With the user present: render `swatch` for the three candidates, show the sheet, and ask once (the three plus "Surprise me"; `gf.js ask` gives option labels and previews). Unattended, or on "surprise me" or "random": take the top recommendation, or `gf.js pick --seed "<title>"` for a seeded random pick, and state the choice in one line. The seed is the title, so rebuilds keep the same look.
 4. Record the choice: keywords `glass:<theme>` in DOCX, PPTX and XLSX; `art/glass.json` in the glass-docs kit.
 

@@ -154,12 +154,12 @@
    ],
    "mood": "Warm sunrise glass in saffron and amber: optimistic, inclusive, human.",
    "fit": [
-    "welfare",
+    "social",
     "inclusion",
     "launch",
     "festive",
     "community",
-    "skilling"
+    "training"
    ],
    "comps": [
     "orbs",
@@ -279,7 +279,7 @@
    ],
    "mood": "Fresh green and teal glass: growth, trust, settlement and success.",
    "fit": [
-    "welfare",
+    "social",
     "agriculture",
     "settlement",
     "sustainability",
@@ -1281,7 +1281,7 @@
     "specification",
     "api",
     "top-management",
-    "welfare"
+    "social"
    ],
    "comps": [
     "iso",
@@ -1954,9 +1954,9 @@
    "brand": [
     "neutral"
    ],
-   "mood": "Forest-dark glass with emerald and gold light: prosperity, welfare at scale.",
+   "mood": "Forest-dark glass with emerald and gold light: prosperity, social at scale.",
    "fit": [
-    "welfare",
+    "social",
     "payments",
     "agriculture",
     "settlement",

@@ -23,7 +23,7 @@ Tokens for all 16 themes are in themes.json: `pal` (a1, a2, a3 accents and base)
 | Launch, keynote deck, innovation | midnight-aurora, triad-prism, lilac-haze |
 | Operations, data, security, runbooks | deep-ocean, monsoon-teal, arctic-silver |
 | Policy, audit, regulation, formal notes | arctic-silver, pearl, sapphire-ice |
-| Community, welfare, sustainability, agriculture | emerald-mist, saffron-dawn, emerald-night |
+| Community, social, sustainability, agriculture | emerald-mist, saffron-dawn, emerald-night |
 | Personal, family, festive, weddings | rose-quartz, saffron-dawn, triad-prism |
 
 Light themes (white glass): pearl, saffron-dawn, emerald-mist, sapphire-ice, triad-prism, champagne, lilac-haze, arctic-silver, monsoon-teal, rose-quartz. Dark: navy-glass, midnight-aurora, obsidian-gold, deep-ocean, royal-amethyst, emerald-night. Documents keep white body pages in every theme.

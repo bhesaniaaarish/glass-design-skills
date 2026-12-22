@@ -87,9 +87,9 @@ const LEX = {
   technology: /\b(architecture|platform|system|integration|ledger|cloud|security|software|data)/i,
   architecture: /\b(architecture|component|layer|topology)/i,
   security: /\b(security|fraud|risk|vault|encryption|identity)/i,
-  welfare: /\b(welfare|benefit|subsidy|social|public service|citizen)/i,
+  social: /\b(social|benefit|subsidy|public service|citizen)/i,
   payments: /\b(payment|wallet|card|transfer|settlement|bank)/i,
-  skilling: /\b(skill|training|education|learning|apprentice)/i,
+  training: /\b(skill|training|education|learning|apprentice)/i,
   agriculture: /\b(farmer|agri|crop|food)/i,
   settlement: /\b(settlement|clearing|reconcil)/i,
   operations: /\b(runbook|operations|sop|incident|uat|certification|tracker|status)/i,
@@ -107,7 +107,7 @@ const LEX = {
   clarification: /\b(clarification|faq|confirmation note|query)/i,
   'approach-note': /\b(approach note|design note|concept note)/i,
 };
-const TONE = { formal: ['regulator', 'specification', 'clarification', 'authority'], warm: ['welfare', 'community', 'festive', 'personal', 'skilling'], premium: ['top-management', 'board', 'award', 'certificate', 'vision'], technical: ['technology', 'api', 'architecture', 'security', 'data'] };
+const TONE = { formal: ['regulator', 'specification', 'clarification', 'authority'], warm: ['social', 'community', 'festive', 'personal', 'training'], premium: ['top-management', 'board', 'award', 'certificate', 'vision'], technical: ['technology', 'api', 'architecture', 'security', 'data'] };
 function recommend(f = {}) {
   const text = [f.text, f.title, f.summary, f.audience].filter(Boolean).join(' ');
   const tags = Object.entries(LEX).filter(([, re]) => re.test(text)).map(([k]) => k);
@@ -122,7 +122,7 @@ function recommend(f = {}) {
 // hero by meaning: network for trust and interoperability, iso for multi-party flows, bento for platforms and capabilities,
 // waves for operations and continuity, arch for vision and ceremony, orbs for programmes and launches
 function pickComp(t, tags, r) {
-  const want = tags.some((a) => ['payments', 'settlement', 'regulator', 'innovation'].includes(a)) ? 'network' : tags.some((a) => ['welfare', 'specification', 'api'].includes(a)) ? 'iso' : tags.some((a) => ['technology', 'architecture', 'data'].includes(a)) ? 'bento' : tags.some((a) => ['operations', 'agriculture'].includes(a)) ? 'waves' : tags.some((a) => ['vision', 'award', 'certificate', 'board', 'invitation'].includes(a)) ? 'arch' : null;
+  const want = tags.some((a) => ['payments', 'settlement', 'regulator', 'innovation'].includes(a)) ? 'network' : tags.some((a) => ['social', 'specification', 'api'].includes(a)) ? 'iso' : tags.some((a) => ['technology', 'architecture', 'data'].includes(a)) ? 'bento' : tags.some((a) => ['operations', 'agriculture'].includes(a)) ? 'waves' : tags.some((a) => ['vision', 'award', 'certificate', 'board', 'invitation'].includes(a)) ? 'arch' : null;
   if (want && t.comps.includes(want)) return want;
   return t.comps[Math.floor(r() * t.comps.length)];
 }
