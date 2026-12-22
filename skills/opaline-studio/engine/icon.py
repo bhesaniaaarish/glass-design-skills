@@ -5,7 +5,7 @@ ICON = [(p, i) for i, p in [line.split(' ', 1) for line in '''warning late|slow|
 x-circle ^$
 password \\bpin\\b|password|passcode
 qr-code \\bqr\\b|scan
-fingerprint biometric|face|aadhaar
+fingerprint biometric|face
 wallet wallet|purse
 coins token|coin|value|money|amount|refund
 receipt result|receipt|credited|paid\\b|invoice|settle
