@@ -63,6 +63,12 @@ Say what a lathe would do, and you get a **turned part** with the light of metal
 
 Something that has no name yet? Use one of 52 outlines, one of 194 icons, a list of points or an SVG path. Bring a whole SVG drawing, or an `.obj` or `.stl` part from a modelling tool such as [Sculta](https://github.com/wrong-nebula/sculta). They arrive as native shapes. A mesh with thousands of faces arrives as one sharp picture.
 
+## The film
+
+<a href="https://github.com/bhesaniaaarish/opaline-design-harness/raw/main/download/Opaline-2-film.mp4"><img src="docs/film.jpg" alt="Three moments of the film: the turbine turning, a box being moved, the dragon" width="100%"></a>
+
+[Watch the film](https://github.com/bhesaniaaarish/opaline-design-harness/raw/main/download/Opaline-2-film.mp4), 42 seconds, no sound: one idea, sixteen pages, a 3D part, and a change by hand.
+
 ## How it works
 
 ![What you say, what your AI writes, and the pages that come back](docs/how-it-works.jpg)
