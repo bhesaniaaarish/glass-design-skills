@@ -5,4 +5,4 @@ numpy==2.2.6; python_version < "3.11"
 numpy==2.3.5; python_version >= "3.11"
 lxml==6.1.0
 pypdf==6.10.0
-pdfplumber==0.11.9
+pdfplumber==0.11.11
