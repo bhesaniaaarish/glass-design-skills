@@ -67,29 +67,39 @@ def image(s, q, x, y, w, h, nm):
     if q.get('frame', q['path'].lower().endswith(('.jpg', '.jpeg'))):           # a photo or a capture lies on the page like a print: a white edge, a fine rim, its own shadow
         e = .035; s.sp(nm + ' print', x + (w - a * k) / 2 - e, y + (h - b * k) / 2 - e, a * k + 2 * e, b * k + 2 * e, prst('roundRect', ('adj', 1400)), solid('FFFFFF'), line_('a2', 34, .5), shadow(s.T['shadow'], 48, .22, .08))
     p = s.sl.shapes.add_picture(q['path'], E(x + (w - a * k) / 2), E(y + (h - b * k) / 2), E(a * k), E(b * k)); p.name = nm; p._element.nvPicPr.cNvPr.set('descr', q.get('alt', nm))
+def code(s, q, x, y, w, h, nm):
+    """A sample of code: light words on a near-black card, in every look."""
+    from content import CODE, tokens; R = q['text'].rstrip('\n').split('\n'); b = .38 if q.get('title') else 0; n = max(map(len, R)) or 1; z = min(q.get('size', 16), (w - .44) * 72 / (n * .612), (h - b - .30) * 72 / (len(R) * 1.24)) - .7; g = squircle(min(.16, h * .1), min(w, h)); c = '000000' if s.T['dark'] else s.T['shadow']
+    s.sp(nm + ' ground', x, y, w, h, g, solid(CODE['ground']), line_('FFFFFF', 30, .75), shadow(c, 40, .34, .14))
+    if b: s.sp(nm + ' bar', x + .01, y + .01, w - .02, b, squircle(min(.15, b * .5), min(w, b)), solid(CODE['bar'])); s.text(nm + ' title', x + .22, y, w - .44, b, [para(run(q['title'], 12.5, 'FFFFFF', True) + (run('   ' + q['lang'], 11, '9FB0CC') if q.get('lang') else ''))], 'ctr', wrap=False)
+    s.text(nm + ' code', x + .22, y + b + .12, w - .44, h - b - .16, [para(''.join(run(v, z, c, font='Consolas') for v, c in tokens(l or ' ')), line=104) for l in R], 't' if b else 'ctr', wrap=False)
 from forms import mesh, scene, shape, svg
 import forms
-PARTS = dict(shape=shape, svg=svg, scene=scene, mesh=mesh, box=box, words=words, number=number, items=items, bars=bars, chart=graph_, sketch=sketch, steps=steps, phone=screen, image=image)
-NEEDS = dict(scene=('items',), mesh=('file',), number=('value',), items=('items',), bars=('items',), chart=('series',), sketch=('draw',), steps=('items',), phone=('screen',), image=('path',))
+PARTS = dict(shape=shape, svg=svg, scene=scene, mesh=mesh, box=box, words=words, number=number, items=items, bars=bars, chart=graph_, sketch=sketch, steps=steps, phone=screen, image=image, code=code)
+NEEDS = dict(scene=('items',), mesh=('file',), number=('value',), items=('items',), bars=('items',), chart=('series',), sketch=('draw',), steps=('items',), phone=('screen',), image=('path',), code=('text',))
 
 
 def check(s, say, icon=None, ends=None):
     g = s.setdefault('grid', [12, 6]); s.setdefault('links', []); ids = []
     for i, q in enumerate(s['parts'], 1):
-        q.setdefault('kind', 'box'); q.setdefault('at', [0, 0, 3, 2]); k = q['kind']; nm = q.get('text') or q.get('name') or f'Part {i}'; q.setdefault('id', nm); ids.append(q['id'])
+        q.setdefault('kind', 'box'); q.setdefault('at', [0, 0, 3, 2]); k = q['kind']; nm = name_of(q, i); q.setdefault('id', nm); ids.append(q['id'])
         if k not in PARTS: say(f'"{nm}" is a "{k}". Use one of {", ".join(PARTS)}'); continue
         [say(f'"{nm}" needs "{z}"') for z in NEEDS.get(k, ()) if z not in q]; q.get('tone', 'clear') in TONES or say(f'"{nm}" has tone "{q["tone"]}". Use one of {", ".join(TONES)}'); a = q['at']
         if len(a) != 4 or a[0] < 0 or a[1] < 0 or a[0] + a[2] > g[0] + .01 or a[1] + a[3] > g[1] + .01: say(f'"{nm}" sits outside the {g[0]} by {g[1]} grid')
         icon and k == 'box' and icon(q, nm)
         k in ('shape', 'svg', 'scene', 'mesh') and forms.check(q, nm, say)
+        if k == 'code' and 'text' in q:
+            R = str(q['text']).split('\n'); u, v = a[2] * 12.25 / g[0] - .60, a[3] * 5.38 / g[1] - .46 - (.38 if q.get('title') else 0)
+            if min(u * 72 / (max(map(len, R)) * .612 or 1), v * 72 / (len(R) * 1.24)) < 8.6: say(f'"{nm}" is too long to read here: {len(R)} lines of up to {max(map(len, R))} letters. Give it more room, or show the lines that matter')
     ends and ends(s['links'], ids, lambda q: (q['a'], q['b'])); [q.setdefault('side', [3, 1]) for q in s['links']]
+def name_of(q, i): return (q.get('title') or f'Code {i}') if q['kind'] == 'code' else q.get('text') or q.get('name') or f'Part {i}'
 def P_combo(s, d, k):
     from deck import head
     L, W = inset(s) if d.get('sheet_under') else (.62, 12.09); head(s, d, k); T, B = 1.60, 6.82
     if d.get('sheet_under') and s.T.get('night'): plate(s)
     nc, nr = d['grid']; cw, ch = (W + GAP) / nc, (B - T + GAP) / nr; pos = {}
     for i, q in enumerate(d['parts'], 1):
-        c, r, w, h = q['at']; nm = q.get('text') or q.get('name') or f'Part {i}'; a = (L + c * cw, T + r * ch, w * cw - GAP, h * ch - GAP); s.tree = s.root; s.plated = False; got = PARTS[q['kind']](s, q, *a, nm); s.tree = s.root
+        c, r, w, h = q['at']; nm = name_of(q, i); a = (L + c * cw, T + r * ch, w * cw - GAP, h * ch - GAP); s.tree = s.root; s.plated = False; got = PARTS[q['kind']](s, q, *a, nm); s.tree = s.root
         if not got: s.sp(nm + ' anchor', *a, prst('rect')); got = (s.id, *a)
         pos[q['id']] = got
     for j, q in enumerate(d['links']):

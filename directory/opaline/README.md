@@ -24,6 +24,6 @@ The skills are instructions and design tokens only. Claude builds each file with
 
 ## More
 
-The full Opaline set, with rendering engines, a Claude Code plugin and samples, is open source at https://github.com/bhesaniaaarish/glass-design-skills under the MIT licence.
+The full Opaline set, with rendering engines, a Claude Code plugin and samples, is open source at https://github.com/bhesaniaaarish/opaline-design-harness under the MIT licence.
 
 Created by Aarish Bhesania.

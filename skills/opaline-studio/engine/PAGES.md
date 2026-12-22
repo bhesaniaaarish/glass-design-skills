@@ -39,7 +39,7 @@ Every page has `title` (put `**` round the finding, not the topic), `lead` (one 
 | `phones` | Phone screens in order | `phones` (name, sub, `screen`, `tap`, `feel`), `focus`. See `examples/orders.json` |
 | `journey` | What a person does, sees and feels | `stages`, `rows` (name, kind text, touch, feel or fix, `cells` or `values`), `person`, `focus` |
 | `combo` | Any page that has no name yet: parts anywhere on a grid, joined by lines | `grid` [12, 6], `parts`, `links` (see The free page) |
-| `text` | Ordinary writing. Word and web only | `blocks`: h2, h3, text, list, steps, table, code (`title`, `lang`), note, quote, status (`tone` good, watch, stop, info or none), image (`path`, `caption`) |
+| `text` | Ordinary writing. Word and web only. Put field and API names between backticks | `blocks`: h2, h3, text, list, steps, table, code (`title`, `lang`; always light words on a near-black card), note, quote, status (`tone` good, watch, stop, info or none), image (`path`, `caption`) |
 | `end` | What you want decided | `items` (do, why, who, when, icon) |
 
 ## Top of the file
@@ -92,6 +92,7 @@ Put parts that talk to each other in the same row or column. Then most lines are
 | `shape` | Any outline in glass | one of `draw` (a name), `icon`, `points` [[x, y]] or `path` (an SVG path); `text`, `sub`, `tone` |
 | `scene` | Solids on one floor | `items` (see Shapes and solids), `links` |
 | `mesh` | An `.obj` or `.stl` file from a CAD or modelling tool | `file`, `turn`, `up` (z or y), `tone` |
+| `code` | A code sample: light words on a near-black card, in every look, with colours for names, texts and numbers | `text`; `title`, `lang` |
 | `svg` | A whole SVG drawing, turned into real shapes and words | `path` (a file) or `code` |
 
 `tone` is clear, main, highlight, decision, good or quiet. Use one highlight on a page.

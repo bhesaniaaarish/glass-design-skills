@@ -464,7 +464,7 @@ DEMO = {"title": "Opaline product tour", "footer": "Opaline  ·  product tour", 
     {"layout": "compare", "kicker": "THE DIFFERENCE", "title": "Typical output versus Opaline", "left": "Typical AI output", "right": "With Opaline", "rows": [{"label": "Look", "sub": "first glance", "glyph": "asset", "left": "Flat template and a stock photo", "right": "Glass theme picked for the content"}, {"label": "Editing", "sub": "after export", "glyph": "doc", "left": "Pictures of text", "right": "Native **shapes and text**"}, {"label": "Quality", "sub": "before shipping", "glyph": "shield", "left": "Hope for the best", "right": "Contrast and layout **gates**"}]},
     {"layout": "table", "kicker": "SURFACES", "title": "Sizes ready to go", "head": ["Surface", "Size", "Good for"], "widths": [3, 2.4, 4], "rows": [["Poster", "A4 portrait", "Events and launches"], ["Certificate", "A4 landscape", "Awards and courses"], ["Social portrait", "1080 x 1350", "Carousels and posts"], ["LinkedIn banner", "1584 x 396", "Profile headers"], ["Video title", "1920 x 1080", "Episode cards"]]},
     {"layout": "statement", "text": "Design is a skill. Now your agent has it.", "sub": "Opaline, open source under MIT"},
-    {"layout": "closing", "title": "Star it, fork it, make it yours", "lines": ["github.com/bhesaniaaarish/glass-design-skills", "Made with Opaline"]}]}
+    {"layout": "closing", "title": "Star it, fork it, make it yours", "lines": ["github.com/bhesaniaaarish/opaline-design-harness", "Made with Opaline"]}]}
 
 
 if __name__ == '__main__':

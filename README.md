@@ -4,13 +4,13 @@
 <p align="center"><b>Opaline is the design studio harness for AI agents.</b><br>Your AI writes the words. Opaline draws PowerPoint, Word, Excel, web page and draw.io files that you can change by hand, and a PDF and pictures to send.</p>
 
 <p align="center">
-<a href="https://github.com/bhesaniaaarish/glass-design-skills/stargazers"><img src="https://img.shields.io/github/stars/bhesaniaaarish/glass-design-skills?style=for-the-badge&color=FFC94D&labelColor=0B1C44" alt="GitHub stars"></a>
+<a href="https://github.com/bhesaniaaarish/opaline-design-harness/stargazers"><img src="https://img.shields.io/github/stars/bhesaniaaarish/opaline-design-harness?style=for-the-badge&color=FFC94D&labelColor=0B1C44" alt="GitHub stars"></a>
 <img src="https://img.shields.io/badge/version-2.0-67E8F9?style=for-the-badge&labelColor=0B1C44" alt="Version 2.0">
 <img src="https://img.shields.io/badge/page%20types-30-A5C4FF?style=for-the-badge&labelColor=0B1C44" alt="30 page types">
 <img src="https://img.shields.io/badge/formats-14-FFB27A?style=for-the-badge&labelColor=0B1C44" alt="14 formats">
 <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-7BE3A9?style=for-the-badge&labelColor=0B1C44" alt="MIT licence"></a>
 <br>
-<a href="https://github.com/bhesaniaaarish/glass-design-skills/actions/workflows/smoke.yml"><img src="https://img.shields.io/github/actions/workflow/status/bhesaniaaarish/glass-design-skills/smoke.yml?branch=main&label=smoke%20test&style=flat-square" alt="Smoke test status"></a>
+<a href="https://github.com/bhesaniaaarish/opaline-design-harness/actions/workflows/smoke.yml"><img src="https://img.shields.io/github/actions/workflow/status/bhesaniaaarish/opaline-design-harness/smoke.yml?branch=main&label=smoke%20test&style=flat-square" alt="Smoke test status"></a>
 <a href="https://www.linkedin.com/in/aarishbhesania"><img src="https://img.shields.io/badge/by-Aarish%20Bhesania-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="Aarish Bhesania on LinkedIn"></a>
 </p>
 
@@ -81,7 +81,7 @@ Every sample page shown here was drawn by the engine.
 | Format | What you get |
 |---|---|
 | PowerPoint | Native shapes in named groups, lines that stay joined, live charts, theme colours |
-| Word | Heading styles, contents, captions, real tables, drawings as shapes |
+| Word | Heading styles, contents, captions, real tables, drawings as shapes, code samples on a dark card |
 | Excel | An overview, formulas, linked charts, a sheet for each page |
 | Web page | One file, light and dark, with an Edit button |
 | draw.io | One tab for each page, lines attached to the boxes |
@@ -150,17 +150,17 @@ Eleven line patterns and a plain one, on the first and last page. `--lines none`
 **Claude Code**, with the agents and the tool server:
 
 ```
-/plugin marketplace add bhesaniaaarish/glass-design-skills
+/plugin marketplace add bhesaniaaarish/opaline-design-harness
 /plugin install opaline@opaline
 ```
 
-**Claude, ChatGPT and other apps that take skills:** download [opaline-studio.skill](https://github.com/bhesaniaaarish/glass-design-skills/raw/main/download/opaline-studio.skill) and add it in the skills settings. Rename it to `.zip` if your app asks for one.
+**Claude, ChatGPT and other apps that take skills:** download [opaline-studio.skill](https://github.com/bhesaniaaarish/opaline-design-harness/raw/main/download/opaline-studio.skill) and add it in the skills settings. Rename it to `.zip` if your app asks for one.
 
 **By hand**, on Windows, macOS or Linux with Python 3.10 or later:
 
 ```
-git clone https://github.com/bhesaniaaarish/glass-design-skills
-cd glass-design-skills/skills/opaline-studio/engine
+git clone https://github.com/bhesaniaaarish/opaline-design-harness
+cd opaline-design-harness/skills/opaline-studio/engine
 python opaline.py build ../examples/library.json --to all --look "deep teal" --dark --out out
 ```
 
@@ -210,7 +210,7 @@ It then works in every page format and every colour. [MODULES.md](skills/opaline
 
 | | |
 |---|---|
-| Kinds of page | 30, and a free page with 14 parts |
+| Kinds of page | 30, and a free page with 15 parts |
 | Things and solids | 29, with 52 outlines and 194 icons |
 | Live charts | 9 kinds: column, stacked, bar, line, area, doughnut, radar, scatter, bubble |
 | Looks | 48 ready, 24 dark and 24 light, and common colour words or any hex code |
@@ -258,7 +258,7 @@ Logo files, colours and the few rules for using them are in [brand](brand/README
 
 Ideas for pages, colours and faults you find are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). If Opaline saves you an afternoon, a star helps other people find it.
 
-<a href="https://star-history.com/#bhesaniaaarish/glass-design-skills&Date"><img src="https://api.star-history.com/svg?repos=bhesaniaaarish/glass-design-skills&type=Date" alt="Star history chart" width="70%"></a>
+<a href="https://star-history.com/#bhesaniaaarish/opaline-design-harness&Date"><img src="https://api.star-history.com/svg?repos=bhesaniaaarish/opaline-design-harness&type=Date" alt="Star history chart" width="70%"></a>
 
 ## Licences
 

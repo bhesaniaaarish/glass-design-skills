@@ -9,6 +9,19 @@ KINDS = 'task primary hot start end decision ghost'.split(); plain = lambda t: s
 class ContentError(ValueError):
     """Everything wrong with the content, in one message."""
 MORE = {}                                                    # page kinds added from outside: name to a check that may fill in defaults
+
+
+CODE = dict(ground='101520', bar='1D2738', key='9DC1FF', text='FFC49B', number='9BE7D8', word='CDBBFF', aside='93A8C6', plain='DDE3EE')   # a sample is always light words on a near-black ground, in every look
+def tokens(line):
+    """A line of code as (words, colour) pieces: names, texts, numbers, fixed words and remarks. Good for JSON, XML, shell, SQL and most languages."""
+    out = []
+    for m in re.finditer(r'(?P<aside><!--.*?-->|(?<![:\w/])//.*$|(?:^|(?<=\s))#\s.*$|/\*.*?\*/)|(?P<key>"[^"]*"(?=\s*:)|</?[\w:.-]+)|(?P<text>"[^"]*"|\'[^\']*\')|(?P<number>(?<![\w.])\d[\d.]*\b)|(?P<word>\b(?:true|false|null|None|True|False)\b)|(?P<plain>[A-Za-z_][\w]*|\s+|.)', line):
+        c = CODE[m.lastgroup]
+        if out and out[-1][1] == c: out[-1] = (out[-1][0] + m[0], c)
+        else: out.append((m[0], c))
+    return out
+
+
 def nice(top, n=5):
     """A round step and a round top for an axis."""
     if top <= 0: return 1, 1

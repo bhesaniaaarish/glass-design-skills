@@ -14,7 +14,7 @@ from docx.shared import Emu, Inches, Pt, RGBColor
 from pptx import Presentation
 import base, deck, kit
 from base import E, X, theme_xml
-from content import MORE, dec, show
+from content import CODE, MORE, dec, show, tokens
 from light import field, frost, palette, seed_of
 from scene import Reader, draw_chart
 A = 'http://schemas.openxmlformats.org/drawingml/2006/main'; P_ = 'http://schemas.openxmlformats.org/presentationml/2006/main'; a_ = lambda t: f'{{{A}}}{t}'; p_ = lambda t: f'{{{P_}}}{t}'
@@ -23,6 +23,15 @@ NS = ('xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xm
 PW, PH, M = 8.27, 11.69, .80; CW = PW - 2 * M; LM = .60; LW = PH - 2 * LM
 HEAD = ('Title', 'Reading', 'Document', 'Basis', 'Page', 'Page scale', 'Page now', 'Footer band'); WIDE = ('combo', 'cards', 'versus', 'batch', 'sequence', 'lanes', 'stack', 'graph', 'model', 'board', 'kinds', 'risk', 'funnel', 'moment', 'bridge', 'flowmap', 'heat', 'matrix', 'plan', 'arch', 'phones', 'journey')
 plain = lambda t: re.sub(r'\*\*', '', t).replace('\n', ' ')
+
+
+def inline(p, t, bold=None):
+    """Words with `names` in them: the names stand in Consolas on a light chip with dark letters."""
+    for k, q in enumerate(t.split('`') if t.count('`') > 1 else [t]):
+        if not q: continue
+        u = p.add_run(q); u.bold = bold
+        if k % 2: u.font.name = 'Consolas'; u.font.color.rgb = RGBColor.from_string('16233D'); u._r.get_or_add_rPr().append(parse_xml(f'<w:shd {NS} w:val="clear" w:color="auto" w:fill="E7EDF7"/>'))
+    return p
 
 
 def group(rd, items, tree, k, x0, y0, w, h, flat=False, fill='FFFFFF', start=1):
@@ -143,13 +152,13 @@ class Report:
             G = ''.join(f'<wps:wsp><wps:cNvPr id="{8000 + i * 4 + z}" name="Brand line {z + 1}"/><wps:cNvSpPr/><wps:spPr><a:xfrm><a:off x="{E(1.1 * u)}" y="0"/><a:ext cx="{E(1.1 * v)}" cy="{E(.045)}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:solidFill><a:srgbClr val="{c}"/></a:solidFill><a:ln><a:noFill/></a:ln></wps:spPr><wps:bodyPr/></wps:wsp>' for z, (u, v, c) in enumerate(zip((0, .62, .82), (.62, .20, .18), [d.brand.get('stripe_dark', {}).get(q, q) if getattr(d, 'dark', False) else q for q in d.brand['stripe']]))); q = d.doc.add_paragraph(); q.paragraph_format.space_after = Pt(6); q.paragraph_format.line_spacing = Pt(8); q.paragraph_format.keep_with_next = True; d.put(q, d.inline('Brand line', 1.1, .045, 'http://schemas.microsoft.com/office/word/2010/wordprocessingGroup', f'<wpg:wgp><wpg:cNvGrpSpPr/><wpg:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="{E(1.1)}" cy="{E(.045)}"/><a:chOff x="0" y="0"/><a:chExt cx="{E(1.1)}" cy="{E(.045)}"/></a:xfrm></wpg:grpSpPr>{G}</wpg:wgp>', ''))
         return p
     def rich(d, t, style='Normal'):
-        p = d.doc.add_paragraph(style=style); [setattr(p.add_run(q), 'bold', True if k % 2 else None) for k, q in enumerate(t.split('**')) if q]; return p
+        p = d.doc.add_paragraph(style=style); [inline(p, q, True if k % 2 else None) for k, q in enumerate(t.split('**')) if q]; return p
     def table(d, cols, rows, W, focus=None, widths=None):
         t = d.doc.add_table(0, len(cols)); t.autofit = False; pr = t._tbl.tblPr; e = pr.find(qn('w:tblStyle')); e is not None and pr.remove(e); ws = widths or [1] * len(cols); ws = [W * v / sum(ws) for v in ws]; lo = [max(kit.tw(q, 11, True) for r in [cols] + rows for q in str(r[i]).split() or ['']) + .24 for i in range(len(cols))]; short = sum(max(0, l - v) for l, v in zip(lo, ws)); spare = sum(max(0, v - l) for l, v in zip(lo, ws)); ws = [l if v < l else v - short * (v - l) / spare if spare > short else v for l, v in zip(lo, ws)]; [g.set(qn('w:w'), str(round(v * 1440))) for g, v in zip(t._tbl.tblGrid.findall(qn('w:gridCol')), ws)]; lay = pr.find(qn('w:tblLayout')); (lambda z: pr.find(qn('w:tblLook')).addprevious(z) if pr.find(qn('w:tblLook')) is not None else pr.append(z))(parse_xml(f'<w:tblCellMar {NS}><w:top w:w="70" w:type="dxa"/><w:left w:w="110" w:type="dxa"/><w:bottom w:w="70" w:type="dxa"/><w:right w:w="110" w:type="dxa"/></w:tblCellMar>'))
         for j, row in enumerate([cols] + rows):
             r = t.add_row(); tp = r._tr.get_or_add_trPr(); tp.append(parse_xml(f'<w:cantSplit {NS}/>')); j == 0 and tp.append(parse_xml(f'<w:tblHeader {NS}/>')); hot = j and j - 1 == focus
             for i, (c, v) in enumerate(zip(r.cells, row)):
-                c.width = Inches(ws[i]); q = c._tc.get_or_add_tcPr(); q.append(parse_xml((f'<w:tcBorders {NS}><w:bottom w:val="single" w:sz="{12 if j == 0 else 4}" w:space="0" w:color="{d.P["accent2"] if j == 0 else "D5DBE4"}"' + str(" w:themeColor=\"accent2\"" if j == 0 else "") + f'/></w:tcBorders>'))); (hot or j == 0 or j % 2 == 0) and q.append(parse_xml(f'<w:shd {NS} w:val="clear" w:color="auto" w:fill="{d.P["accent1"]}" w:themeFill="accent1"/>' if j == 0 else f'<w:shd {NS} w:val="clear" w:color="auto" w:fill="{d.P["lt2"]}" w:themeFill="background2"{"" if hot else " w:themeFillTint=" + chr(34) + "66" + chr(34)}/>')); q.append(parse_xml(f'<w:vAlign {NS} w:val="center"/>')); p = c.paragraphs[0]; p.style = d.doc.styles['Cell Head' if j == 0 or i == 0 else 'Cell']; u = p.add_run(str(v)); j == 0 and u.font.color.__setattr__('rgb', RGBColor(255, 255, 255)); al = 2 if i and rows and all(re.fullmatch(r'[\u2212+-]?[\d.,]+ ?(%|ms|m)?|', str(z[i])) for z in rows) else 0; p.alignment = al; hot and i == 0 and (u.font.color.__setattr__('rgb', RGBColor.from_string(d.P['accent3'])), u._r.rPr.find(qn('w:color')).set(qn('w:themeColor'), 'accent3'))
+                c.width = Inches(ws[i]); q = c._tc.get_or_add_tcPr(); q.append(parse_xml((f'<w:tcBorders {NS}><w:bottom w:val="single" w:sz="{12 if j == 0 else 4}" w:space="0" w:color="{d.P["accent2"] if j == 0 else "D5DBE4"}"' + str(" w:themeColor=\"accent2\"" if j == 0 else "") + f'/></w:tcBorders>'))); (hot or j == 0 or j % 2 == 0) and q.append(parse_xml(f'<w:shd {NS} w:val="clear" w:color="auto" w:fill="{d.P["accent1"]}" w:themeFill="accent1"/>' if j == 0 else f'<w:shd {NS} w:val="clear" w:color="auto" w:fill="{d.P["lt2"]}" w:themeFill="background2"{"" if hot else " w:themeFillTint=" + chr(34) + "66" + chr(34)}/>')); q.append(parse_xml(f'<w:vAlign {NS} w:val="center"/>')); p = c.paragraphs[0]; p.style = d.doc.styles['Cell Head' if j == 0 or i == 0 else 'Cell']; v = str(v); mono = len(v) > 2 and v[0] == v[-1] == '`' and v.count('`') == 2; v = v.replace('`', ''); u = p.add_run(v); mono and u.font.__setattr__('name', 'Consolas'); j == 0 and u.font.color.__setattr__('rgb', RGBColor(255, 255, 255)); al = 2 if i and rows and all(re.fullmatch(r'[\u2212+-]?[\d.,]+ ?(%|ms|m)?|', str(z[i])) for z in rows) else 0; p.alignment = al; hot and i == 0 and (u.font.color.__setattr__('rgb', RGBColor.from_string(d.P['accent3'])), u._r.rPr.find(qn('w:color')).set(qn('w:themeColor'), 'accent3'))
         if len(rows) <= 7:                                   # a short table stays in one piece, with its heading
             for r in t.rows[:-1]: [setattr(p.paragraph_format, 'keep_with_next', True) for c in r.cells for p in c.paragraphs]
         g = d.doc.add_paragraph(); g.paragraph_format.space_after = Pt(4); g.paragraph_format.line_spacing = Pt(8); return t
@@ -195,11 +204,11 @@ class Report:
         elif k == 'note':
             p = d.rich(b['text']); pp = p._p.get_or_add_pPr(); fl = d.P['lt2']; pp.append(parse_xml(box(fl, (d.P['accent1'], 24)))); pp.append(parse_xml(f'<w:shd {NS} w:val="clear" w:color="auto" w:fill="{fl}" w:themeFill="background2"/>')); p.paragraph_format.left_indent = p.paragraph_format.right_indent = Inches(.2); p.paragraph_format.space_before = Pt(12); p.paragraph_format.space_after = Pt(16)
         elif k == 'code':
-            if b.get('title'): p = D.add_paragraph(); p.add_run(b['title']).font.color.rgb = RGBColor.from_string('FFFFFF'); p.runs[0].bold = True; p.runs[0].font.size = Pt(9.5); b.get('lang') and (p.add_run('    ' + b['lang']), setattr(p.runs[1].font, 'size', Pt(9)), p.runs[1].font.color.__setattr__('rgb', RGBColor.from_string('9FB0CC'))); q = p._p.get_or_add_pPr(); hd = '1D2738'; q.append(parse_xml(box(hd, (d.P['accent1'], 2)))); q.append(parse_xml(f'<w:shd {NS} w:val="clear" w:color="auto" w:fill="{hd}"/>')); p.paragraph_format.left_indent = p.paragraph_format.right_indent = Inches(.2); p.paragraph_format.space_before = Pt(12); p.paragraph_format.space_after = Pt(0); p.paragraph_format.keep_with_next = True
-            p = D.add_paragraph(); pp = p._p.get_or_add_pPr(); bg = '%02X%02X%02X' % (16, 21, 32); pp.append(parse_xml(box(bg, (bg, 2)))); pp.append(parse_xml(f'<w:shd {NS} w:val="clear" w:color="auto" w:fill="{bg}"/>')); p.paragraph_format.left_indent = p.paragraph_format.right_indent = Inches(.2); p.paragraph_format.space_before = Pt(0 if b.get('title') else 12); p.paragraph_format.space_after = Pt(16); p.paragraph_format.line_spacing = 1.12
+            if b.get('title'): p = D.add_paragraph(); p.add_run(b['title']).font.color.rgb = RGBColor.from_string('FFFFFF'); p.runs[0].bold = True; p.runs[0].font.size = Pt(9.5); b.get('lang') and (p.add_run('    ' + b['lang']), setattr(p.runs[1].font, 'size', Pt(9)), p.runs[1].font.color.__setattr__('rgb', RGBColor.from_string('9FB0CC'))); q = p._p.get_or_add_pPr(); hd = CODE['bar']; q.append(parse_xml(box(hd, (d.P['accent1'], 2)))); q.append(parse_xml(f'<w:shd {NS} w:val="clear" w:color="auto" w:fill="{hd}"/>')); p.paragraph_format.left_indent = p.paragraph_format.right_indent = Inches(.2); p.paragraph_format.space_before = Pt(12); p.paragraph_format.space_after = Pt(0); p.paragraph_format.keep_with_next = True
+            p = D.add_paragraph(); pp = p._p.get_or_add_pPr(); bg = CODE['ground']; pp.append(parse_xml(box(bg, (bg, 2)))); pp.append(parse_xml(f'<w:shd {NS} w:val="clear" w:color="auto" w:fill="{bg}"/>')); p.paragraph_format.left_indent = p.paragraph_format.right_indent = Inches(.2); p.paragraph_format.space_before = Pt(0 if b.get('title') else 12); p.paragraph_format.space_after = Pt(16); p.paragraph_format.line_spacing = 1.12
             for i, l in enumerate(b['text'].split('\n')):
-                for m in re.finditer(r'"[^"]*"(?=\s*:)|"[^"]*"|</?[\w:.-]+|\b\d+\.?\d*\b|[^"<\d]+|.', l): v = m[0]; key = v[0] == '<' or v[0] == '"' and re.match(r'\s*:', l[m.end():]); u = p.add_run(v); u.font.name, u.font.size = 'Consolas', Pt(9.5); u.font.color.rgb = RGBColor.from_string('9DC1FF' if key else 'FFC49B' if v[0] == '"' else '9BE7D8' if v[0].isdigit() else 'DDE3EE')
-                i < b['text'].count('\n') and p.runs[-1].add_break()
+                for v, c in tokens(l): u = p.add_run(v); u.font.name, u.font.size = 'Consolas', Pt(9.5); u.font.color.rgb = RGBColor.from_string(c)
+                i < b['text'].count('\n') and (p.runs[-1] if l else p.add_run()).add_break()
     # ---- the report
     def data(d, sl, W):
         """The figures behind the page, as a real table."""

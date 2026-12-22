@@ -1,6 +1,7 @@
 """One self-contained web page from the same content: responsive words, drawings as SVG, light and dark, and an edit mode (type, drag, save)."""
 import base64, html, io, json, math, os, re
 import numpy as np
+from content import tokens
 from pixels import BOX, jpeg, picture, resize
 from base import at_page
 from pptx import Presentation
@@ -97,7 +98,7 @@ def fonts(chars):
 
 def prose(bl):
     """Ordinary writing on the web page."""
-    b = lambda t: re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', esc(t)); o = ''
+    b = lambda t: re.sub(r'`([^`]+)`', r'<code>\1</code>', re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', esc(t))); o = ''
     for q in bl:
         k = q['type']
         if k == 'h2': o += f'<h3 data-t>{b(q["text"])}</h3>'
@@ -108,7 +109,7 @@ def prose(bl):
         elif k in ('text', 'note'): o += f'<p{" class=box" if k == "note" else ""} data-t>{b(q["text"])}</p>'
         elif k in ('list', 'steps'): g = 'ul' if k == 'list' else 'ol'; o += f'<{g}>' + ''.join(f'<li data-t>{b(t)}</li>' for t in q['items']) + f'</{g}>'
         elif k == 'table': o += '<div class="scroll" tabindex="0" role="region" aria-label="Table"><table><thead><tr>' + ''.join(f'<th>{b(c)}</th>' for c in q['cols']) + '</tr></thead><tbody>' + ''.join(f'<tr{" class=hot" if i == q.get("focus") else ""}>' + ''.join(f'<td>{b(c)}</td>' for c in r) + '</tr>' for i, r in enumerate(q['rows'])) + '</tbody></table></div>'
-        elif k == 'code': o += (f'<p class="cap"><strong>{b(q["title"])}</strong> {esc(q.get("lang", ""))}</p>' if q.get('title') else '') + f'<pre tabindex="0"><code>{esc(q["text"])}</code></pre>'
+        elif k == 'code': o += '<figure class="code">' + (f'<figcaption><strong>{b(q["title"])}</strong> {esc(q.get("lang", ""))}</figcaption>' if q.get('title') else '') + '<pre tabindex="0"><code>' + '\n'.join(''.join(f'<span style="color:#{c}">{esc(v)}</span>' for v, c in tokens(l)) for l in q['text'].split('\n')) + '</code></pre></figure>'
     return f'<div class="prose">{o}</div>'
 
 

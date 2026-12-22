@@ -11,7 +11,7 @@ Thank you for helping make AI output look better. Good first contributions:
 
 ## Set up
 ```
-git clone https://github.com/bhesaniaaarish/glass-design-skills && cd opaline-design-harness
+git clone https://github.com/bhesaniaaarish/opaline-design-harness && cd opaline-design-harness
 ./install.sh && source ~/.claude/skills/skills.env
 ./tools/smoke_test.sh
 ```
