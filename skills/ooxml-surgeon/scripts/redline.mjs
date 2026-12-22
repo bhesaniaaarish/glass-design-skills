@@ -7,7 +7,7 @@
 // Usage: node redline.mjs OLD.docx NEW.docx OUT.docx [--author NAME] [--threshold 0.15]
 // Dependency installs once into ~/.cache/vd-docxodus (override with VD_DOCXODUS_CACHE).
 
-import { execSync } from 'child_process';
+import { execFileSync } from 'child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs';
 import { join } from 'path';
 import { homedir } from 'os';
@@ -15,6 +15,8 @@ import { pathToFileURL } from 'url';
 
 const PKG = 'docxodus@15.0.0';
 const CACHE = process.env.VD_DOCXODUS_CACHE || join(homedir(), '.cache', 'vd-docxodus');
+// npm by argument list, never through a command string; Windows needs cmd.exe to start npm.
+const npmInstall = pkg => { const a = ['install', '--prefix', CACHE, '--no-audit', '--no-fund', '--loglevel=error', pkg]; process.platform === 'win32' ? execFileSync('cmd.exe', ['/d', '/c', 'npm', ...a], { stdio: 'inherit' }) : execFileSync('npm', a, { stdio: 'inherit' }); };
 
 const a = process.argv.slice(2);
 const files = [];
@@ -31,7 +33,7 @@ if (files.length !== 3) {
 
 if (!existsSync(join(CACHE, 'node_modules', 'docxodus', 'dist', 'core.js'))) {
   mkdirSync(CACHE, { recursive: true });
-  execSync(`npm install --prefix "${CACHE}" --no-audit --no-fund --loglevel=error ${PKG}`, { stdio: 'inherit' });
+  npmInstall(PKG);
 }
 
 // The WASM runtime prints jiterpreter warm-up notices on stdout; keep stdout for results.

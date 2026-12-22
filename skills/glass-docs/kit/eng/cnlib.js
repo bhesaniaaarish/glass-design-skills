@@ -138,7 +138,7 @@ function quoteBlock(quote, paras) {
   return [new Table({ width: { size: TWX, type: WidthType.DXA }, columnWidths: [qw, bw], layout: TableLayoutType.FIXED, borders: NBS, rows: [new TableRow({ cantSplit: true, children: [q, b] })] }), spacer(120)];
 }
 function figure(file, caption, o = {}) {
-  const [pw, ph] = require('child_process').execSync(`identify -format "%w %h" "${FIG + file}"`).toString().split(' ').map(Number);
+  const [pw, ph] = require('child_process').execFileSync('identify', ['-format', '%w %h', FIG + file]).toString().split(' ').map(Number);
   let wIn = o.width ?? TW; let hIn = (wIn * ph) / pw;
   if (o.maxH && hIn > o.maxH) { hIn = o.maxH; wIn = (hIn * pw) / ph; }
   figN += 1;

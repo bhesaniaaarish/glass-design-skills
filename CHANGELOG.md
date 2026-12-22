@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2.0.0 (22 December 2026)
-Opaline becomes a design harness for any AI.
+Opaline becomes the design studio harness for AI agents.
 - New skill `opaline-studio`: one content file becomes PowerPoint, Word, Excel, web page, draw.io, SVG, Markdown, PDF, PNG, JPG and GIF. Scenes with 3D things also become STL, OBJ and GLB.
 - 30 page types, among them sequence, swimlane, architecture, flow, data model, dashboard, phones, journey, plan and risk, and a free page that joins any parts.
 - Any colour from words, a hex code, a seed or a brand. 48 ready looks, light and dark. Eleven line patterns, or none.
@@ -15,6 +15,8 @@ Opaline becomes a design harness for any AI.
 - Packages travel with the engine. No office program is needed.
 - Guides to add parts and pages, and to port the engine.
 - The first seven skills stay as they were.
+- Safer start: the Python packages travel as the unchanged files from PyPI, checked before use. Locked and patched dependencies, pinned actions, monthly update checks.
+- The brand: logo files, colours and rules in `brand`.
 
 ## 1.0.0 (5 December 2026)
 First public release of Opaline.

@@ -15,13 +15,15 @@
 // seq_diagram.py --drawio stays the editable diagrams.net companion.
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs';
-import { execSync } from 'child_process';
+import { execFileSync } from 'child_process';
 import { join } from 'path';
 import { homedir } from 'os';
 import { createRequire } from 'module';
 
 const require = createRequire(import.meta.url);
 const CACHE = process.env.GLASS_SEQ_CACHE || join(homedir(), '.cache', 'glass-seq');
+// npm by argument list, never through a command string; Windows needs cmd.exe to start npm.
+const npmInstall = pkg => { const a = ['install', '--prefix', CACHE, '--no-audit', '--no-fund', '--loglevel=error', pkg]; process.platform === 'win32' ? execFileSync('cmd.exe', ['/d', '/c', 'npm', ...a], { stdio: 'inherit' }) : execFileSync('npm', a, { stdio: 'inherit' }); };
 
 // ---------------------------------------------------------------- args and spec
 const argv = process.argv.slice(2);
@@ -79,7 +81,7 @@ function loadOpentype() {
     if (existsSync(p)) return require(p);
   }
   mkdirSync(CACHE, { recursive: true });
-  execSync(`npm install --prefix "${CACHE}" --no-audit --no-fund --loglevel=error opentype.js@1.3.4`, { stdio: 'inherit' });
+  npmInstall('opentype.js@1.3.4');
   return require(join(CACHE, 'node_modules', 'opentype.js'));
 }
 const FONTDIR = process.env.CARLITO_DIR || '/usr/share/fonts/truetype/crosextra';
@@ -389,7 +391,7 @@ async function raster() {
   }
   if (!existsSync(join(CACHE, 'node_modules', '@resvg', 'resvg-js'))) {
     mkdirSync(CACHE, { recursive: true });
-    execSync(`npm install --prefix "${CACHE}" --no-audit --no-fund --loglevel=error @resvg/resvg-js@2.6.2`, { stdio: 'inherit' });
+    npmInstall('@resvg/resvg-js@2.6.2');
   }
   const { Resvg } = require(join(CACHE, 'node_modules', '@resvg', 'resvg-js'));
   const png = new Resvg(svg, { fitTo: { mode: 'zoom', value: opt.scale }, font: { loadSystemFonts: true, defaultFontFamily: 'Carlito' } }).render().asPng();

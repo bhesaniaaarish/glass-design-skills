@@ -1,7 +1,7 @@
 <p align="center"><img src="docs/banner.jpg" alt="Opaline: an opal dragon looking down at the opal it guards" width="100%"></p>
 
 <h1 align="center">Say it. See it. Change it.</h1>
-<p align="center"><b>Opaline is the design harness for any AI.</b><br>Your AI writes the words. Opaline draws PowerPoint, Word, Excel, web page and draw.io files that you can change by hand, and a PDF and pictures to send.</p>
+<p align="center"><b>Opaline is the design studio harness for AI agents.</b><br>Your AI writes the words. Opaline draws PowerPoint, Word, Excel, web page and draw.io files that you can change by hand, and a PDF and pictures to send.</p>
 
 <p align="center">
 <a href="https://github.com/bhesaniaaarish/glass-design-skills/stargazers"><img src="https://img.shields.io/github/stars/bhesaniaaarish/glass-design-skills?style=for-the-badge&color=FFC94D&labelColor=0B1C44" alt="GitHub stars"></a>
@@ -24,7 +24,7 @@ An AI is good at words and poor at layout. Ask it for a deck and you often get a
 
 - **It is an engine.** Your AI writes one content file: titles, names, numbers. The engine picks the sizes, places the parts, joins the lines and draws the glass.
 - **It gives you real files.** Click a word and type. Move a box and its lines follow. Edit the data and the chart redraws.
-- **It has taste built in.** Five review agents come with it. A designer and a narrator can check every page before you call it final.
+- **It has a studio built in.** Five review agents come with it. A designer and a narrator can check every page before you call it final.
 - **It works with the AI you already use.** As a skill, a tool server, a small client or a prompt to paste.
 
 It is for anyone who has to explain something: a product, a system, a plan, a year, a decision.
@@ -154,7 +154,7 @@ Eleven line patterns and a plain one, on the first and last page. `--lines none`
 /plugin install opaline@opaline
 ```
 
-**Claude, ChatGPT and other apps that take skills:** download `opaline-studio.skill` from the [latest release](https://github.com/bhesaniaaarish/glass-design-skills/releases/latest) and add it in the skills settings. Rename it to `.zip` if your app asks for one.
+**Claude, ChatGPT and other apps that take skills:** download [opaline-studio.skill](https://github.com/bhesaniaaarish/glass-design-skills/raw/main/download/opaline-studio.skill) and add it in the skills settings. Rename it to `.zip` if your app asks for one.
 
 **By hand**, on Windows, macOS or Linux with Python 3.10 or later:
 
@@ -164,7 +164,7 @@ cd glass-design-skills/skills/opaline-studio/engine
 python opaline.py build ../examples/library.json --to all --look "deep teal" --dark --out out
 ```
 
-The packages travel with the repository and with `opaline-studio-offline.zip`; only numpy, Pillow and lxml are fetched once if you do not have them. The `.skill` file is small and fetches all of them once. PDF and PNG need Chrome, Edge or Chromium. No office program is needed to make the files.
+The packages travel with the repository as the unchanged originals, each with its checksum; only numpy, Pillow and lxml are fetched once if you do not have them. The `.skill` file is small and fetches all of them once. PDF and PNG need Chrome, Edge or Chromium. No office program is needed to make the files.
 
 Then ask in plain words:
 
@@ -222,6 +222,12 @@ It then works in every page format and every colour. [MODULES.md](skills/opaline
 | Runs on | Python 3.10 or later. Chrome, Edge or Chromium for PDF and PNG. No office program |
 | Licence | MIT |
 
+## The mark
+
+![The Opaline brand: dragon, name, idea, colours, type and logo versions](docs/brand.jpg)
+
+Logo files, colours and the few rules for using them are in [brand](brand/README.md).
+
 ## What is in the pack
 
 | Part | What it is |
@@ -229,6 +235,8 @@ It then works in every page format and every colour. [MODULES.md](skills/opaline
 | `skills/opaline-studio` | The engine, 30 page types, samples with finished files, the connectors, a sample brand. Start here |
 | `agents` | Taste director, studio designer, narrator, file tester, principal designer |
 | `.mcp.json` | The tool server, ready for Claude Code |
+| `download` | The skill as one file, for apps with a skills page |
+| `brand` | Logo files and how to use them |
 | `skills/glass-design`, `glass-deck`, `glass-docs` | The first Opaline: 16 themes, posters, social art, certificates, the Word kit |
 | `skills/doc-studio`, `tech-doc-author` | Structure and writing for reports, notes and specifications |
 | `skills/ooxml-surgeon` | Careful edits to existing Word, PowerPoint and Excel files |
@@ -254,7 +262,7 @@ Ideas for pages, colours and faults you find are welcome: see [CONTRIBUTING.md](
 
 ## Licences
 
-Code and instructions: MIT. Carlito and Opaline Light: SIL Open Font License. Icons: Phosphor, MIT. Bundled packages keep their own licences in `engine/vendor/licences`.
+Code and instructions: MIT. Carlito and Opaline Light: SIL Open Font License. Icons: Phosphor, MIT. Marcellus, in the logo: SIL Open Font License. Bundled packages carry their own licences inside their wheels.
 
 ## Author
 

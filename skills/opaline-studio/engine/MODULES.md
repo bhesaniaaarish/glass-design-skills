@@ -74,7 +74,7 @@ A new outline is one line in `OUTLINES`. A new thing is one function in `THINGS`
 | `scene.py` | Reads a finished slide back as plain shapes |
 | `word.py`, `sheet.py`, `web.py`, `drawio.py`, `paper.py` | The other formats, drawn from `scene.py` |
 | `check.py` | Finds words that leave their box, low contrast and overlaps |
-| `boot.py`, `vendor/` | Bundled packages, so nothing has to be installed first. A saved skill leaves `vendor/` out and fetches what is missing once |
+| `boot.py`, `wheels/` | The official, unchanged packages with their checksums, unpacked once. numpy, Pillow and lxml are built for each system: put their wheels in the same folder and nothing is ever fetched. A saved skill leaves `wheels/` out and fetches what is missing once |
 
 ## Settings
 

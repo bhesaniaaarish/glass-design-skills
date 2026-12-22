@@ -1,6 +1,6 @@
 # Opaline
 
-Glass design skills for Claude. Opaline teaches Claude to produce glass-quality work: editable PowerPoint decks, designed Word documents with document control on page 1, posters, social posts, banners, certificates, styled workbooks and sequence diagrams, in sixteen light and dark glass themes chosen to fit your content and tone. It also brings the writing discipline that makes the content hold up: templates for notes, reports and whitepapers, a prose standard without machine tells, specification authoring with an API review gate, and verified research with primary sources first.
+The instruction edition of Opaline, the design studio harness for AI agents. It teaches Claude to produce glass-quality work: editable PowerPoint decks, designed Word documents with document control on page 1, posters, social posts, banners, certificates, styled workbooks and sequence diagrams, in sixteen light and dark glass themes chosen to fit your content and tone. It also brings the writing discipline that makes the content hold up: templates for notes, reports and whitepapers, a prose standard without machine tells, specification authoring with an API review gate, and verified research with primary sources first.
 
 ## Skills
 

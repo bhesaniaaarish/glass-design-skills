@@ -4,7 +4,7 @@ For an agent that must carry this design into another language or another system
 
 ## What it needs today
 
-Python 3.10 or later and three compiled packages (numpy, Pillow, lxml). All other packages are in `vendor/`. PDF and PNG are drawn by an installed Chrome, Edge or Chromium. PowerPoint, Word, Excel, web and draw.io files need no other program. LibreOffice is never needed.
+Python 3.10 or later and three compiled packages (numpy, Pillow, lxml). All other packages are in `wheels/`, unchanged from PyPI, with their checksums. PDF and PNG are drawn by an installed Chrome, Edge or Chromium. PowerPoint, Word, Excel, web and draw.io files need no other program. LibreOffice is never needed.
 
 ## The path of a page
 

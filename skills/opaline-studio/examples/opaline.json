@@ -29,7 +29,7 @@
    ],
    "picture": "dragon.png",
    "alt": "An opal dragon looking down at the opal it guards",
-   "lead": "The design harness for any AI.",
+   "lead": "The design studio harness for AI agents.",
    "size": 55,
    "summary": true,
    "notes": "Say it. See it. Change it. That is Opaline in six words. You say what you need to any AI. You see finished pages. Then you change them by hand, because they are real files. In the next minutes one invented subject shows all of it.",
@@ -3422,7 +3422,7 @@
    "items": [
     {
      "do": "Get it",
-     "why": "github.com/bhesaniaaarish/ glass-design-skills",
+     "why": "github.com/bhesaniaaarish/ opaline-design-harness",
      "who": "You",
      "when": "Once",
      "icon": "package"
