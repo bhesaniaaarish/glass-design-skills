@@ -42,14 +42,25 @@ def meets(P, box, e=.03):
     x, y, w, h = box; return any(min(a[0], b[0]) < x + w - e and max(a[0], b[0]) > x + e and min(a[1], b[1]) < y + h - e and max(a[1], b[1]) > y + e for a, b in zip(P, P[1:]))
 def over(s, n, a, b, t):
     """A label above the gap between two parts that stand side by side, where the gap is too narrow for it."""
-    lo, hi = sorted((a, b), key=lambda v: v[1]); w = tw(t, 9.5, True) + .20; m = min((lo[1] + lo[3] + hi[1]) / 2, R - w / 2 - .03); chip(s, n, max(X + .03, m - w / 2), min(a[2], b[2]) - .255, w, .21, [para(run(t, 9.5, 'ink', True), 'ctr', line=92)])
+    lo, hi = sorted((a, b), key=lambda v: v[1]); w = tw(t, 9.5, True) + .20; m = min((lo[1] + lo[3] + hi[1]) / 2, R - w / 2 - .03); near = w < hi[1] - lo[1] - lo[3] - .06 and abs(a[2] + a[4] / 2 - b[2] - b[4] / 2) < .05; chip(s, n, max(X + .03, m - w / 2), a[2] + a[4] / 2 - .27 if near else min(a[2], b[2]) - .255, w, .21, [para(run(t, 9.5, 'ink', True), 'ctr', line=92)])
 def cross(l, box, e=.02):
     """Does the straight line l touch the box?"""
     (a, b), (c, d) = l; x, y, w, h = box; return any(x - e < a + (c - a) * i / 40 < x + w + e and y - e < b + (d - b) * i / 40 < y + h + e for i in range(41))
 def hold(sub, meta, room):
     """A detail and its figure. When both take two lines, the last word stays with the figure, so no line ends on a bare comma at the edge."""
     if not (sub and meta): return sub or meta
-    a, _, b = sub.rpartition(' '); t = f'{sub}, {meta}'; end = f'{b}, {meta}'; return t if tw(t, 9.5) < room or not a or tw(end, 9.5) > room else a + ' ' + end.replace(' ', '\u00a0')
+    a, _, b = sub.rpartition(' '); t = f'{sub}, {meta}'; end = f'{b}, {meta}'; return t if tw(t, 9.5) < room or tw(sub + ',', 9.5) < room + .04 or not a or tw(end, 9.5) > room else a + ' ' + end.replace(' ', '\u00a0')
+def clear_(v, z, w, h, bold=False):
+    """Words on one line end well before the rim of a small box, or they take two lines."""
+    m = w - .21 - min(.50, h * .56) - tw(v, z, bold); return m >= (.085 if bold else .11) or m < -.03
+def row_size(T):
+    """One size for the names and one for the details of all the small boxes of a drawing: the largest at which every word stays, with clear room on all four sides."""
+    def ok(n, m, w, h, a, b): r = w - .36 - min(.50, h * .56); k = rows(n, a, True, r); return all(max(tw(q, z, bo) for q in v.split(' ')) < r for v, z, bo in ((n, a, True), (m, b, False)) if v) and k <= 2 and k * a * 1.13 / 72 + (rows(m, b, False, r) * b * 1.15 / 72 if m else 0) <= h - .115
+    return next(((a, b) for a, b in ((12, 9.8), (12, 9.5), (11.4, 9.5), (11, 9.5), (10.6, 9.5), (11, 9.2), (10.6, 9.2), (10.6, 9), (10.2, 9), (9.8, 9), (9.5, 9)) if all(ok(*q, a, b) for q in T)), None)
+def same_size(Q, w, h):
+    """One size for the names and one for the details of the boxes that stand in a row: the largest at which every word stays."""
+    T = [(q['text'], q.get('sub', '')) for q in Q]; hi = lambda t, z, b: rows(t, z, b, w - .02) * step(z) * (1.12 if b else 1.14) / 72 if t else 0
+    return next(((a, b) for a, b in ((11.2, 9.5), (10.6, 9.5), (10.2, 9.5), (10.2, 9.2), (9.8, 9.2), (9.5, 9)) if all(max(tw(v, a, True) for v in n.split()) < w and hi(n, a, True) + hi(m, b, False) <= h + .01 for n, m in T)), None)
 def key_bar(s, n, y, title, parts, unit=''):
     """One bar to scale, with its words in two columns under it."""
     say(s, n + ' title', X + .24, y, W - .5, .24, (title, 11.5, 'ink', True)); T = sum(p[1] for p in parts); q = X + .24; w = W - .48
@@ -68,7 +79,7 @@ def cards(s, d):
         F = q.get('facts', []); fw = wf; tx = X + .92; w = W - .92 - .26 - (fw + .22 if fw else 0); c = q.get('tone', 'info'); col = FILL[c]; nm = q['name']; big_ = q.get('state') or nm; z = fit(big_, 25, w, 16)
         th = high(q['text'], 12.5, w - .04) * 1.06; rt = q.get('route'); h = max(1.30, .22 + z * .0185 + (.30 if st else 0) + .06 + th + (.88 if rt else 0) + .22, .36 * len(F) + .40)
         with s.group(nm, X, y, W, h):
-            pane(s, nm, X, y, W, h, .18, lift=.85); lens(s, nm, X + .26, y + .26, .44, q.get('icon') or (dict(good='check-circle', watch='hourglass', info='seal', none='info')[c] if st else guess(nm + ' ' + q['text'], 'info')), c=col if st else 'a1')
+            pane(s, nm, X, y, W, h, .18, lift=.85); lens(s, nm, X + .26, y + .26, .44, q.get('icon') or (dict(good='check-circle', watch='hourglass', info='medal', none='info')[c] if st else guess(nm + ' ' + q['text'], 'info')), c=col if st else 'a1')
             yy = y + .20; s.text(nm + ' state', tx, yy, w, z * .0185, [para(big(big_, z, tone_(s, c) if st else 'ink'))], 'ctr', wrap=False); yy += z * .0185
             if st: say(s, nm + ' name', tx, yy, w, .28, (nm, fit(nm, 14, w, 11, True), 'ink', True), wrap=False); yy += .30
             s.text(nm + ' text', tx, yy + .04, w, th + .06, [rich(q['text'], 12.5, 'soft', line=104)])
@@ -80,12 +91,12 @@ def cards(s, d):
 
 
 def versus(s, d):
-    A, B = d['sides']; Q = d['rows']; c0 = 1.62; cw = (W - c0) / 2; Xc = [X + c0, X + c0 + cw]; hd = 1.02; rh = min(.62, (TALL - hd - .2) / len(Q)); H = hd + rh * len(Q) + .10; plain_ = __import__('contextlib').nullcontext; con = lambda j: ondark() if j else plain_()
+    A, B = d['sides']; Q = d['rows']; c0 = 1.62; cw = (W - c0) / 2; Xc = [X + c0, X + c0 + cw]; st = any(q.get('state') for q in (A, B)); hd = 1.36 if st else 1.14; zn = min(fit(q['name'], 21, cw - .44, 13) for q in (A, B)); zt = min(fit(q.get('note', ''), 11, cw - .44, 9) for q in (A, B)); rh = min(.62, (TALL - hd - .2) / len(Q)); H = hd + rh * len(Q) + .10; plain_ = __import__('contextlib').nullcontext; con = lambda j: ondark() if j else plain_()
     with s.group(B['name'] + ' panel', Xc[1], Y, cw, H): pane(s, B['name'] + ' panel', Xc[1], Y, cw, H, .20, lift=.9, ice=True)
     for j, q in enumerate((A, B)):
         with con(j):
-            x = Xc[j] + .24; lens(s, q['name'], Xc[j] + cw - .62, Y + .26, .40, q.get('icon') or guess(q['name'] + ' ' + q.get('note', ''), 'info'), bool(j)); s.sp(q['name'] + ' line', x, Y + .20, .52, .04, prst('rect'), solid(FILL[q.get('tone', 'info')])); z = fit(q['name'], 21, cw - .95, 13)
-            s.text(q['name'], x, Y + .27, cw - .88, .70, [para(big(q['name'], z)), para(run(q.get('note', ''), fit(q.get('note', ''), 11, cw - .92, 9.5), 'soft'))], 'ctr', wrap=False)
+            x = Xc[j] + .24; lens(s, q['name'], Xc[j] + cw - .60, Y + .08, .35, q.get('icon') or guess(q['name'] + ' ' + q.get('note', ''), 'info'), bool(j)); s.sp(q['name'] + ' line', x, Y + .235, .52, .04, prst('rect'), solid(FILL[q.get('tone', 'info')]))
+            s.text(q['name'], x, Y + .47, cw - .36, .38, [para(big(q['name'], zn))], 'ctr', wrap=False); q.get('note') and say(s, q['name'] + ' note', x, Y + .83, cw - .36, .22, (q['note'], zt, 'soft'), wrap=False); q.get('state') and say(s, q['name'] + ' state', x, Y + 1.05, cw - .36, .22, (q['state'], 11, 'hi', True), wrap=False)
     for i, r in enumerate(Q):
         y = Y + hd + i * rh; rule(s, f'{r[0]} rule', X, y, Xc[1], y, 30); ic = (d.get('icons') or [None] * len(Q))[i] or guess(r[0], 'info'); lens(s, r[0], X + .05, y + rh / 2 - .14, .28, ic); z = most(r[0], 12, c0 - .52, 2, 10, False); say(s, f'{r[0]} label', X + .46, y, c0 - .50, rh, (r[0], z, 'soft'))
         with ondark(): rule(s, f'{r[0]} rule 2', Xc[1] + .24, y, Xc[1] + cw - .24, y, 34)
@@ -107,7 +118,7 @@ def batch(s, d):
         with ondark():
             nw = min(1.9, tw(nm, 22) + .1); s.text(nm + ' name', px + .90, y1, nw, h1, [para(big(nm, fit(nm, 22, 1.8, 14)))], 'ctr', wrap=False); ix = px + .90 + nw + .15; rh = (h1 - .16) / max(1, len(do))
             for k, q in enumerate(do): yy = y1 + .08 + k * rh; s.icon(f'{q} icon', ix, yy + rh / 2 - .08, .16, guess(q, 'check'), 'FFFFFF'); say(s, q, ix + .24, yy, px + pw - ix - .34, rh, (q, fit(q, 12, px + pw - ix - .38, 9.5), 'ink'), wrap=False)
-    bh = 1.62
+    bh = 1.46
     for i, q in enumerate(G):
         x = X + i * (cw + .18); c = q.get('tone', 'info')
         with s.group(q['name'], x, yb, cw, bh):
@@ -133,8 +144,8 @@ def sequence(s, d):
         if got: a_, b_ = got[0], max([i for i in out if i > got[0]] or [got[0]]); work[j] = (ay[a_] - .02, ay[b_] + .02) if b_ > a_ else (ay[a_] - .09, ay[a_] + .07)
     hits = lambda x, y, w, h: any(x - .02 < xs[j] < x + w + .02 and y < q and y + h > p for j, (p, q) in work.items())
     for i, (a, b, t, sub, v, kind) in enumerate(M):
-        yy = ay[i]; x1, x2 = xs[a], xs[b]; me = a == b; lo, hi = min(x1, x2), max(x1, x2) if not me else x1 + .5; right = X + pd + iw; far = min([xs[j] for j in work if xs[j] > lo + .05 and work[j][0] < yy - .05 and work[j][1] > yy - .2] + [right]); room = far - lo - .14; mono = bool(re.search(r'[/_{]|^[A-Z0-9]+$', sub)) if sub else False; zs = 9; ws = tw(sub, zs) * (1.18 if mono else 1) + .05 if sub else 0; nz = tw(str(i + 1), 9.5, True) + .07
-        z = fit(t, 11, room - nz, 9.5, True); wl = tw(t, z, True) + .03; two = nz + wl > room and mh > .5 and len(t.split()) > 1; wl = min(wl, room - nz) if two else wl; one = sub and not two and nz + wl + .08 + ws <= room; full = nz + wl + (.08 + ws if one else 0); hh_ = .36 if two else .20; lx = lo + .09; ty = yy - .025 - hh_; free = lambda x, w, h, y: [cut[j].append((y, y + h)) for j in range(n) if x - .04 < xs[j] < x + w + .10 and abs(xs[j] - x) > .02]
+        yy = ay[i]; x1, x2 = xs[a], xs[b]; me = a == b; lo, hi = min(x1, x2), max(x1, x2) if not me else x1 + .5; right = X + pd + iw; far = min([xs[j] for j in work if xs[j] > lo + .05 and work[j][0] < yy - .05 and work[j][1] > yy - .2] + [right]); room = far - lo - .14; mono = bool(re.search(r'[/_{]|^[A-Z0-9]+$', sub)) if sub else False; zs = 9; ws = tw(sub, zs) * (1.18 if mono else 1) + .05 if sub else 0; nz = tw(str(i + 1), 9.5, True) + .07; back = me and room < 1.1 and a > 0; room = lo - xs[a - 1] - .26 if back else room
+        z = fit(t, 11, room - nz, 9.5, True); wl = tw(t, z, True) + .03; two = nz + wl > room and mh > .5 and len(t.split()) > 1; wl = min(wl, room - nz) if two else wl; one = sub and not two and nz + wl + .08 + ws <= room; full = nz + wl + (.08 + ws if one else 0); hh_ = .36 if two else .20; lx = lo - .10 - full if back else lo + .09; ty = yy + (.10 if back else 0) - .025 - hh_; free = lambda x, w, h, y: [cut[j].append((y, y + h)) for j in range(n) if x - .04 < xs[j] < x + w + .10 and abs(xs[j] - x) > .02]
         s.text(f'Message {i + 1}', lx, ty, full + (.06 if two else .12), hh_, [para([run(f'{i + 1}', 9.5, 'acc', True), run('  ' + t, z, 'ink', True)] + ([run('   ' + sub, zs, 'soft', font='Consolas' if mono else None)] if one else []), line=88 if two else 100)], 'ctr', wrap=two); free(lx, full, hh_, ty)
         if sub and not one and mh > .42 and not hits(lx, yy + .03, ws, .15): s.text(f'Message {i + 1} detail', lx, yy + .03, ws + .1, .15, [para(run(sub, zs, 'soft', font='Consolas' if mono else None))], 'ctr', wrap=False); free(lx, ws, .16, yy + .02)
         lines.append((i, x1, x2, yy, kind == 'reply', me))
@@ -178,11 +189,15 @@ def stack(s, d):
 
 
 # ------------------------------------------------------------------ systems
+def walk_(t): return [t] if 'nodes' in t else [z for k in t['kids'] for z in walk_(k)]
 def arch(s, d):
     """Zones that stood side by side stand one above the other. Every link keeps its two ends."""
     key = d.get('key') or {}; pos = {}; leaf = []; notes = []; ways = []; edge = {}
     cols = lambda t: max(1, t.get('rows', 1)) if 'nodes' in t else (max if t['dir'] == 'row' else sum)(map(cols, t['kids'])); lev = lambda t: max(1, t.get('cols', 1)) if 'nodes' in t else (sum if t['dir'] == 'row' else max)(map(lev, t['kids'])); heads = lambda t: bool(t.get('name')) if 'nodes' in t else (sum if t['dir'] == 'row' else max)(map(heads, t['kids'])); seams = lambda t: 0 if 'nodes' in t else (len(t['kids']) - 1 if t['dir'] == 'row' else 0) + (sum if t['dir'] == 'row' else max)(map(seams, t['kids']))
-    facts = bool(key); room = TALL - (.40 if facts else 0); gv, hd = .38, .36; gz = .46 if any(q.get('text') and TURN[tuple(q.get('side', (3, 1)))[0]] in (0, 2) for q in d['links']) else .34; n = lev(d['tree']); nh = max(.62, min(1.16, (room - heads(d['tree']) * (hd + .02) - seams(d['tree']) * gz) / n - gv)); need = lambda t: (hd if t.get('name') else 0) + max(1, t.get('cols', 1)) * (nh + gv) - (0 if t.get('name') else gv * .4) if 'nodes' in t else sum(map(need, t['kids'])) + gz * (len(t['kids']) - 1) if t['dir'] == 'row' else max(map(need, t['kids']))
+    facts = bool(key); kw = sum(.74 + tw(t, 10) for t, _ in key.get('lines', [])) + sum(tw(str(v), 13) + tw(t, 10) + .38 for v, t in key.get('facts', [])); room = TALL - (.40 + .24 * (kw > W + .2) if facts else 0); gv, hd = .38, .36; gz = .46 if any(q.get('text') and TURN[tuple(q.get('side', (3, 1)))[0]] in (0, 2) for q in d['links']) else .34; n = lev(d['tree']); feet = any(q.get('foot') for z in walk_(d['tree']) for q in z['nodes'])
+    high_ = lambda z: max(1, z.get('rows', 1)) > 2 and max(1, z.get('cols', 1)) == 1 and any(rows(q['text'], 10.2, True, 1.16) + rows(q.get('sub', ''), 9.5, False, 1.16) > 3 for q in z['nodes']); up_ = .24; tall_ = lambda t: high_(t) if 'nodes' in t else (sum if t['dir'] == 'row' else max)(map(tall_, t['kids']))      # a row of full boxes stands taller than the rest
+    size_ = lambda e: max(.62, min(1.32 if feet else 1.16, (room + .15 * bool(e) - heads(d['tree']) * (hd + .02) - seams(d['tree']) * gz - e) / n - gv)); extra = up_ * tall_(d['tree']); nh = size_(extra); extra, nh = (extra, nh) if nh >= .86 else (0, size_(0)); more = lambda z: up_ if extra and high_(z) else 0; room += .15 * bool(extra); gv -= max(0, min(.12, (heads(d['tree']) * (hd + .02) + seams(d['tree']) * gz + extra + n * (nh + gv) - room) / n))      # the gaps give way before the drawing gets too tall
+    need = lambda t: (hd if t.get('name') else 0) + max(1, t.get('cols', 1)) * (nh + gv) + more(t) - (0 if t.get('name') else gv * .4) if 'nodes' in t else sum(map(need, t['kids'])) + gz * (len(t['kids']) - 1) if t['dir'] == 'row' else max(map(need, t['kids']))
     def lay(t, x, y, w, h):
         if 'kids' in t:
             K = t['kids']
@@ -194,63 +209,85 @@ def arch(s, d):
             with s.group(n, x, y, w, h):
                 if t.get('kind') == 'outside': s.sp(n + ' boundary', x, y, w, h, squircle(.16, min(w, h)), solid('a2', 5), f'<a:ln w="12700">{solid("a2", 60)}<a:prstDash val="dash"/><a:round/></a:ln>')
                 else: pane(s, n, x, y, w, h, .16, lift=.7, tint='a5' if t.get('kind') == 'safe' else None)
-                t.get('icon') and s.icon(n + ' icon', x + .14, y + .10, .18, t['icon'], 'a1'); i = .38 if t.get('icon') else .14; q = [run(n, fit(n, 12, w - i - .1, 9.5, True), 'ink', True)] ; two = tw(n, 9.5, True) > w - i - .20; s.text(n + ' name', x + i, y + (.07 if two else .06), w - i - .14, .32 if two else .26, [para(q, line=86 if two else 100)], 'ctr'); t.get('note') and notes.append((n, x + i + tw(n, 12, True) + .14, x + w - .14 - tw(t['note'], 9.5) - .04, y + .06, tw(t['note'], 9.5) + .04, t['note'], x + w)); rl = y + hd - (-.06 if two else .02); rule(s, n + ' rule', x + .14, rl, x + w - .14, rl, 24)
+                t.get('icon') and s.icon(n + ' icon', x + .14, y + .10, .18, t['icon'], 'a1'); i = .38 if t.get('icon') else .14; q = [run(n, fit(n, 12, w - i - .1, 9.5, True), 'ink', True)] ; two = tw(n, 9.5, True) > w - i - .20; s.text(n + ' name', x + i, y + (.07 if two else .06), w - i - .14, .32 if two else .26, [para(q, line=86 if two else 100)], 'ctr'); t.get('note') and notes.append((n, x + i + tw(n, 12, True) + .14, x + w - .14 - tw(t['note'], 9.5) - .04, y + .06, tw(t['note'], 9.5) + .04, t['note'], x + w, x + .14, two)); rl = y + hd - (-.06 if two else .02); rule(s, n + ' rule', x + .14, rl, x + w - .14, rl, 24)
             y += hd; h -= hd
         leaf.append((t, x, y, w, h)); edge[len(leaf) - 1] = (y - (hd if n else 0), y + h)
     H = min(need(d['tree']), room) if need(d['tree']) <= room + .6 else need(d['tree']); lay(d['tree'], X, Y, W, H)
     home = {q['id']: k for k, z in enumerate(leaf) for q in z[0]['nodes']}; gap = {}; NR = {q['id']: (q.get('r', 0), q.get('c', 0)) for z in leaf for q in z[0]['nodes']}
     for q in d['links']:
-        if q.get('text') and home[q['a']] == home[q['b']] and NR[q['a']][1] == NR[q['b']][1]: gap[home[q['a']]] = max(gap.get(home[q['a']], 0), tw(q['text'], 9.5, True) + .18)
+        if q.get('text') and home[q['a']] == home[q['b']] and NR[q['a']][1] == NR[q['b']][1] and TURN[tuple(q.get('side', (3, 1)))[0]] in (1, 3): gap[home[q['a']]] = max(gap.get(home[q['a']], 0), tw(q['text'], 9.5, True) + .18)
+    tiles = []
     for li, (t, x, y, w, h) in enumerate(leaf):
-        C, L = max(1, t.get('rows', 1)), max(1, t.get('cols', 1)); cw, rh = w / C, h / L
+        C, L = max(1, t.get('rows', 1)), max(1, t.get('cols', 1)); cw, rh = w / C, h / L; nh_ = nh + more(t)
         for q in t['nodes']:
-            nw = min(cw - .16, 1.86 if C > 1 else 2.6 if w > 3 else cw - .16); nw = max(1.18, min(nw, cw - gap.get(li, 0))); cx = x + (q.get('r', 0) + .5) * cw; cy = y + (q.get('c', 0) + .5) * rh; o = pos.get(q.get('under')); cy = o[2] + o[4] / 2 if o and y < o[2] + o[4] / 2 < y + h else cy; o = pos.get(q.get('level')); cx = o[1] + o[3] / 2 if o and x + nw / 2 < o[1] + o[3] / 2 < x + w - nw / 2 else cx
-            foot_ = q.get('foot'); sub = q.get('sub', ''); a = (s, q['text'], cx - nw / 2, cy - nh / 2, nw, nh, q.get('kind', 'task')); pos[q['id']] = card(*a, sub, q.get('icon'), q.get('no'), q.get('meta', ''), sz=10.6 if nw < 1.4 else 11.2) if nh >= .80 and nw < 1.9 else tile(*a, re.sub(r'(\d) (?=[a-z%]{1,3}\b)', '\\1\u00a0', next((v for v in (hold(sub, q.get('meta', ''), nw - .84), sub) if rows(v, 9.5, False, nw - .80) < 3), sub)) if (sub or q.get('meta')) else '', q.get('icon'), sz=11.2, sub_sz=9 if tw(sub, 9.5) > nw - .84 and (tw(sub, 9) < nw - .80 or tw(q['text'], 11.2, True) > nw - .74) else None)
+            nw = min(cw - (.10 if C > 2 else .16), 1.86 if C > 1 else 2.6 if w > 3 else cw - .16); nw = max(1.18, min(nw, cw - gap.get(li, 0))); cx = x + (q.get('r', 0) + .5) * cw; cy = y + (q.get('c', 0) + .5) * rh; o = pos.get(q.get('under')); cy = o[2] + o[4] / 2 if o and y < o[2] + o[4] / 2 < y + h else cy; o = pos.get(q.get('level')); cx = o[1] + o[3] / 2 if o and x + nw / 2 < o[1] + o[3] / 2 < x + w - nw / 2 else cx
+            sub, meta, ft = q.get('sub', ''), q.get('meta', ''), q.get('foot'); a = (s, q['text'], cx - nw / 2, cy - nh_ / 2, nw, nh_, q.get('kind', 'task')); ft = ft if ft and nh_ > .84 and tw(' '.join(map(str, ft)), 12, True) < nw - .22 else None
+            if nh_ >= .80 and (nw < 1.9 or ft): eq = None if any(k.get('foot') for k in t['nodes']) else same_size(t['nodes'], nw - .23, nh_ - .60) or same_size([q], nw - .23, nh_ - .60); pos[q['id']] = card(*a, sub, q.get('icon'), q.get('no'), meta, ft, sz=next((z for z in (11.2, 10.6, 10.0, 9.6) if not sub or settle(q['text'], sub, z, nw - .27, nh_ - .56, 2.3)[2]), 11.2 if nw >= 1.4 else 10.6) if not ft else 10.6 if nw < 1.4 else 11.2, sizes=eq); continue
+            ic = min(.50, nh_ * .56) + .02 if q.get('icon') else 0; room_ = nw - (.29 + ic if ic else .24); got = next(((v, z, y_) for v in dict.fromkeys((hold(sub, meta, room_ - .06), sub)) for ok in (1, 0) for z, y_ in ((11.2, 9.5), (11.2, 9), (10.4, 9.5), (10.4, 9)) if v and (not ok or clear_(v, y_, nw, nh_)) and tw(max(v.split(' '), key=len), y_) < room_ and settle(q['text'], v, z, room_ - (.04 if v != sub else 0), nh_ - .05, z - y_)[2]), None)      # the largest words that keep the detail
+            v, z, y_ = got or (sub, 11.2, 9); v = re.sub(r'(\d) (?=[a-z%]{1,3}\b)', '\\1\u00a0', v); tiles.append((q, a, v, z, y_, ic, nw, nh_)); pos[q['id']] = (0, *a[2:6])
+            if meta and meta.replace(' ', '') not in v.replace('\u00a0', '').replace(' ', '') and not any(q['id'] in (k['a'], k['b']) and TURN[tuple(k.get('side', (3, 1)))[k['b'] == q['id']]] == 2 for k in d['links']): say(s, q['text'] + ' figure', cx - nw / 2, cy + nh_ / 2 + .05, nw, .18, (meta, 9, 'soft'), al='ctr', wrap=False)      # its figure stands under the box
+    eq = tiles and all(k[5] for k in tiles) and row_size([(k[0]['text'], k[2], k[6], k[7]) for k in tiles])
+    for q, a, v, z, y_, ic, w_, h_ in tiles: pos[q['id']] = tile(*a, v, q.get('icon'), sz=z, sub_sz=y_, sizes=eq or (row_size([(q['text'], v, w_, h_)]) if ic else None))
     F = {'main': ('a1', 2.0, None), 'side': ('a1', 1.1, None), 'hot': (HI, 2.0, None), 'event': ('soft', 1.15, 'dash')}; big1 = {(q['b'], tuple(q.get('side', (3, 1)))[1]) for q in d['links'] if q.get('flow') in ('main', 'hot')}; chips = []
     for j, q in sorted(enumerate(d['links']), key=lambda q: q[1].get('flow') in ('main', 'hot')):
-        c, w, ds = F.get(q.get('flow'), ('soft', 1.1, None)); sd = tuple(TURN[z] for z in q.get('side', (3, 1))); a, b = pos[q['a']], pos[q['b']]; txt = q.get('text', ''); tl = tw(txt, 9.5, True) + .06; pos_ = None; hz = sd[0] in (1, 3) and sd[1] in (1, 3); lo, hi = sorted((a, b), key=lambda v: v[1]); bend2 = sd[0] in (0, 2) and sd[1] in (0, 2) and abs(a[1] + a[3] / 2 - b[1] - b[3] / 2) > .05
-        if txt and hz and hi[1] - lo[1] - lo[3] < tl + .06: chips.append((f'Link {j + 1} label', a, b, txt)); txt = ''
+        c, w, ds = F.get(q.get('flow'), ('soft', 1.1, None)); sd = tuple(TURN[z] for z in q.get('side', (3, 1))); a, b = pos[q['a']], pos[q['b']]; txt = q.get('text', ''); za_, zb_ = home[q['a']], home[q['b']]; tl = tw(txt, 9.5, True) + .06; pos_ = None; hz = sd[0] in (1, 3) and sd[1] in (1, 3); lo, hi = sorted((a, b), key=lambda v: v[1]); bend2 = sd[0] in (0, 2) and sd[1] in (0, 2) and abs(a[1] + a[3] / 2 - b[1] - b[3] / 2) > .05
+        if txt and hz and (za_ != zb_ or hi[1] - lo[1] - lo[3] < tl + .06): chips.append((f'Link {j + 1} label', a, b, txt)); txt = ''
         elif txt and bend2 and sum(v['a'] == q['a'] and bool(v.get('text')) for v in d['links']) > 1: pos_ = (b[1] + b[3] / 2 + .07, b[2] - .20)
         bend = 26 if pos_ else 50; za, zb = home[q['a']], home[q['b']]
         if sd[0] in (0, 2) and sd[1] in (0, 2) and za != zb:                 # between two zones: the label stands in the clear gap, the turn is made under it
             up_, lo_ = sorted((edge[za], edge[zb])); ya, yb = (a[2] + a[4], b[2]) if b[2] > a[2] else (a[2], b[2] + b[4])
             if lo_[0] - up_[1] > .28:
                 if txt: pos_ = ((b if pos_ else a)[1] + a[3] / 2 * (not pos_) + b[3] / 2 * bool(pos_) + .07, up_[1] + .05)
-                if bend2: turn = lo_[0] - .09 if b[2] > a[2] else up_[1] + .09; bend = 100 * (turn - ya) / (yb - ya)
+                if bend2: turn = (lo_[0] + up_[1]) / 2 if not any(k.get('text') for k in d['links'] if k['a'] == q['a'] or k['b'] == q['b']) else lo_[0] - .09 if b[2] > a[2] else up_[1] + .09; bend = 100 * (turn - ya) / (yb - ya)
         ways.append(way(a, b, sd, bend));
         if pos_ and q.get('sub') and pos_[0] + tw(txt, 9.5, True) + tw('  ' + q['sub'], 9) < R - .1 and not any(k is not q and k.get('text') and k['a'] == q['a'] and TURN[tuple(k.get('side', (3, 1)))[0]] == sd[0] for k in d['links']) and all(v[1] + v[3] / 2 > pos_[0] + tw(txt + '  ' + q['sub'], 9.5) + .1 or v[1] + v[3] / 2 <= pos_[0] for v in (pos[k['a']] for k in d['links'] if home[k['a']] == za)): s.text(f'Link {j + 1} label', *pos_, tw(txt, 9.5, True) + tw('  ' + q['sub'], 9) + .1, .18, [para([run(txt, 9.5, 'ink', True), run('  ' + q['sub'], 9, 'soft')])], 'ctr', wrap=False); txt = ''
         elif pos_ and q.get('sub') and not bend2 and za != zb and edge[za] != edge[zb]: s.text(f'Link {j + 1} label', pos_[0], pos_[1] - .03, max(tw(txt, 9.5, True), tw(q['sub'], 9)) + .1, .34, [para(run(txt, 9.5, 'ink', True), line=90), para(run(q['sub'], 9, 'soft'), line=90)], 'ctr', wrap=False); txt = ''
         wire(s, f'Link {j + 1}', a, b, sd, c, 100, w, ds, bend=bend, head=q.get('flow') in ('main', 'hot') or (q['b'], tuple(q.get('side', (3, 1)))[1]) not in big1, label=txt, pos=pos_, port=True, lz=9.5)
     for q in chips: over(s, *q); m = (min(q[1][1] + q[1][3], q[2][1] + q[2][3]) + max(q[1][1], q[2][1])) / 2; ways.append([(m - .6, min(q[1][2], q[2][2]) - .15), (m + .6, min(q[1][2], q[2][2]) - .15)])
-    far_ = any(meets(q, (x1, y, w, .26), -.05) for _, x1, _, y, w, _, _ in notes for q in ways)
-    for n, x1, x2, y, w, txt, end in notes:                  # beside the zone's name, or at the far end when a line comes in there
+    far_ = any(meets(q, (x1, y, w, .26), -.05) for _, x1, _, y, w, *_ in notes for q in ways)
+    for n, x1, x2, y, w, txt, end, x0, two in notes:                  # beside the zone's name, or at the far end when a line comes in there
         x = next((v for v in ((x2, x1) if far_ else (x1, x2)) if v >= x1 - .01 and v + w < end - .08 and not any(meets(q, (v, y, w, .26), -.05) for q in ways)), None); x is not None and say(s, n + ' note', x, y, w + .06, .26, (txt, 9.5, 'soft'), wrap=False)
+        if x is None:                                        # no room beside the name: under it, when nothing stands there
+            wz = end - .14 - x0; hz = .17 * rows(txt, 9.5, False, wz - .04) + .04; yz = y + (.40 if two else .30); free_ = not any(q[1] < x0 + wz and q[1] + q[3] > x0 and q[2] < yz + hz + .06 and q[2] + q[4] > yz for q in pos.values()) and not any(meets(q, (x0, yz, wz, hz)) for q in ways); free_ and say(s, n + ' note', x0, yz, wz, hz, (txt, 9.5, 'soft'), at='t')
     if facts:
         y = Y + H + .14; x = X; K_ = key.get('lines', []); gp = next((v for v in (.22, .14, .08) if sum(.52 + tw(t, 10) + v for t, _ in K_) - v <= W + .01), .08)
         for t, fl in key.get('lines', []):
             w_ = tw(t, 10) + .1
             if x + .42 + w_ > R + .02: x = X; y += .24
             c, w, ds = F.get(fl, ('soft', 1.1, None)); s.arrow(f'Key {t}', x, y + .13, x + .34, y + .13, c, 100, w, ds); say(s, f'Key {t} text', x + .42, y, w_, .26, (t, 10, 'soft'), wrap=False); x += .42 + w_ + gp
+        for v, t in key.get('facts', []):                    # facts stand after the lines, on a second row when the first is full
+            w_ = tw(str(v), 13) + tw('  ' + str(t), 10) + .08
+            if x + w_ > R + .02: x = X; y += .26
+            s.text(f'{v} {t} fact', x, y - .033, w_, .30, [para([run(str(v), 13, 'ink'), run('  ' + str(t), 10, 'soft')])], 'ctr', wrap=False); x += w_ + max(gp, .22)
 
 
 def graph(s, d):
     """The longest route runs down the middle. What leaves it stands beside it."""
-    lay, row, back = deck.lay_spine(d['nodes'], d['edges']); N = {n['id']: n for n in d['nodes']}; n = max(lay.values()) + 1; r0, r1 = min(row.values()), max(row.values()); st = d.get('strip'); sh = .78 + .44 * math.ceil(len(st['parts']) / 2) if st else 0; out = .62 if back else 0
-    cw = (W - .36 - out) / (r1 - r0 + 1); side_ = max([tw(e[2], 10, True) + .24 for e in d['edges'] if len(e) > 2 and e[2] and lay[e[0]] == lay[e[1]]] or [0]); nw = min(2.1, cw - max(.34, side_)); full = any(q.get('foot') or q.get('split') for q in N.values()); lab = any(len(e) > 2 and e[2] for e in d['edges']); gv = (.34 if full else .38) if lab else .30; nh = min(1.18 if full else 1.0, (TALL - sh - .30) / n - gv); H = n * (nh + gv) - gv + .40 + sh; sheet(s, 'Diagram', X, Y, W, H, r=.18); pos = {}
+    lay, row, back = deck.lay_spine(d['nodes'], d['edges']); N = {n['id']: n for n in d['nodes']}; n = max(lay.values()) + 1; r0, r1 = min(row.values()), max(row.values()); st = d.get('strip'); sh = .78 + .44 * math.ceil(len(st['parts']) / 2) if st else 0; out = .44 if back else 0
+    N_ = {(q['id'], str(k)): v for q in d['nodes'] for k, v in q.get('split') or []}; slim = lambda: nh < .84; name_ = lambda e: f'{e[2]} {N_[e[0], e[2]]}' if len(e) > 2 and (e[0], e[2]) in N_ and slim() else e[2] if len(e) > 2 else ''      # the count of each way stands on its line
+    cw = (W - .36 - out) / (r1 - r0 + 1); side_ = max([tw(e[2], 10, True) + .06 for e in d['edges'] if len(e) > 2 and e[2] and lay[e[0]] == lay[e[1]]] or [0]); nw = min(2.1, cw - max(.34, side_)); full = any(q.get('foot') or q.get('split') for q in N.values()); lab = any(len(e) > 2 and e[2] for e in d['edges']); gv = (.34 if full else .38) if lab else .30; nh = min(1.18 if full else 1.0, (TALL - sh - .30) / n - gv); H = n * (nh + gv) - gv + .40 + sh; sheet(s, 'Diagram', X, Y, W, H, r=.18); pos = {}; small = {}
     for i, q in N.items():
         a = (s, q['text'], X + .18 + (row[i] - r0 + .5) * cw - nw / 2, Y + .20 + lay[i] * (nh + gv), nw, nh, q.get('kind', 'task')); f_ = q.get('foot'); f_ = ' '.join(str(v) for v in reversed(f_)) if isinstance(f_, (list, tuple)) else str(f_ or '')
         if q.get('kind') == 'decision' and nh < .84:         # the question fills the diamond; its number stands on the corner
-            v = min(nw * 1.22, cw - .30); a = (s, q['text'], a[2] + nw / 2 - v / 2, a[3] - .05, v, nh + .10, 'decision'); z = min(fit(q['text'], 12, v * .56, 9.5, True), 12); pos[i] = tile(*a, '', None, sz=z); q.get('no') and disc(s, q['text'] + ' step', a[2] + v * .19, a[3] + (nh + .1) * .16, q['no'], .22, False, 9.5); continue
-        pos[i] = card(*a, q.get('sub', ''), q.get('icon'), q.get('no'), q.get('top', ''), q.get('foot') if nh > .82 else None, q.get('split') if nh > .82 else None, 11.8) if nh >= .84 else tile(*a, next((v for v in (', '.join(z for z in (q.get('sub', ''), f_) if z), q.get('sub', '')) if tw(v, 9.8) < nw - .80), q.get('sub', '')), q.get('icon'), sz=12); nh < .84 and q.get('no') and disc(s, q['text'] + ' step', a[2] + .02, a[3] + .02, q['no'], .22, q.get('kind') == 'hot', 9.5)
+            v = min(nw * 1.18, cw - .30); a = (s, q['text'], a[2] + nw / 2 - v / 2, a[3] - .05, v, nh + .10, 'decision'); z = min(fit(q['text'], 12, v * .56, 9.5, True), 12); pos[i] = tile(*a, '', None, sz=z); q.get('no') and disc(s, q['text'] + ' step', a[2] + v * .30, a[3] + (nh + .1) * .12, q['no'], .22, False, 9.5)
+            if q.get('sub'): wr = any(k[0] == i and lay[k[1]] >= lay[i] and row[k[1]] > row[i] for k in d['edges']); say(s, q['text'] + ' detail', a[2] + v + (.06 if wr else .10), a[3] + (nh + .1) / 2 + (.03 if wr else -.12), tw(q['sub'], 9.5) + .1, .24, (q['sub'], 9.5, 'soft'), wrap=False)
+            continue
+        if nh >= .84: pos[i] = card(*a, q.get('sub', ''), q.get('icon'), q.get('no'), q.get('top', ''), q.get('foot') if nh > .82 else None, q.get('split') if nh > .82 else None, 11.8); continue
+        said = any(k[1] == i and str((q.get('foot') or [0, 0])[-1]) in name_(k).split() for k in d['edges']); f_ = '' if said else f_; sub = q.get('sub', ''); room_ = nw - .29 - min(.50, nh * .56) - .07 - (.08 if q.get('kind') in ('start', 'end') else 0)      # a box without a detail shows its figure there
+        v, z, y_ = next(((v, z, y_) for v in (', '.join(k for k in (sub, f_) if k), sub, f_) if v for ok in (1, 0) for z, y_ in ((12, 9.8), (12, 9.5), (12, 9), (11.2, 9.5), (10.6, 9.2), (10, 9), (9.6, 9)) if (not ok or clear_(v, y_, nw, nh)) and rows(v, y_, False, room_) < 3 and tw(max(v.split(' '), key=len), y_) < room_ and all(settle(q['text'], v, z, m, nh - .05, z - y_)[2] for m in (room_, nw - .31 - min(.50, nh * .56)))), (sub, 12, None))
+        small.setdefault(lay[i], []).append((i, a, v, z, y_)); pos[i] = (0, *a[2:6]);
+        if f_ and f_ not in v and not any(k[0] == i and lay[k[1]] > lay[i] for k in d['edges']): say(s, q['text'] + ' figure', a[2], a[3] + nh + .06, nw, .18, (f_, 9.5, 'soft'), al='ctr', wrap=False)      # its figure stands under the box
+    Z = [k for v in small.values() for k in v]; eq = Z and all(N[k[0]].get('icon') for k in Z) and row_size([(k[1][1], k[2], nw - .08 * (N[k[0]].get('kind') in ('start', 'end')), nh) for k in Z])
+    for i, a, v, z, y_ in Z: pos[i] = tile(*a, v, N[i].get('icon'), sz=z, sub_sz=y_, sizes=eq or None); N[i].get('no') and disc(s, a[1] + ' step', a[2] + .02, a[3] + .02, N[i]['no'], .22, N[i].get('kind') == 'hot', 9.5)
     for k, e in sorted(enumerate(d['edges']), key=lambda q: len(q[1]) > 3 and q[1][3] == 'main'):
-        a, b = pos[e[0]], pos[e[1]]; t = e[2] if len(e) > 2 else ''; hot = len(e) > 3 and e[3]; c, w = ('a1', 1.75) if hot == 'main' else (HI, 1.75) if hot == 'hot' else ('soft', 1)
+        a, b = pos[e[0]], pos[e[1]]; t = name_(e); hot = len(e) > 3 and e[3]; c, w = ('a1', 1.75) if hot == 'main' else (HI, 1.75) if hot == 'hot' else ('soft', 1)
         if (e[0], e[1]) in back or lay[e[0]] > lay[e[1]]:
             xo = R - out + .10; busy = any(z is not e and z[0] == e[1] and row[z[1]] > row[e[1]] for z in d['edges'])
             if busy:                                         # something already leaves there on the right: come in a little higher
                 yb = b[2] + b[4] * .10; xb = b[1] + b[3] * (.61 if N[e[1]].get('kind') == 'decision' else 1); ya = a[2] + a[4] / 2; rule(s, f'Return {k + 1} out', a[1] + a[3], ya, xo, ya, 100, 1.15, dash='dash', c='ink'); rule(s, f'Return {k + 1} up', xo, ya, xo, yb, 100, 1.15, dash='dash', c='ink'); s.arrow(f'Return {k + 1}', xo, yb, xb + .02, yb, 'ink', 100, 1.15, 'dash')
             else: swing(s, f'Return {k + 1}', a, b, xo)
             t and s.text(f'Return {k + 1} label', a[1] + a[3] + .10, a[2] + a[4] / 2 + .05, max(.9, xo - a[1] - a[3] - .14), .46, [para(run(t, 10.5, 'ink', True), line=92)] + ([para(run(e[4], 9.2, 'soft'), line=92)] if len(e) > 4 and xo - a[1] - a[3] > 1.3 else [])); continue
-        ra, rb = row[e[0]], row[e[1]]; sd = (2, 0) if ra == rb else ((3, 1) if rb > ra else (1, 3)) if lay[e[0]] == lay[e[1]] else ((3, 0) if rb > ra else (1, 0)) if ra == 0 else (2, 0); wire(s, f'Link {k + 1}', a, b, sd, c, 100, w, label=t, lz=10, pos=(a[1] - tw(t, 10, True) - .12, a[2] + a[4] / 2 - .24) if t and sd[0] == 1 and lay[e[0]] != lay[e[1]] else None)
+        ra, rb = row[e[0]], row[e[1]]; sd = (2, 0) if ra == rb else ((3, 1) if rb > ra else (1, 3)) if lay[e[0]] == lay[e[1]] else ((3, 0) if rb > ra else (1, 0)) if ra == 0 else (2, 0); wire(s, f'Link {k + 1}', a, b, sd, c, 100, w, label=t, lz=10, pos=(a[1] - tw(t, 10, True) - .12, a[2] + a[4] / 2 - .24) if t and sd[0] == 1 and lay[e[0]] != lay[e[1]] else (b[1] + b[3] + .05, a[2] + a[4] / 2 - .29) if t and sd == (1, 3) and N[e[0]].get('kind') == 'decision' and slim() else None)
     if st: y = Y + H - sh + .06; rule(s, 'Strip rule', X + .24, y - .04, R - .24, y - .04, 26); key_bar(s, 'Strip', y + .02, st['title'], st['parts'], st.get('unit', ''))
 
 

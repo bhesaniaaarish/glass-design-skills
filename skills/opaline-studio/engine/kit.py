@@ -57,7 +57,7 @@ def tile(s, n, x, y, w, h, *a, **k):
     s._clear = clear(s, kind)
     if s.T['dark'] or kind == 'ghost' or s._clear: return tile_(s, n, x, y, w, h, *a, **k)
     with ondark(): return tile_(s, n, x, y, w, h, *a, **k)
-def tile_(s, n, x, y, w, h, kind='task', sub='', icon=None, sz=12, al=None, stack=False, r=.11, face=None, sub_sz=None, no=None):
+def tile_(s, n, x, y, w, h, kind='task', sub='', icon=None, sz=12, al=None, stack=False, r=.11, face=None, sub_sz=None, no=None, sizes=None):
     """A solid part of a drawing. kind: task, primary, hot (the one highlight), start, end, decision, ghost."""
     D = s.T['dark']; m = min(w, h); pill = kind in ('start', 'end'); g = prst('diamond') if kind == 'decision' else squircle(m * .5 if pill else min(r, m * .3), m, None, pill)
     f, A, tx = s._skin; e = (A, 95, 38)
@@ -75,8 +75,8 @@ def tile_(s, n, x, y, w, h, kind='task', sub='', icon=None, sz=12, al=None, stac
         if icon and stack: s.icon(n + ' icon', x + w / 2 - q / 2, y + h * .15, q, icon, tx)
         elif icon and not D and kind != 'ghost': q = min(.50, h * .56); (lens(s, n, x + .15, y + h / 2 - q * .41, q * .82, icon, False, RIM.get(kind, 'a1')) if s._clear else lens(s, n, x + .12, y + h / 2 - q / 2, q, icon, True)); q += .02
         elif icon: s.icon(n + ' icon', x + .11, y + h / 2 - q / 2, q, icon, tx)
-        room = w - ((.11 + q + .08) if icon and not stack else .10 if al == 'ctr' else .14) - (.10 if s._clear else .05); a_, b_, sub = settle(face or n, sub, sz, room, h - .05 - (h * .15 + q if stack and icon else 0), sz - ss); ps = [para(run(face or n, a_, tx, True), al, line=92)] + ([para(run(sub, b_, tx, a=92), al, line=94)] if sub else [])
-        s.sp(n + ' text', x, y + (h * .15 + q if stack and icon else 0), w, h - (h * .15 + q if stack and icon else 0), prst('rect'), paras=ps, anchor='ctr', ins=((.11 + q + .08) if icon and not stack else .05 if al == 'ctr' else .14, .02, .05, .03), tx=True)
+        room = w - ((.11 + q + .08) if icon and not stack else .10 if al == 'ctr' else .14) - (.10 if s._clear else .05); a_, b_, sub = (*sizes, sub) if sizes else settle(face or n, sub, sz, room, h - .05 - (h * .15 + q if stack and icon else 0), sz - ss); ps = [para(run(face or n, a_, tx, True), al, line=92)] + ([para(run(sub, b_, tx, a=92), al, line=94)] if sub else [])
+        s.sp(n + ' text', x, y + (h * .15 + q if stack and icon else 0), w, h - (h * .15 + q if stack and icon else 0), prst('rect'), paras=ps, anchor='ctr', ins=((.11 + q + .08) if icon and not stack else .05 if al == 'ctr' else .14, .02, .13 if sizes else .05, .03), tx=True)
     return (i, x, y, w, h)
 def wire(s, n, a, b, side=(3, 1), c='ink', al=80, w=1.15, dash=None, head=True, bend=50, label='', sub='', lc='ink', pos=None, port=False, lz=11):
     """A real connector glued to both parts. side: 0 top, 1 left, 2 bottom, 3 right. Straight, one bend or two bends."""
@@ -360,7 +360,7 @@ def card(s, n, x, y, w, h, *a, **k):
     s._clear = clear(s, kind)
     if s.T['dark'] or kind == 'ghost' or s._clear: return card_(s, n, x, y, w, h, *a, **k)
     with ondark(): return card_(s, n, x, y, w, h, *a, **k)
-def card_(s, n, x, y, w, h, kind='task', sub='', icon=None, no=None, meta='', foot_=None, split=None, sz=13, r=.10):
+def card_(s, n, x, y, w, h, kind='task', sub='', icon=None, no=None, meta='', foot_=None, split=None, sz=13, r=.10, sizes=None):
     """A fine dark card: far and near shadow, tinted body, light from above, bright edge, short accent, then the facts in fixed rows."""
     D = s.T['dark']; f, A, tx = s._skin; m = min(w, h); g = squircle(r, m); c = '000000' if D else s.T['shadow']; small = h < .98 and not (foot_ or split); P_ = .13; sf = 'ink' if kind == 'hot' else 'soft'; hc = 'ink'
     with s.group(n, x, y, w, h):
@@ -378,7 +378,7 @@ def card_(s, n, x, y, w, h, kind='task', sub='', icon=None, no=None, meta='', fo
             if icon and on: tl = z + .10 if cor else 0; (lens(s, n, x + P_ + .035, (y + .115 if cor else y + .10) + .035, z * .82, icon, False, RIM.get(kind, 'a1')) if s._clear else lens(s, n, x + P_ - .01, y + .115 if cor else y + .10, z, icon, True))
             elif icon: s.icon(n + ' icon', x + w - P_ - q if cor else x + P_, y + h - .285 if cor else y + .125, q, icon, 'ink' if not D and kind != 'ghost' else A)
             no and s.text(n + ' step', x + w - .5 - P_, y + .125, .5, .20, [para(run(f'{no:02d}' if isinstance(no, int) else no, 10, sf), 'r')], 'ctr', wrap=False); meta and s.text(n + ' time', x + w - 1.2 - P_, y + .125, 1.2, .20, [para(run(meta, 10.3, tx, True), 'r')], 'ctr', wrap=False); ty = y + (.09 if cor else .44 if icon and on else .38); th = h - (.09 if cor else .44 if icon and on else .38) - (.36 if foot_ or split else .12)
-        tl = 0 if small else tl; nr = .30 if no and not small and cor else 0; a_, b_, sub = settle(n, sub, sz, w - P_ - (.14 if s._clear else .10) - tl - nr, th, 2.3); s.text(n + ' text', x + P_ + tl, ty, w - P_ - .08 - tl - nr, th, [para(run(n, a_, tx, True), line=92, after=1)] + ([para(run(sub, b_, sf), line=94)] if sub else []), 'ctr' if small else 't' if foot_ or split else 'b')
+        tl = 0 if small else tl; nr = .30 if no and not small and cor else 0; a_, b_, sub = (*sizes, sub) if sizes else settle(n, sub, sz, w - P_ - (.14 if s._clear else .10) - tl - nr, th, 2.3); s.text(n + ' text', x + P_ + tl, ty, w - P_ - .08 - tl - nr, th, [para(run(n, a_, tx, True), line=92, after=1)] + ([para(run(sub, b_, sf), line=94)] if sub else []), 'ctr' if small else 't' if foot_ or split else 'b')
         if foot_ or split:
             fy = y + h - .335; rule(s, n + ' line', x + P_, fy, x + w - P_, fy, 26, c=tx)
             if split:

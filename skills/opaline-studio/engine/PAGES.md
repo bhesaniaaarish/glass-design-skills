@@ -17,7 +17,7 @@ Every page has `title` (put `**` round the finding, not the topic), `lead` (one 
 | `section` | Opens a part of a long file. Later pages are listed under it, and Word numbers them 1.1, 1.2 | `title`, `lead` |
 | `cards` | Where things stand, or two to four points, in large type | `items` (name, text, `state` one word such as Live, `tone` good, watch, info or none, `facts` [[label, value]]). `route` [from, to] draws a small line from one party to the next, broken when the tone is watch (`joined`: false shows the parties with no line). `icon` when the picked one is wrong. Four items without a state are set two by two |
 | `batch` | One batch goes in, the middle sorts it, each group leaves its own way | `count`, `name`, `note_in`, `unit`, `through` (name, does [short lines]), `groups` (name, n, out, how, tone). The groups must add up to `count`. `line_for` sets how many one line stands for; `merge` joins a group's lines into one end |
-| `versus` | Two options with the same questions, answers in large type | `sides` (name, note, tone), `rows` [[question, left, right]], `hot` [rows] |
+| `versus` | Two options with the same questions, answers in large type | `sides` (name, note, tone, `state` such as "Subject to approval"), `rows` [[question, left, right]], `hot` [rows] |
 | `moment` | One big number and what makes it up | `value`, `unit`, `tick`, `rows` with `parts` [[name, number]], `focus`, `saved` |
 | `arch` | Architecture: zones, sites, a hub and its neighbours | `tree` of rows, columns and zones; `links`; `key` (see below) |
 | `stack` | Layers of a platform | `tiers` with `items`, `across`, `facts`, `links` |

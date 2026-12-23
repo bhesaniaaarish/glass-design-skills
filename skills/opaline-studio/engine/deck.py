@@ -221,7 +221,7 @@ def P_arch(s, d, k):
     if key:
         z = 12.5; need = lambda z: sum(.90 + tw(t, z) for t, _ in key.get('lines', [])) + sum(tw(v, z + 4.5) + tw(t, z) + .46 for v, t in key.get('facts', []))
         while z > 10.5 and need(z) > W_: z -= .25
-        while key.get('facts') and need(z) > W_: key = {**key, 'facts': key['facts'][:-1]}
+        while key.get('facts') and need(z) > W_: s.left.append(': '.join(map(str, key['facts'][-1]))); key = {**key, 'facts': key['facts'][:-1]}
         yk = BOT - .20; rule(s, 'Key rule', L_, BOT - .42, R_, BOT - .42, 34); x = L_
         for t, fl in key.get('lines', []): c, w, ds = F.get(fl, ('soft', 1.1, None)); s.arrow(f'Key {t}', x, yk, x + .46, yk, c, 100, w, ds); s.text(f'Key {t} text', x + .56, yk - .14, tw(t, z) + .1, .28, [para(run(t, z, 'soft'))], 'ctr', wrap=False); x += .56 + tw(t, z) + .34
         x = R_

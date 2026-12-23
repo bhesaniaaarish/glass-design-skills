@@ -10,6 +10,9 @@
 - Charts drawn as shapes show their names and values again, in Word, PDF, pictures, draw.io and on the web. Version 2.0.0 left out the month names there; the live charts in PowerPoint always had them.
 - The glow under a diamond or a rounded box follows its outline, and number tags in a scene no longer touch.
 - A page file of your own can bring an `upright` drawing for Word.
+- In Word, small boxes keep every word: one size for all names and one for all details of a drawing, with clear room on all sides. Counts of a flow stand on its lines.
+- `versus` takes a `state` for each side, such as "Subject to approval", on slides and in Word, and its two headings have one size.
+- Facts in the legend of an `arch` page and the notes of its zones are shown in Word. A card without an icon of its own gets one that exists.
 
 ## 2.0.0 (22 December 2026)
 Opaline becomes the design studio harness for AI agents. The repository moves from `glass-design-skills` to `opaline-design-harness`; old links forward.

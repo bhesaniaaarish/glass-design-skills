@@ -40,7 +40,7 @@ def P_cards(s, d, k):
         with s.group(nm, x, y, w, h):
             pane(s, nm, x, y, w, h, .20, lift=.95); s.sp(nm + ' line', x + p, y + .30, .62, .05, prst('roundRect', ('adj', 50000)), solid(col), eff=shadow(s.T['shadow'], 30, .05, .02)); hair(s, nm + ' hair line', [[(x + p + .74, y + .325), (x + w - p, y + .325)]], 'a2', 50, .5); dot(s, nm + ' line end', x + w - p, y + .325, .055, col, False)
             zy = y + .42; hb = big_ * 1.2 / 72; s.text(nm + (' state' if st else ' name'), x + p, zy, iw - .66, hb, [para(big(q.get('state') or nm, big_, tone_(s, c)))], 'ctr', wrap=False)
-            ic = q.get('icon') or (dict(good='check-circle', watch='hourglass', info='seal', none='info').get(c) if st else None); ic = ic if ic in ICONS else guess(nm + ' ' + str(q.get('state') or q['text']), 'flask' if st else 'info'); z = .54
+            ic = q.get('icon') or (dict(good='check-circle', watch='hourglass', info='medal', none='info').get(c) if st else None); ic = ic if ic in ICONS else guess(nm + ' ' + str(q.get('state') or q['text']), 'flask' if st else 'info'); z = .54
             if not s.T['dark']: lens(s, nm, x + w - p - z, zy + hb / 2 - z / 2 + .03, z, ic, c=col if st else 'a1'); st or s.sp(nm + ' number', x + w - p - .16, zy + hb / 2 + .13, .24, .24, prst('ellipse'), solid('FFFFFF'), ln('a1', 80, .8), shadow(s.T['shadow'], 34, .05, .02), [para(run(j + 1, 10.5, 'a1', True), 'ctr')], 'ctr')
             zy += hb + (.06 if two else .10)
             if st: s.text(nm + ' name', x + p, zy, iw, nz * 1.35 / 72, [para(run(nm, nz, 'ink', True))], 'ctr', wrap=False); zy += nz * 1.35 / 72 + .06
@@ -101,7 +101,7 @@ def P_versus(s, d, k):
     con = lambda j: ondark() if j else __import__('contextlib').nullcontext()
     for j, q in enumerate((A, B)):
       with con(j):
-        x = X_c[j] + .36; s.T['dark'] or lens(s, q['name'], X_c[j] + cw - .86, Y + .34, .56, q.get('icon') or guess(q['name'] + ' ' + q.get('note', ''), 'info'), bool(j)); s.sp(q['name'] + ' line', x + .02, Y + .22, .70, .045, prst('rect'), solid(FILL[q.get('tone', 'info')])); s.text(q['name'], x, Y + .30, cw - .5, .84, [para(big(q['name'], fit(q['name'], 30, cw - .6, 18))), para(run(q.get('note', ''), 15, 'soft'))], 'ctr', wrap=False)
+        x = X_c[j] + .36; s.T['dark'] or lens(s, q['name'], X_c[j] + cw - .86, Y + .34, .56, q.get('icon') or guess(q['name'] + ' ' + q.get('note', ''), 'info'), bool(j)); s.sp(q['name'] + ' line', x + .02, Y + .22, .70, .045, prst('rect'), solid(FILL[q.get('tone', 'info')])); st_ = any(z.get('state') for z in (A, B)); s.text(q['name'], x, Y + (.27 if st_ else .30), cw - .5, .88 if st_ else .84, [para(big(q['name'], fit(q['name'], 28 if st_ else 30, cw - .6, 18)), line=90 if st_ else 100), para(run(q.get('note', ''), 14 if st_ else 15, 'soft'), line=92 if st_ else 100)] + ([para(run(q.get('state') or ' ', 12.5, 'hi', True), line=92)] if st_ else []), 'ctr', wrap=False)
     for i, r in enumerate(R):
         y = Y + hd + i * rh; rule(s, f'{r[0]} rule', L_, y, X_c[1], y, 30); rule2(s, f'{r[0]} rule 2', X_c[1] + .36, y, X_c[1] + cw - .36); ri = None if s.T['dark'] else (d.get('icons') or [None] * len(R))[i] or guess(r[0], 'info'); ri and lens(s, r[0], L_ + .06, y + rh / 2 - .17, .34, ri); s.text(f'{r[0]} label', L_ + (.58 if ri else 0), y, c0 - (.58 if ri else 0), rh, [para(run(r[0], 18, 'soft'))], 'ctr', wrap=False)
         for j in (0, 1):

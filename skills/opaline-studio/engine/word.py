@@ -83,7 +83,7 @@ def group(rd, items, tree, k, x0, y0, w, h, flat=False, fill='FFFFFF', start=1):
 PLACE = [None]; LEFT = {}
 def left_out(sl, items):
     """Words of the content that the drawing has no room for. They are told, never dropped in silence."""
-    norm = lambda t: re.sub(r'[^a-z0-9]+', ' ', str(t).lower()).split(); have = set(norm(' '.join(r['t'] for q in items for p in q.get('text') or [] for r in p['runs']))); KEYS = ('text', 'sub', 'meta', 'top', 'foot', 'name', 'owner', 'when', 'how', 'do', 'says', 'does', 'cats')
+    norm = lambda t: re.sub(r'[^a-z0-9]+', ' ', str(t).lower()).split(); have = set(norm(' '.join(r['t'] for q in items for p in q.get('text') or [] for r in p['runs']))); KEYS = ('text', 'sub', 'meta', 'top', 'foot', 'name', 'owner', 'when', 'how', 'do', 'says', 'does', 'cats', 'state', 'facts', 'note', 'rows', 'phases')
     def walk(v, k=''):
         if isinstance(v, dict):
             if v.get('kind') in ('svg', 'code', 'image'): return
@@ -91,7 +91,7 @@ def left_out(sl, items):
             for a, b in v.items(): a in ('docx', 'data') or walk(b, a)
         elif isinstance(v, list): [walk(b, k) for b in v]
         elif isinstance(v, str) and len(v) > 1 and k in KEYS and [w for w in norm(v) if w not in have]: LEFT.setdefault(plain(sl['title']), []); v in LEFT[plain(sl['title'])] or LEFT[plain(sl['title'])].append(v)
-    [walk(v, k) for k, v in sl.items() if k not in ('title', 'lead', 'note', 'doc', 'docx', 'page', 'notes')]
+    [walk(v, k) for k, v in sl.items() if k not in ('title', 'lead', 'note', 'doc', 'docx', 'page', 'notes', 'facts')]
 class Report:
     def __init__(d, spec, look, art, brand=None):
         d.paper = spec.get('paper') or 'portrait'
@@ -190,7 +190,7 @@ class Report:
         if not wide and not up: deck.W_ = 9.4; deck.R_ = .62 + 9.4
         fc = deck.facts(sl) if wide else []
         if up:                                               # the drawing takes what the title, the lead, the caption and the key figures leave
-            tl, ld = plain(sl['title']), plain(sl.get('lead', '')); upright.TALL = min(8.10, 9.50 - .42 * kit.rows('00 ' + tl, 25, True, CW) - (.14 + .25 * kit.rows(ld, 13, False, CW) if ld else 0) - .46 - (.62 if deck.facts(sl) else 0)) - less
+            tl, ld = plain(sl['title']), plain(sl.get('lead', '')); upright.TALL = min(8.10, 9.50 - .42 * math.ceil(sum(kit.tw(q, 26, i % 2 == 1) for i, q in enumerate(('0' * len(str(next((i for i, q in enumerate(d.spec['slides']) if q.get('title') == sl['title']), 10))) + ' ' + sl['title']).split('**'))) / (CW - .05)) - (.14 + .25 * kit.rows(ld, 13, False, CW) if ld else 0) - .46 - (.62 if deck.facts(sl) else 0)) - less
         def beside(s):
             """The key figures stand to the right of the drawing, so the page is full."""
             s.tree = s.root; st_ = 5.6 / max(3, len(fc)); [(kit.rule(s, f'Figure rule {j}', 13.10, .95 + j * st_, 15.70, .95 + j * st_, 40), kit.stat(s, f'Key figure {j + 1}', 13.10, 1.05 + j * st_, 2.60, v, t_, 40, 'a1' if j else 'hi')) for j, (v, t_) in enumerate(fc)]
