@@ -58,3 +58,4 @@ Mistakes that were really made while this was built, and the rule that prevents 
 37. **Drafts were sent when a finished piece was wanted.** Once they say go on, finish, review and then show.
 38. **Code on a pale sheet.** Samples in a specification must be light words on a near-black ground, in every format and in both modes, with a title bar; names inside a sentence or a table get a chip whose own ground and letters contrast. Use the `code` block or part, never a plain box.
 39. **A pack that hides its parts.** Bundled packages travel as the unchanged originals with their checksums, and every dependency has a locked version. Run a scanner before publishing, and test a clean install on each supported version.
+40. **A scene popped in after the order changed.** A scene that used to open the film kept its "already on screen" start. When scenes or pages move, look again at the first and last moment of each one.
