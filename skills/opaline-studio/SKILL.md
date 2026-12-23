@@ -61,6 +61,7 @@ Other AI apps and models: `connect/README.md`. New parts and pages: `engine/MODU
 - `--look` takes colour words ("sapphire", "charcoal and gold", "light sage"), a hex code ("#0B5FFF"), or both. `light` or `white` gives the light family; `rich` or `quiet` turns the light up or down. With a neutral first ("smoke and teal") the ground stays quiet and the second colour leads the content.
 - `--seed anything` gives a new arrangement of the same colours. `--light` and `--dark` choose the family.
 - `--texture` picks the fine lines: silk, weave, flute, rings, panes, tides, dots, contour, rosette, rays, arcs or plain. `--lines` says where: `cover` (first and last page, the default), `none`, or `faint` for a whisper on every page.
+- `--paper` sets the Word pages: `portrait` (the default, every page upright), `mixed` (wide drawings lie across) or `landscape`. `"paper": "landscape"` on one page turns that page alone. Use anything but portrait only when the person asks.
 - `--cover card` puts the title on a sheet of glass. `--fonts serif` sets titles in Georgia.
 - `--brand name` reads `brands/name/brand.json` with the logo files beside it. Logos are placed as supplied, never redrawn.
 
@@ -96,7 +97,7 @@ Other AI apps and models: `connect/README.md`. New parts and pages: `engine/MODU
 ## What each format gives
 
 - **PowerPoint:** native shapes in named groups, glued lines that follow a moved box, live charts with data, theme colours. Frosted panels keep matching the light when moved.
-- **Word:** heading styles, contents, captions, real tables, live charts, drawings as native shapes. Wide drawings get a landscape page. `text` pages carry ordinary writing.
+- **Word:** heading styles, contents, captions, real tables, live charts, drawings as native shapes. Every page stands upright: a wide drawing is laid out again for the page, at a size that prints well. Landscape only when the user asks, with `--paper landscape`, `--paper mixed` (wide drawings lie across) or `"paper": "landscape"` on one page. `text` pages carry ordinary writing.
 - **Excel:** an overview with formulas and linked charts, a sheet per page, checks and drop-downs, diagrams as native shapes.
 - **Web:** one file, no outside requests, light and dark, keyboard friendly. Press Edit to change words and move boxes, then save a copy.
 - **draw.io:** one tab per page with attached lines.

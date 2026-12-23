@@ -1,5 +1,5 @@
 """A Word report from the same content. Words are real styles, tables are real tables, charts are live charts, drawings are native grouped shapes."""
-import copy, io, os, re, tempfile, shutil
+import copy, io, math, os, re, tempfile, shutil
 import numpy as np
 from pixels import jpeg
 from docx import Document
@@ -12,7 +12,7 @@ from docx.oxml import OxmlElement, parse_xml
 from docx.oxml.ns import qn
 from docx.shared import Emu, Inches, Pt, RGBColor
 from pptx import Presentation
-import base, deck, kit
+import base, deck, kit, upright
 from base import E, X, theme_xml
 from content import CODE, MORE, dec, show, tokens
 from light import field, frost, palette, seed_of
@@ -72,7 +72,7 @@ def group(rd, items, tree, k, x0, y0, w, h, flat=False, fill='FFFFFF', start=1):
         if q.get('text') and not q.get('fill') and not q.get('line') and not q.get('bg') and len(q['text']) == 1 and (xf := sp.find(a_('xfrm'))) is not None and not xf.get('rot'):
             r0 = q['text'][0]; ln_ = ''.join(z['t'] for z in r0['runs']); sz_ = max([z['sz'] for z in r0['runs']] or [10]); wd = sum(kit.tw(z['t'], z['sz'], z['b']) for z in r0['runs'])
             if ln_ and wd <= q['w'] + .06 and q['h'] < 2.1 * sz_ * .0172:   # one line: a little room to spare, since Word measures type its own way
-                o_, x_ = xf.find(a_('off')), xf.find(a_('ext')); gw, gh = E(max(.12, wd * .14)), E(max(0, sz_ * .0205 - q['h']) + .04); al = r0['al']; x_.set('cx', str(int(x_.get('cx')) + gw)); x_.set('cy', str(int(x_.get('cy')) + gh)); o_.set('x', str(int(o_.get('x')) - (0 if al == 'l' else gw if al == 'r' else gw // 2))); o_.set('y', str(int(o_.get('y')) - (gh // 2 if q['anchor'] == 'ctr' else gh if q['anchor'] == 'b' else 0)))
+                o_, x_ = xf.find(a_('off')), xf.find(a_('ext')); gw, gh = E(max(.12, wd * .14)), E(max(0, sz_ * .0205 - q['h']) + .04); al = r0['al']; x_.set('cx', str(int(x_.get('cx')) + gw)); x_.set('cy', str(int(x_.get('cy')) + gh)); o_.set('x', str(int(o_.get('x')) - (0 if al == 'l' else gw if al == 'r' else gw // 2))); o_.set('y', str(int(o_.get('y')) - (gh // 2 if q['anchor'] == 'ctr' else gh if q['anchor'] == 'b' else 0))); a_x, b_x = int(o_.get('x')), int(o_.get('x')) + int(x_.get('cx')); lo_, hi_ = max(a_x, min(E(x0), E(q['x']))), min(b_x, max(E(x0 + w), E(q['x'] + q['w']))); o_.set('x', str(lo_)); x_.set('cx', str(hi_ - lo_))      # never past the edge of the drawing, or the whole group shifts
         body = ''.join(etree.tostring(z, encoding='unicode') for z in sp); nm = X(q['name']); i = q['id']
         if q['k'] == 'wire':
             c = ''.join(f'<a:{t} id="{z[0]}" idx="{z[1]}"/>' for t, z in (('stCxn', q['a']), ('endCxn', q['b'])) if z and z[0] in ids); out.append(f'<wps:wsp><wps:cNvPr id="{i}" name="{nm}"/><wps:cNvCnPr>{c}</wps:cNvCnPr><wps:spPr>{body}</wps:spPr><wps:bodyPr/></wps:wsp>'); continue
@@ -80,9 +80,21 @@ def group(rd, items, tree, k, x0, y0, w, h, flat=False, fill='FFFFFF', start=1):
     return f'<wpg:wgp><wpg:cNvGrpSpPr/><wpg:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="{E(w * k)}" cy="{E(h * k)}"/><a:chOff x="{E(x0)}" y="{E(y0)}"/><a:chExt cx="{E(w)}" cy="{E(h)}"/></a:xfrm></wpg:grpSpPr>{"".join(out)}</wpg:wgp>'
 
 
-PLACE = [None]
+PLACE = [None]; LEFT = {}
+def left_out(sl, items):
+    """Words of the content that the drawing has no room for. They are told, never dropped in silence."""
+    norm = lambda t: re.sub(r'[^a-z0-9]+', ' ', str(t).lower()).split(); have = set(norm(' '.join(r['t'] for q in items for p in q.get('text') or [] for r in p['runs']))); KEYS = ('text', 'sub', 'meta', 'top', 'foot', 'name', 'owner', 'when', 'how', 'do', 'says', 'does', 'cats')
+    def walk(v, k=''):
+        if isinstance(v, dict):
+            if v.get('kind') in ('svg', 'code', 'image'): return
+            if v.get('kind') == 'phone': return walk([str(z[1]) for z in v.get('screen', []) if len(z) > 1 and isinstance(z[1], str)], 'text')
+            for a, b in v.items(): a in ('docx', 'data') or walk(b, a)
+        elif isinstance(v, list): [walk(b, k) for b in v]
+        elif isinstance(v, str) and len(v) > 1 and k in KEYS and [w for w in norm(v) if w not in have]: LEFT.setdefault(plain(sl['title']), []); v in LEFT[plain(sl['title'])] or LEFT[plain(sl['title'])].append(v)
+    [walk(v, k) for k, v in sl.items() if k not in ('title', 'lead', 'note', 'doc', 'docx', 'page', 'notes')]
 class Report:
     def __init__(d, spec, look, art, brand=None):
+        d.paper = spec.get('paper') or 'portrait'
         d.spec, d.look, d.art, d.brand = spec, look, art, brand; d.T0 = palette(look, brand); d.T = palette(dict(look, light=True, pal=dict(look['pal'])) if not look['light'] else look, brand); d.P = d.T['scheme']; d.n = 0; d.toc = []; d.fig = 0; d.figs = []; d.sec = any(s['page'] == 'section' for s in spec['slides']); d.deep = d.sec or any(b['type'] == 'h2' for s in spec['slides'] if s['page'] == 'text' for b in s['blocks']); d.doc = Document(); PLACE[0] = lambda b: d.doc.part.get_or_add_image(io.BytesIO(b))[0]; d.setup()
     def st(d, n, sz, c='ink', b=False, before=0, after=0, line=1.0, font='Calibri', keep=False, ind=0):
         S = d.doc.styles; y = S[n] if n in [q.name for q in S] else S.add_style(n, WD_STYLE_TYPE.PARAGRAPH); T = dict(ink=('dk1', 'text1'), soft=('dk2', 'text2'), acc=('accent1', 'accent1'), hi=('accent3', 'accent3'), paper=('lt1', 'background1'))[c]; y.font.name, y.font.size, y.font.bold, y.font.italic = font, Pt(sz), b, False; y.font.color.rgb = RGBColor.from_string(d.P[T[0]]); rp = y.element.get_or_add_rPr(); f = rp.find(qn('w:rFonts')); [f.attrib.pop(qn('w:' + k), None) for k in ('asciiTheme', 'hAnsiTheme', 'eastAsiaTheme', 'cstheme')]; [f.set(qn('w:' + k), font) for k in ('ascii', 'hAnsi', 'cs', 'eastAsia')]; rp.find(qn('w:color')).set(qn('w:themeColor'), T[1])
@@ -112,7 +124,7 @@ class Report:
         return p
     def draw(d, look, brand, size, make, keep=None):
         """Draw one page off-screen with the slide engine and read it back."""
-        F = deck.Folio(dict(d.spec, slides=d.spec['slides']), look, d.art, brand); F.prs.slide_width, F.prs.slide_height = E(size[0]), E(size[1]); F.W, F.H = size; s = base.Slide(F, F.wall('doc', 'page')); make(s); s.morph(); rd = Reader(F.T); pg = rd.page(s.sl); tree = {int(e.find('.//' + p_('cNvPr')).get('id')): e for e in s.sl.shapes._spTree.iter(p_('sp'), p_('cxnSp'))}; return F, s, rd, [q for q in pg['items'] if not q['name'].startswith('Wallpaper') and not (q['y'] > 6.95 and q['name'].startswith('Logo plaque')) and not (q['k'] == 'pic' and q['y'] > 6.95 and q['y'] < 7.5) and q['name'] not in HEAD and not q['name'].startswith('Side fact') and (keep is None or keep(q))], tree
+        F = deck.Folio(dict(d.spec, slides=d.spec['slides']), look, d.art, brand); F.prs.slide_width, F.prs.slide_height = E(size[0]), E(size[1]); F.W, F.H = size; s = base.Slide(F, F.wall('doc', 'page')); make(s); s.morph(); rd = Reader(F.T); pg = rd.page(s.sl); tree = {int(e.find('.//' + p_('cNvPr')).get('id')): e for e in s.sl.shapes._spTree.iter(p_('sp'), p_('cxnSp'))}; return F, s, rd, [q for q in pg['items'] if not q['name'].startswith('Wallpaper') and (F.H > 10 or not (q['y'] > 6.95 and q['name'].startswith('Logo plaque')) and not (q['k'] == 'pic' and q['y'] > 6.95 and q['y'] < 7.5)) and q['name'] not in HEAD and not q['name'].startswith('Side fact') and (keep is None or keep(q))], tree
     # ---- pages
     def cover(d):
         s0 = d.spec['slides'][0]; s0 = s0 if s0['page'] == 'cover' else dict(title=d.spec['title'], lead='', points=[], control=[[k, v] for k, v in (('Author', d.spec.get('author', '')), ('Date', f'{__import__("datetime").date.today():%d %B %Y}'.lstrip('0'))) if v]); L = d.look; im = field(1654, 2338, L['pal'], seed_of(f'{L["seed"]}|cover'), L['light'], 'page' if s0.get('picture') else 'front', 'left'); D = not L['light']
@@ -134,8 +146,10 @@ class Report:
               at += w0 * q + pad
         F, s, rd, it, tree = d.draw(L, d.brand, (PW, PH), make); q = frost(im, 30, 1.1, -.04 if D else .22, cap=88 if D else None); hx = '%02X%02X%02X' % tuple(int(v) for v in q[1200:2000, 200:1500].reshape(-1, 3).mean(0)); W = PW; V = [z for z in it if z['k'] != 'pic']; X0, Y0 = min(z['x'] for z in V), min(z['y'] for z in V); X1, Y1 = max(z['x'] + z['w'] for z in V), max(z['y'] + z['h'] for z in V); g = group(rd, V, tree, 1.0, X0, Y0, X1 - X0, Y1 - Y0, True, hx); p = d.doc.paragraphs[0] if d.doc.paragraphs else d.doc.add_paragraph(); pc = lambda: ''.join(d.picture(z['blob'], z['x'], z['y'], z['w'], z['h'], z['name'], z['alt']) for z in it if z['k'] == 'pic')
         d.put(p, d.picture(d.jpg(im, 92), 0, 0, PW, PH, 'Cover light', 'Generated blurred light') + d.anchor('Cover', X0, Y0, X1 - X0, Y1 - Y0, 'http://schemas.microsoft.com/office/word/2010/wordprocessingGroup', g, True, plain(s0['title'])) + pc()); s = d.doc.sections[0]; s.page_width, s.page_height = Inches(PW), Inches(PH); s.left_margin = s.right_margin = Inches(M); s.top_margin = Inches(1.0); s.bottom_margin = Inches(.9); s.header_distance = Inches(.42); s.footer_distance = Inches(.42)
+    def turned(d, sl):
+        """Which way a page stands. Upright, unless the user asked: paper is portrait, mixed (wide drawings lie across) or landscape; one page can say so for itself."""
+        p = sl.get('paper') or d.paper; return p == 'landscape' or p == 'mixed' and (sl['page'] in WIDE or sl['page'] in MORE)
     def section(d, wide):
-        """Portrait for reading, landscape for wide drawings."""
         s = d.doc.sections[-1]; now = s.orientation == WD_ORIENT.LANDSCAPE
         if len(d.doc.sections) > 1 and now == wide: return False
         s = d.doc.add_section(WD_SECTION.NEW_PAGE); s.orientation = WD_ORIENT.LANDSCAPE if wide else WD_ORIENT.PORTRAIT; s.page_width, s.page_height = (Inches(PH), Inches(PW)) if wide else (Inches(PW), Inches(PH)); s.left_margin = s.right_margin = Inches(LM if wide else M); s.top_margin = Inches(.95 if wide else 1.15); s.bottom_margin = Inches(.70 if wide else .9); s.header_distance = Inches(.36); s.footer_distance = Inches(.36); d.furniture(s, LW if wide else CW, wide); return True
@@ -165,22 +179,26 @@ class Report:
     def facts(d, F, W):
         """Key figures in one quiet row."""
         if not F: return
-        t = d.doc.add_table(1, len(F)); t.autofit = False
+        t = d.doc.add_table(1, len(F)); t.autofit = False; t.rows[0]._tr.get_or_add_trPr().append(parse_xml(f'<w:cantSplit {NS}/>'))
         for c, (v, x) in zip(t.rows[0].cells, F): c.width = Inches(min(3.2, W / len(F))); p = c.paragraphs[0]; p.paragraph_format.space_after = Pt(0); r = p.add_run(v + '  '); r.font.name, r.font.size = 'Calibri Light', Pt(20); r.font.color.rgb = RGBColor.from_string(d.P['accent1']); r = p.add_run(x); r.font.size = Pt(10.5)
     def caption(d, t):
         d.fig += 1; d.figs.append(t); p = d.doc.add_paragraph(style='Caption'); d.put(p, f'<w:bookmarkStart w:id="{5000 + d.fig}" w:name="_Fig{d.fig:04d}"/>'); r = p.add_run('Figure '); r.bold = True; d.put(p, ''.join(f'<w:r><w:rPr><w:b/></w:rPr>{q}</w:r>' for q in ('<w:fldChar w:fldCharType="begin"/>', '<w:instrText xml:space="preserve"> SEQ Figure \\* ARABIC </w:instrText>', '<w:fldChar w:fldCharType="separate"/>', f'<w:t>{d.fig}</w:t>', '<w:fldChar w:fldCharType="end"/>'))); p.add_run('  ' + t); d.put(p, f'<w:bookmarkEnd w:id="{5000 + d.fig}"/>')
-    def figure(d, sl, wide, W):
+    def figure(d, sl, wide, W, less=0):
         """The slide's drawing, redrawn for paper: light family, the page's own width."""
         lk = dict(d.look, light=True) if not d.look['light'] else d.look; keepv = (deck.L_, deck.R_, deck.W_, deck.TOP, deck.BOT)
-        if not wide: deck.W_ = 9.4; deck.R_ = .62 + 9.4
+        up = None if wide else upright.DRAW.get(sl['page']) or getattr(deck, 'U_' + sl['page'], None)
+        if not wide and not up: deck.W_ = 9.4; deck.R_ = .62 + 9.4
         fc = deck.facts(sl) if wide else []
+        if up:                                               # the drawing takes what the title, the lead, the caption and the key figures leave
+            tl, ld = plain(sl['title']), plain(sl.get('lead', '')); upright.TALL = min(8.10, 9.50 - .42 * kit.rows('00 ' + tl, 25, True, CW) - (.14 + .25 * kit.rows(ld, 13, False, CW) if ld else 0) - .46 - (.62 if deck.facts(sl) else 0)) - less
         def beside(s):
             """The key figures stand to the right of the drawing, so the page is full."""
             s.tree = s.root; st_ = 5.6 / max(3, len(fc)); [(kit.rule(s, f'Figure rule {j}', 13.10, .95 + j * st_, 15.70, .95 + j * st_, 40), kit.stat(s, f'Key figure {j + 1}', 13.10, 1.05 + j * st_, 2.60, v, t_, 40, 'a1' if j else 'hi')) for j, (v, t_) in enumerate(fc)]
-        try: F, s, rd, it, tree = d.draw(lk, d.brand, (13.333, 7.5), lambda s: (getattr(deck, 'P_' + sl['page'])(s, sl, 1), beside(s)))
+        try: F, s, rd, it, tree = d.draw(lk, d.brand, (13.333, 7.5) if not up else (13.333, 16), lambda s: (setattr(s, 'tree', s.root), up(s, sl)) if up else (getattr(deck, 'P_' + sl['page'])(s, sl, 1), beside(s)))
         finally: deck.L_, deck.R_, deck.W_, deck.TOP, deck.BOT = keepv
-        if sl['page'] == 'moment': it = [q for q in it if q['name'] not in ('Big number',)]
-        flat = []; [flat.extend(draw_chart(dict(q, ink=d.P['dk1'])) if q['k'] == 'chart' else [q]) for q in it if q['k'] != 'table']; vis = [q for q in flat if q['k'] != 'shape' or q['fill'] or q['bg'] or q['line'] or q['text']]; x0, y0 = min(q['x'] for q in vis) - .04, min(q['y'] for q in vis) - .04; x1, y1 = max(min(q['x'] + q['w'], 15.8 if fc else 12.95) for q in vis) + .04, max(q['y'] + q['h'] for q in vis) + .10; k = W / (x1 - x0); H = (y1 - y0) * k; mx = 5.05 if wide else 8.0
+        if sl['page'] == 'moment' and wide: it = [q for q in it if q['name'] not in ('Big number',)]
+        flat = []; [flat.extend(draw_chart(dict(q, ink=d.P['dk1'])) if q['k'] == 'chart' else [q]) for q in it if q['k'] != 'table']; vis = [q for q in flat if q['k'] != 'shape' or q['fill'] or q['bg'] or q['line'] or q['text']]; x0, y0 = min(q['x'] for q in vis) - .04, min(q['y'] for q in vis) - .04; x1, y1 = max(min(q['x'] + q['w'], 15.8 if fc else 12.95) for q in vis) + .04, max(q['y'] + q['h'] for q in vis if not (up and q['k'] == 'wire')) + .10 + getattr(s, 'drop', 0); x0, x1 = (upright.X, upright.X + getattr(s, 'wide', upright.W)) if up else (x0, x1); up and [q.update(w=min(q['x'] + q['w'], x1) - max(q['x'], x0), x=max(q['x'], x0)) for q in flat if q['k'] == 'shape' and q['text'] and not (q['fill'] or q['line'] or q['bg']) and (q['x'] < x0 or q['x'] + q['w'] > x1)]; up and left_out(sl, flat); k = min(W / (x1 - x0), 1.0 if up else 9); H = (y1 - y0) * k; mx = 5.05 if wide else 8.25
+        if up and H > mx + .01 and less < 1: return d.figure(sl, wide, W, less + H - mx + .03)      # too tall: laid out again with less height, never made narrower than the text
         if H > mx: k *= mx / H; H = mx
         p = d.doc.add_paragraph(); p.paragraph_format.keep_with_next = True; p.paragraph_format.space_after = Pt(0); d.put(p, d.inline(plain(sl['title']), (x1 - x0) * k, H, 'http://schemas.microsoft.com/office/word/2010/wordprocessingGroup', group(rd, flat, tree, k, x0, y0, x1 - x0, y1 - y0), plain(sl['title']) + '. ' + sl.get('lead', ''))); return k
     def live(d, title, kind, cats, series, W, H, **o):
@@ -247,14 +265,17 @@ class Report:
             kd = sl['page']
             if kd in ('cover', 'contents', 'control'): continue
             if kd == 'section': d.opener(sl); continue
-            wide = kd in WIDE or kd in MORE; W = LW if wide else CW; new = d.section(wide); h = d.heading(sl['title'], 1 + d.sec, 'Page Title' if d.sec else None); flows = kd == 'end' and k and S[k - 1]['page'] in ('text', 'table'); h.paragraph_format.page_break_before = not new and not flows
+            wide = d.turned(sl); W = LW if wide else CW; new = d.section(wide); h = d.heading(sl['title'], 1 + d.sec, 'Page Title' if d.sec else None); last = S[k - 1]['page'] if k else ''; flows = kd == 'end' and last in ('text', 'table') or not (wide or new or d.sec) and kd != 'text' and last not in ('text', 'cover', 'contents', 'control', 'section', ''); h.paragraph_format.page_break_before = not new and not flows
             if flows: h.paragraph_format.space_before = Pt(26)
-            if sl.get('lead'): d.rich(sl['lead'], 'Lead')
+            if sl.get('lead'): d.rich(sl['lead'], 'Lead').paragraph_format.keep_with_next = True
             for t in sl.get('doc', []): d.rich(t)
             if kd == 'text': [d.block(b) for b in sl.get('blocks', [])]; continue
             if kd == 'table': C = sl['cols']; d.table([c[0] for c in C], sl['rows'], W, sl.get('focus'), [c[1] for c in C]); d.rich(sl.get('note', ''), 'Caption'); continue
             if kd == 'end': n_ = 4 if any(q['when'] for q in sl['items']) else 3; d.table(['Decision', 'Why', 'Who', 'When'][:n_], [[q['do'], q['why'], q['who'], q['when']][:n_] for q in sl['items']], W, 0, [1.3, 2.6, .9, .8][:n_]); continue
             if kd == 'trend': d.rich(f'**{sl.get("unit", sl["name"])}.** The strong line is {sl["now_name"][0].lower() + sl["now_name"][1:]}{", the broken line is " + sl["last_name"][0].lower() + sl["last_name"][1:] if sl["last"] else ""}.').paragraph_format.keep_with_next = True; d.live(sl['name'], 'area', sl['cats'], [(sl['now_name'], sl['now'])] + ([(sl['last_name'], sl['last'])] if sl['last'] else []) + [(sl['now_name'] + ' line', sl['now'])], W, 3.2, lines={sl['last_name']: ('ink', 1.25, 72, 'dash'), sl['now_name'] + ' line': ('a3', 2.75)}, lo=sl['lo'], hi=sl['hi'])
+            elif kd == 'kinds' and not wide and len(sl['items']) > 8:      # a long gallery takes two or more drawings, so each one stays large
+                it = sl['items']; n = math.ceil(len(it) / 6); c = math.ceil(len(it) / n / 2) * 2
+                for i in range(n): d.figure(dict(sl, items=it[i * c:(i + 1) * c]), wide, W); i < n - 1 and d.caption(plain(sl['title']).rstrip('.') + f', part {i + 1} of {n}.')
             else: d.figure(sl, wide, W)
             d.caption(plain(sl['title']).rstrip('.') + '. ' + sl.get('note', '')); wide or d.facts(deck.facts(sl), W); d.data(sl, W)
         # contents: a real field, filled now and refreshed by Word on request

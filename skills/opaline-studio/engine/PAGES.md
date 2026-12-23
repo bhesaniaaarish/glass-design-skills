@@ -44,7 +44,7 @@ Every page has `title` (put `**` round the finding, not the topic), `lead` (one 
 
 ## Top of the file
 
-`title`, `author`, `look`, `brand` (a folder in `brands/`; `opaline` is there as an example, leave it out for no logo), `cover` (plain or card), `front` (false leaves out the document control page that a brand adds), `lines` (cover, none or faint: where the fine background lines are drawn; the cover and the last page when left out), `fonts` (sans or serif), `texture` (silk, weave, flute, rings, panes, tides, dots, contour, rosette, rays, arcs or plain; silk when left out), `slides`, and for document control `history` [[version, date, author, change]], `reviewers` [{name, role, date}] and `summary`. `compare` names what figures are compared with. On a figure, `better` is up, down or empty, and decides which change is green. `now_name`, `last_name`, `each`, `unit` and `who` name the lines, periods and people of a chart in your own words.
+`title`, `author`, `look`, `brand` (a folder in `brands/`; `opaline` is there as an example, leave it out for no logo), `cover` (plain or card), `front` (false leaves out the document control page that a brand adds), `lines` (cover, none or faint: where the fine background lines are drawn; the cover and the last page when left out), `fonts` (sans or serif), `paper` (Word pages: portrait, mixed or landscape; portrait when left out), `texture` (silk, weave, flute, rings, panes, tides, dots, contour, rosette, rays, arcs or plain; silk when left out), `slides`, and for document control `history` [[version, date, author, change]], `reviewers` [{name, role, date}] and `summary`. `compare` names what figures are compared with. On a figure, `better` is up, down or empty, and decides which change is green. `now_name`, `last_name`, `each`, `unit` and `who` name the lines, periods and people of a chart in your own words.
 
 ## Architecture
 
@@ -143,6 +143,19 @@ Names come from `icons.json`: user, users, bank, storefront, device-mobile, qr-c
 ## A look for one page
 
 `"look": "light sage"` on a page gives that page its own colours, light or dark, while the deck keeps its own. PowerPoint gets one slide master for each look, so everything stays native. Use it for a change of scene, not for every page. Word and Excel keep the look of the deck.
+
+## Word pages: upright unless asked
+
+Every Word page is portrait. A drawing made for a wide slide is laid out again for the page: flows run down, cards stand one above the other, and the words keep a size that prints well. Nothing is shrunk to fit.
+
+| Choice | How | What you get |
+|---|---|---|
+| `portrait` | the default | Every page upright |
+| `mixed` | `--paper mixed` or `"paper": "mixed"` in the file | Wide drawings lie across, writing and tables stay upright |
+| `landscape` | `--paper landscape` or `"paper": "landscape"` in the file | All content pages lie across; the cover stays upright |
+| one page | `"paper": "landscape"` or `"portrait"` on that page | That page alone, whatever the file says |
+
+Choose anything but portrait only when the person asks for it. `"docx": {...}` on a page holds what that page says differently in Word: any of its fields, such as `{"lead": "Read the bold line from top to bottom."}` where the slide reads from left to right, or other `parts` for a free page. A gallery with more than eight samples takes two drawings.
 
 ## Formats
 

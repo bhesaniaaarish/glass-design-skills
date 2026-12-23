@@ -109,18 +109,28 @@ class Reader:
                 for d in e.findall(c_('dPt')): z = d.find(c_('spPr')); q['pts'][int(val(d, 'idx'))] = (s.paint(z), s.stroke(z.find(a_('ln'))))
                 sr.append(q)
             out['plots'].append(dict(kind=n, dir=val(p, 'barDir'), grouping=val(p, 'grouping'), gap=float(val(p, 'gapWidth', 150)), overlap=float(val(p, 'overlap', 0)), hole=float(val(p, 'holeSize', 60)), scale=float(val(p, 'bubbleScale', 100)), series=sr))
-        va = pa.find(c_('valAx')); sc = va.find(c_('scaling')) if va is not None else None; out['lo'] = float(val(sc, 'min')) if sc is not None and val(sc, 'min') else None; out['hi'] = float(val(sc, 'max')) if sc is not None and val(sc, 'max') else None; return out
+        va = pa.find(c_('valAx')); sc = va.find(c_('scaling')) if va is not None else None; out['lo'] = float(val(sc, 'min')) if sc is not None and val(sc, 'min') else None; out['hi'] = float(val(sc, 'max')) if sc is not None and val(sc, 'max') else None
+        ca = pa.find(c_('catAx')); gone = ca.find(c_('delete')) if ca is not None else None; out['names'] = ca is not None and (gone is None or gone.get('val', '1') in ('0', 'false')); dl = next((e for e in pa.iter(c_('dLbls')) if val(e, 'showVal') in ('1', 'true')), None); nf = dl.find(c_('numFmt')) if dl is not None else None; out['labels'] = None if dl is None else (nf.get('formatCode') if nf is not None else '0'); return out
 
 
 def draw_chart(it):
     """A chart as plain shapes, for formats that have no chart object of their own. Same data, same colours."""
     x, y, w, h = it['x'], it['y'], it['w'], it['h']; px, py = (0, 0) if it['full'] else (w * .03, h * .05); X, Y, W, H = x + px, y + py, w - 2 * px, h - 2 * py; out = []; n0 = it['name'].split(' (')[0]; V = [v for p in it['plots'] for q in p['series'] for v in q['v']]
     def add(nm, path, fill=None, line=None): xs = [v for c in path for v in c[1::2]]; ys = [v for c in path for v in c[2::2]]; a, b = min(xs), min(ys); out.append(dict(k='shape', id=None, name=nm, g=it['g'], x=a, y=b, w=max(max(xs) - a, .001), h=max(max(ys) - b, .001), rot=0, paths=[[(c[0], *[v - (a if i % 2 == 0 else b) for i, v in enumerate(c[1:])]) for c in path]], geom='custom', bg=False, fill=fill, line=line, shadow=None, soft=0, text=None, title=False))
+    word = lambda nm, t, a, b, w_, al='ctr', bold=False: out.append(dict(k='shape', id=None, name=nm, g=it['g'], x=a, y=b, w=w_, h=.2, rot=0, paths=[box(0, 0, w_, .2)], geom='rect', bg=False, fill=None, line=None, shadow=None, soft=0, text=[dict(runs=[dict(t=str(t), sz=10, b=bold, c=it['ink'], a=1, spc=0, f='text', src=None)], al=al, line=1, after=0)], anchor='ctr', ins=[0] * 4, wrap=False, title=False))
+    flat_ = it['plots'][0]['dir'] == 'bar'; C = it['plots'][0]['series'][0].get('cats') or []; named = not it['full'] and it.get('names') and C and it['plots'][0]['kind'] in ('barChart', 'lineChart', 'areaChart'); lab = it.get('labels') if not it['full'] and it['plots'][0]['kind'] == 'barChart' else None
+    if named and not flat_: H -= .24
+    if named and flat_: from kit import tw; g_ = max(tw(c, 10) for c in C) + .12; X, W = X + g_, W - g_
+    if lab and not flat_: Y, H = Y + .18, H - .18
+    if lab and flat_: W -= .45
     box = lambda a, b, c, d: [('M', a, b), ('L', a + c, b), ('L', a + c, b + d), ('L', a, b + d), ('Z',)]
     lo = it['lo'] if it['lo'] is not None else 0; tot = lambda p, i: sum(q['v'][i] for q in p['series'])
     nice = lambda v: (lambda m: next(k * m for k in (1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10) if k * m >= v * 1.04))(10 ** math.floor(math.log10(v)))
     hi = it['hi'] if it['hi'] is not None else nice(max([tot(p, i) if 'stacked' in (p['grouping'] or '') else max(q['v'][i] for q in p['series'] if i < len(q['v'])) for p in it['plots'] for i in range(max(len(q['v']) for q in p['series']))]))
     fy = lambda v: Y + H * (1 - (v - lo) / (hi - lo))
+    for i, c in enumerate(C if named else ()):                # the names under the bars, or beside them
+        if flat_: word(f'{n0} {c} name', c, X - g_, Y + H * (i + .5) / len(C) - .1, g_ - .08, 'r')
+        else: q = W / len(C); at = X + q * (i + .5) if it['plots'][0]['kind'] != 'areaChart' else X + W * i / max(1, len(C) - 1); (q > .26 or i % math.ceil(.3 / q) == 0) and word(f'{n0} {c} name', c, at - max(q, .4) / 2, Y + H + .04, max(q, .4))
     for p in it['plots']:
         S = p['series']; n = max(len(q['v']) for q in S); st = p['grouping'] == 'stacked'; k = p['kind']
         if k == 'barChart':
@@ -129,6 +139,7 @@ def draw_chart(it):
                 for i, v in enumerate(q['v']):
                     f, l = q['pts'].get(i, (q['fill'], q['line'])); a = o0 + i * slot + j * step; b0 = base[i] if st else lo; b1 = b0 + v if st else v; base[i] = b1
                     add(f'{n0} {q["name"]} {i + 1}', box(X, Y + a, W * (b1 - lo) / (hi - lo), bw) if hz else box(X + a, fy(b1), bw, fy(b0) - fy(b1)), f, l)
+                    if lab and not st: d_ = len(lab.split('.')[1].rstrip('%').rstrip('"')) if '.' in lab else 0; v_ = f'{v * (100 if "%" in lab else 1):,.{d_}f}' + '%' * ('%' in lab); word(f'{n0} {i + 1} value', v_, *((X + W * (b1 - lo) / (hi - lo) + .05, Y + a + bw / 2 - .1, .4, 'l', True) if hz else (X + a - .1, fy(b1) - .2, bw + .2, 'ctr', True)))
         elif k in ('lineChart', 'areaChart'):
             mid = lambda i: X + W * (i + .5) / n if it['full'] or k == 'lineChart' else X + W * i / (n - 1); base = [lo] * n
             for q in S:

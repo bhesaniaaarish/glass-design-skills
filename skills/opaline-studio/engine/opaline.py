@@ -48,7 +48,7 @@ def make(spec, to=ALL, look=None, seed=None, light=None, brand=None, out='out', 
     if D3 & set(to): R += space3d.save(space3d.SCENES, decks['light' if L['light'] else 'dark'][1], f('stl', '-3d')[:-4], to)
     if 'drawio' in to: import drawio; drawio.build(slides, *decks['light' if L['light'] else 'dark'], f('drawio')); R.append(f('drawio'))
     if 'html' in to: import web; k = 'dark' if L['light'] else 'light'; decks[k] = deck(not L['light'], os.path.join(art, k + '.pptx')); web.build(paged(prepare(raw, 'html', brand)), decks, f('html'), 'light' if L['light'] else 'dark'); R.append(f('html'))
-    if 'docx' in to: import word; word.build(prepare(raw, 'docx', brand), L, f('docx'), art, B); R.append(f('docx'))
+    if 'docx' in to: import word; word.LEFT.clear(); word.build(prepare(raw, 'docx', brand), L, f('docx'), art, B); R.append(f('docx')); [print(f'  Word, "{a}": no room for "{b_}"') for a, b in word.LEFT.items() for b_ in b]
     if 'xlsx' in to: import sheet; sheet.build(prepare(raw, 'xlsx', brand), L, f('xlsx'), art, B); R.append(f('xlsx'))
     if need: from check import check; look_at = check(p); [print(f'  page {a}: {b}: {c}') for a, b, c in look_at]; make.found = len(look_at)
     return R
@@ -56,7 +56,7 @@ make.found = 0; make.tex = None
 
 
 def main():
-    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); s = a.add_subparsers(dest='do', required=True); b = s.add_parser('build'); b.add_argument('content'); b.add_argument('--to', default='all'); b.add_argument('--look', help='colour words or hex, such as "deep teal", "light sage", "#0B5FFF"'); b.add_argument('--seed', help='any word or number; the same seed gives the same light'); b.add_argument('--light', action='store_true', default=None); b.add_argument('--dark', action='store_true'); b.add_argument('--brand'); b.add_argument('--fonts', choices=('sans', 'serif'), help='serif sets the titles in Georgia'); b.add_argument('--cover', choices=('plain', 'card'), help='card puts the title on a sheet of glass'); b.add_argument('--texture', help='silk (first choice), weave, flute, rings, panes, tides, dots, contour, rosette, rays, arcs or plain'); b.add_argument('--lines', choices=('none', 'cover', 'faint'), help='the fine lines: none (clean glass light), first and last page (default), or faint on the pages between as well'); b.add_argument('--out', default='out'); b.add_argument('--name')
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); s = a.add_subparsers(dest='do', required=True); b = s.add_parser('build'); b.add_argument('content'); b.add_argument('--to', default='all'); b.add_argument('--look', help='colour words or hex, such as "deep teal", "light sage", "#0B5FFF"'); b.add_argument('--seed', help='any word or number; the same seed gives the same light'); b.add_argument('--light', action='store_true', default=None); b.add_argument('--dark', action='store_true'); b.add_argument('--brand'); b.add_argument('--fonts', choices=('sans', 'serif'), help='serif sets the titles in Georgia'); b.add_argument('--cover', choices=('plain', 'card'), help='card puts the title on a sheet of glass'); b.add_argument('--texture', help='silk (first choice), weave, flute, rings, panes, tides, dots, contour, rosette, rays, arcs or plain'); b.add_argument('--lines', choices=('none', 'cover', 'faint'), help='the fine lines: none (clean glass light), first and last page (default), or faint on the pages between as well'); b.add_argument('--paper', choices=('portrait', 'mixed', 'landscape'), help='Word pages: portrait (default), mixed (wide drawings lie across) or landscape. A page can name its own with "paper" in the content file'); b.add_argument('--out', default='out'); b.add_argument('--name')
     l = s.add_parser('looks'); l.add_argument('--out', default='looks'); c = s.add_parser('check'); c.add_argument('deck'); s.add_parser('pages'); z = a.parse_args()
     if z.do == 'build':
         from content import ContentError
@@ -71,7 +71,7 @@ def main():
         to = ALL if z.to == 'all' else [t.strip().lower() for t in z.to.split(',')]; bad = set(to) - set(ALL)
         if bad: a.error(f'unknown format: {", ".join(sorted(bad))}. Choose from {", ".join(ALL)}')
         make.tex = z.texture; import light; light.INNER['lines'] = dict(none=0, faint=.55).get(z.lines or spec.get('lines'), 0); make.tex = 'plain' if 'none' in (z.lines, None if z.lines else spec.get('lines')) else make.tex
-        z.cover and spec.update(cover=z.cover); z.fonts and spec.update(fonts=z.fonts); z.brand = None if z.brand == 'none' else z.brand or spec.get('brand')
+        z.cover and spec.update(cover=z.cover); z.fonts and spec.update(fonts=z.fonts); z.paper and spec.update(paper=z.paper); z.brand = None if z.brand == 'none' else z.brand or spec.get('brand')
         try: done = make(spec, to, z.look, z.seed, False if z.dark else z.light, z.brand, z.out, z.name)
         except ContentError as e: sys.exit(str(e))
         many = {}; [many.setdefault(os.path.dirname(r), []).append(r) for r in done if os.path.basename(os.path.dirname(r)).endswith(('-pages', '-jpg', '-svg', '-3d'))]; [print(r) for r in done if os.path.dirname(r) not in many]; [print(f'{d}/ ({len(q)} files)') for d, q in many.items()]

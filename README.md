@@ -87,7 +87,7 @@ Every sample page shown here was drawn by the engine.
 | Format | What you get |
 |---|---|
 | PowerPoint | Native shapes in named groups, lines that stay joined, live charts, theme colours |
-| Word | Heading styles, contents, captions, real tables, drawings as shapes, code samples on a dark card |
+| Word | Heading styles, contents, captions, real tables, drawings as shapes, code samples on a dark card. Every page upright, or landscape when you ask |
 | Excel | An overview, formulas, linked charts, a sheet for each page |
 | Web page | One file, light and dark, with an Edit button |
 | draw.io | One tab for each page, lines attached to the boxes |

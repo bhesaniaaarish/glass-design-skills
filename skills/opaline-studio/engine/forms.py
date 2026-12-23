@@ -357,6 +357,10 @@ def picture_(s, nm, V, F, tone):
 SCH_KEY = dict(a1='accent1', a2='accent2', a3='accent3', a4='accent4', a5='accent5', mute='accent6')
 
 
+def apart(put, x, y, half, h, up):
+    """How far up a tag has to stand so that it touches no other tag."""
+    while up < 1.4 and any(abs(x - u) < half + v and y - h - up < b + .05 and y - up > a - .05 for u, v, a, b in put): up += .04
+    put.append((x, half, y - h - up, y - up)); return up
 def scene(s, q, x, y, w, h, nm):
     S3.begin(f'page {len(s.d.prs.slides)} {q.get("id") or nm}')
     try: return scene_(s, q, x, y, w, h, nm)
@@ -394,9 +398,10 @@ def scene_(s, q, x, y, w, h, nm):
             if n in late: contact(s, n, V, foot(z, a, b), a[2])
             with s.group(n, 0, 0, 1, 1): ids[n] = SOLIDS[z['solid']](s, n, V, z, *a, *b, z.get('tone', 'clear')); g_ = s.tree
             z['solid'] in ('tray', 'mesh', 'turned') or thin_out(s, g_, n, (b[0] + b[1]) * .866 * k)
+        put_ = []
         for n, z, a, b in order:
             if not z.get('text'): continue
-            if q.get('tags') or z.get('on') and any(p[0] == z['on'] and p[1]['solid'] == 'tray' for p in I): px, py = V(a[0] + b[0] / 2, a[1] + b[1] / 2, a[2] + b[2]) if z['solid'] != 'laptop' else V(a[0], a[1] + b[1] / 2, a[2] + max(b[2], .62 * b[1])); up = (py - V(a[0], a[1], a[2] + b[2])[1]) * (.42 if z['solid'] in ('bank', 'truck', 'cloud', 'terminal') else 1) if z['solid'] not in ROUND else min(b[0], b[1]) * .35 * k; tag(s, n, px, py, str(z['text']), str(z.get('sub', '')), up + .08 if z['solid'] != 'laptop' else .14); continue
+            if q.get('tags') or z.get('on') and any(p[0] == z['on'] and p[1]['solid'] == 'tray' for p in I): px, py = V(a[0] + b[0] / 2, a[1] + b[1] / 2, a[2] + b[2]) if z['solid'] != 'laptop' else V(a[0], a[1] + b[1] / 2, a[2] + max(b[2], .62 * b[1])); up = (py - V(a[0], a[1], a[2] + b[2])[1]) * (.42 if z['solid'] in ('bank', 'truck', 'cloud', 'terminal') else 1) if z['solid'] not in ROUND else min(b[0], b[1]) * .35 * k; up = up + .08 if z['solid'] != 'laptop' else .14; up = apart(put_, px, py, max(tw(str(z['text']), 12, True), tw(str(z.get('sub', '')), 10.5)) / 2 + .20, .46 if z.get('sub') else .30, up + z.get('lift', 0)); tag(s, n, px, py, str(z['text']), str(z.get('sub', '')), up); continue
             px, py = V(a[0] + b[0] / 2, a[1] + b[1] / 2, a[2]); rd = min(b[0], b[1]) / 2 * k; py += (rd * .225 if z['solid'] == 'sphere' else rd * .7071 if z['solid'] in ('cylinder', 'cone', 'tube', 'ring') else (b[0] + b[1]) * .25 * k) + .10; own = [R for m, R, _ in plan if row or m == n]; py = max(V(*p, fz - th)[1] for R in own for p in R) + .13 if own else py; t = str(z['text']); fs = z.get('size_text', 13); wd = max(tw(t, fs, True), tw(str(z.get('sub', '')), 11)) + .1
             with (nullcontext() if named else lift()): s.text(n + ' words', px - wd / 2, py, wd, .46 if z.get('sub') else .24, [para(run(t, fs, 'ink', True), 'ctr')] + ([para(run(z['sub'], 11, 'soft'), 'ctr')] if z.get('sub') else []), 't', wrap=False)
 def mesh(s, q, x, y, w, h, nm): return scene(s, dict(q, items=[dict(solid='mesh', file=q['file'], turn=q.get('turn', 0), up=q.get('up', 'z'), size=q.get('size', [1, 1, 1]), tone=q.get('tone', 'clear'))]), x, y, w, h, nm)

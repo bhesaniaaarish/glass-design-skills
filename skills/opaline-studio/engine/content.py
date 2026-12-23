@@ -36,9 +36,12 @@ def prepare(spec, fmt=None, brand=None):
     S = copy.deepcopy(spec); bad = []; S.setdefault('author', '')
     if not S.get('title'): bad.append('the file has no "title"')
     if not S.get('slides'): bad.append('the file has no "slides"')
+    if fmt == 'docx': [s.update(s['docx']) for s in S.get('slides', []) if isinstance(s.get('docx'), dict)]      # what a page says differently in Word
+    paper = ('portrait', 'mixed', 'landscape'); S.get('paper', 'portrait') in paper or bad.append(f'"paper" is "{S["paper"]}". Use one of {", ".join(paper)}')
     for n, s in enumerate(S.get('slides', []), 1):
         k = s.get('page'); at = f'page {n}, {k or "no kind"}: '; say = lambda t, at=at: bad.append(at + t)
         if k not in PAGES: say(f'unknown kind of page. Use one of {", ".join(PAGES)}'); continue
+        s.get('paper', 'portrait') in ('portrait', 'landscape') or say(f'"paper" is "{s["paper"]}". Use portrait or landscape')
         def need(*f): miss = [q for q in f if q not in s]; miss and say('missing ' + ', '.join(f'"{q}"' for q in miss)); return not miss
         def many(f, lo, hi, what): c = len(s.get(f, [])); lo <= c <= hi or say(f'"{f}" holds {c} {what}; it takes {lo} to {hi}')
         def icon(q, ow):

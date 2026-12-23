@@ -9,7 +9,7 @@ S = dict(type='string')
 TOOLS = [
     dict(name='opaline_guide', description='How to write a content file: every kind of page, its fields and the design rules. Read it once before the first build.', inputSchema=dict(type='object', properties={})),
     dict(name='opaline_example', description='A working sample of one kind of page, ready to change.', inputSchema=dict(type='object', properties=dict(page=dict(S, description='cover, cards, versus, batch, sequence, lanes, arch, stack, graph, model, board, trend, bridge, flowmap, heat, funnel, matrix, plan, risk, table, phones, journey, moment, text, kinds, combo or end')), required=['page'])),
-    dict(name='opaline_build', description='Draws a content file as editable PowerPoint, PDF, Word, Excel, web page, draw.io or PNG and returns the paths. Problems in the content come back in plain words.', inputSchema=dict(type='object', required=['content'], properties=dict(content=dict(type='object', description='{"title": ..., "author": ..., "slides": [...]}'), to=dict(S, description='all, or a list such as pptx,pdf,docx,xlsx,html,drawio,png', default='pptx,pdf'), look=dict(S, description='colour words such as deep teal, or a hex code'), mode=dict(S, enum=['light', 'dark']), texture=S, lines=dict(S, enum=['none', 'cover', 'faint']), seed=S, name=S, folder=S)))]
+    dict(name='opaline_build', description='Draws a content file as editable PowerPoint, PDF, Word, Excel, web page, draw.io or PNG and returns the paths. Problems in the content come back in plain words.', inputSchema=dict(type='object', required=['content'], properties=dict(content=dict(type='object', description='{"title": ..., "author": ..., "slides": [...]}'), to=dict(S, description='all, or a list such as pptx,pdf,docx,xlsx,html,drawio,png', default='pptx,pdf'), look=dict(S, description='colour words such as deep teal, or a hex code'), mode=dict(S, enum=['light', 'dark']), texture=S, lines=dict(S, enum=['none', 'cover', 'faint']), paper=dict(S, enum=['portrait', 'mixed', 'landscape'], description='Word pages; portrait unless the person asks'), seed=S, name=S, folder=S)))]
 
 
 def call(n, a):
@@ -24,14 +24,14 @@ def call(n, a):
         out = os.path.abspath(os.path.expanduser(a.get('folder') or '~/Opaline')); os.makedirs(out, exist_ok=True)
         with tempfile.TemporaryDirectory() as t:
             f = os.path.join(t, 'content.json'); json.dump(a['content'], open(f, 'w', encoding='utf-8'), ensure_ascii=False); c = [sys.executable, os.path.join(ENGINE, 'opaline.py'), 'build', f, '--to', a.get('to') or 'pptx,pdf', '--out', out]
-            for k in ('look', 'texture', 'lines', 'seed', 'name'): c += [f'--{k}={a[k]}'] if a.get(k) else []
+            for k in ('look', 'texture', 'lines', 'paper', 'seed', 'name'): c += [f'--{k}={a[k]}'] if a.get(k) else []
             c += ['--' + a['mode']] if a.get('mode') in ('light', 'dark') else []; r = subprocess.run(c, capture_output=True, text=True, encoding='utf-8', stdin=subprocess.DEVNULL)
         if r.returncode and not r.stdout.strip(): raise ValueError((r.stderr or 'It could not be drawn.')[-1500:])
         return r.stdout
     raise ValueError(f'There is no tool called {n}.')
 def answer(m):
     k = m.get('method')
-    if k == 'initialize': return dict(protocolVersion=m.get('params', {}).get('protocolVersion', '2025-06-18'), capabilities=dict(tools={}), serverInfo=dict(name='opaline', version='2.0.0'))
+    if k == 'initialize': return dict(protocolVersion=m.get('params', {}).get('protocolVersion', '2025-06-18'), capabilities=dict(tools={}), serverInfo=dict(name='opaline', version='2.0.1'))
     if k == 'tools/list': return dict(tools=TOOLS)
     if k == 'ping': return {}
     if k == 'tools/call':

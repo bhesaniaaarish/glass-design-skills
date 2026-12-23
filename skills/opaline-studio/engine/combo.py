@@ -116,4 +116,4 @@ def more_pages(into):
     for f in sorted(q for p in (os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pages'), os.environ.get('OPALINE_PAGES', '')) if p for q in glob.glob(os.path.join(p, '*.py'))):
         n = os.path.splitext(os.path.basename(f))[0]
         if n.startswith('_') or n in content.MORE: continue
-        sp = importlib.util.spec_from_file_location('page_' + n, f); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); content.PAGES.append(n); content.MORE[n] = getattr(m, 'check', lambda d, say: None); into['P_' + n] = m.draw
+        sp = importlib.util.spec_from_file_location('page_' + n, f); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); content.PAGES.append(n); content.MORE[n] = getattr(m, 'check', lambda d, say: None); into['P_' + n] = m.draw; hasattr(m, 'upright') and into.__setitem__('U_' + n, m.upright)

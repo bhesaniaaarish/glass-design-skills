@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.0.1 (23 December 2026)
+- Word pages stand upright. All 22 kinds of page that used to lie across have a layout of their own for an upright page: flows run down, lanes stand side by side, and the words print at a readable size.
+- `--paper portrait`, `mixed` or `landscape`, and `"paper"` on one page, for when you do want a wide page.
+- Short sections follow each other on one page instead of starting a new one.
+- Drawings sit exactly on the text margins, and key figures stay with their drawing.
+- `"docx"` on a page holds what that page says or shows differently in Word.
+- The build tells you every word it had no room for in Word, instead of leaving it out in silence.
+- Charts drawn as shapes show their names and values again, in Word, PDF, pictures, draw.io and on the web. Version 2.0.0 left out the month names there; the live charts in PowerPoint always had them.
+- The glow under a diamond or a rounded box follows its outline, and number tags in a scene no longer touch.
+- A page file of your own can bring an `upright` drawing for Word.
+
 ## 2.0.0 (22 December 2026)
 Opaline becomes the design studio harness for AI agents. The repository moves from `glass-design-skills` to `opaline-design-harness`; old links forward.
 - New skill `opaline-studio`: one content file becomes PowerPoint, Word, Excel, web page, draw.io, SVG, Markdown, PDF, PNG, JPG and GIF. Scenes with 3D things also become STL, OBJ and GLB.
