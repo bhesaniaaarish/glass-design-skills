@@ -65,7 +65,7 @@ Something that has no name yet? Use one of 52 outlines, one of 194 icons, a list
 
 ## The film
 
-<a href="https://github.com/bhesaniaaarish/opaline-design-harness/raw/main/download/Opaline-2-film.mp4"><img src="docs/film.jpg" alt="Three moments of the film: the turbine turning, a box being moved, the dragon" width="100%"></a>
+<p align="center"><a href="https://github.com/bhesaniaaarish/opaline-design-harness/raw/main/download/Opaline-2-film.mp4"><img src="docs/film.gif" alt="The film in short: one idea, the whole system, a turbine turning, a box moved by hand, any colour" width="520"></a></p>
 
 [Watch the film](https://github.com/bhesaniaaarish/opaline-design-harness/raw/main/download/Opaline-2-film.mp4), 42 seconds, no sound: one idea, sixteen pages, a 3D part, and a change by hand.
 

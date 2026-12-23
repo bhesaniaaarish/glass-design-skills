@@ -54,6 +54,8 @@ def squircle(r, ss, ring=None, pill=False):
 prst = lambda n, *adj: f'<a:prstGeom prst="{n}"><a:avLst>' + ''.join(f'<a:gd name="{k}" fmla="val {int(v)}"/>' for k, v in adj) + '</a:avLst></a:prstGeom>'
 def icon_geom(name):
     P = lambda x, y: f'<a:pt x="{int(x * 100)}" y="{int(y * 100)}"/>'; d = ''
+    if name not in ICONS:
+        import difflib, sys; near = (difflib.get_close_matches(name, ICONS, 1, .5) or ['check'])[0]; print(f'There is no icon called "{name}". "{near}" is used. The names are in PAGES.md', file=sys.stderr); name = near
     for s in ICONS[name]:
         if s[0] == 'M': d += f'<a:moveTo>{P(*s[1:])}</a:moveTo>'
         elif s[0] == 'L': d += f'<a:lnTo>{P(*s[1:])}</a:lnTo>'
